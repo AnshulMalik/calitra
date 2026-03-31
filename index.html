@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calitra — The fastest way to book shared lab equipment</title>
+  <meta name="description" content="Calitra is the simplest way to schedule shared lab instruments. See availability, book from your phone, and never double-book again." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+
+    <a href="#hero" class="nav-logo" aria-label="Calitra home">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="2"   y="6" width="3" height="8" rx="1" fill="white"/>
+          <rect x="6.5" y="3" width="3" height="11" rx="1" fill="white"/>
+          <rect x="11"  y="8" width="3" height="6"  rx="1" fill="white"/>
+        </svg>
+      </div>
+      Calitra
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#solution">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#cta" class="btn btn-primary nav-cta">Join waitlist</a></li>
+    </ul>
+
+  </div>
+</nav>
+
+
+<!-- ── Hero ───────────────────────────────────────────────────── -->
+<section id="hero" aria-labelledby="hero-headline">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-copy">
+
+        <div class="hero-badge reveal" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 3v3l1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Coming soon &mdash; join the waitlist
+        </div>
+
+        <h1 id="hero-headline" class="hero-headline reveal reveal-delay-1">
+          Lab instrument scheduling,<br/>
+          <em>finally simple.</em>
+        </h1>
+
+        <p class="hero-sub reveal reveal-delay-2">
+          One place to book shared instruments, resolve conflicts,
+          and see who's using what. Set up in minutes &mdash; no IT needed.
+        </p>
+
+        <div class="hero-form-wrap reveal reveal-delay-3">
+          <form id="hero-form" class="capture-form" action="https://formspree.io/f/xzdkrekv" method="POST" aria-label="Waitlist signup" novalidate>
+            <input type="hidden" name="source" value="hero" />
+            <input type="email" id="hero-email" name="email"
+              placeholder="you@university.edu" autocomplete="email"
+              aria-label="Your email address" required />
+            <button type="submit" class="btn btn-primary">
+              Get early access
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+          <div class="field-error" id="hero-email-error" role="alert">Please enter a valid email address.</div>
+          <div class="form-success" id="hero-success" role="status">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            You're on the list! We'll be in touch soon.
+          </div>
+          <p class="trust-line">
+            Free to get started
+            <span class="dot" aria-hidden="true"></span>
+            No credit card required
+            <span class="dot" aria-hidden="true"></span>
+            Set up in under 5 minutes
+          </p>
+        </div>
+
+      </div><!-- /hero-copy -->
+
+      <div class="hero-illustration reveal reveal-delay-2">
+        <img
+          src="assets/hero.svg"
+          alt="Calitra scheduling interface showing a weekly instrument calendar with booking blocks for HPLC, Centrifuge, Confocal, and PCR Machine"
+          class="hero-img"
+          width="840" height="520"
+        />
+      </div>
+
+    </div><!-- /hero-grid -->
+  </div>
+</section>
+
+
+<!-- ── Solution ───────────────────────────────────────────────── -->
+<section id="solution" class="section" aria-labelledby="solution-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">How it works</span>
+    <h2 id="solution-heading" class="section-title reveal reveal-delay-1">
+      Everything your lab needs to<br/>stop arguing about instrument time.
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      No training required. If you can book a restaurant reservation, you can book a PCR machine.
+    </p>
+
+    <div class="features-grid">
+
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <rect x="4" y="1" width="12" height="18" rx="2.5"/>
+            <circle cx="10" cy="14.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Book from your phone</h3>
+        <p class="feature-desc">See real-time availability for every instrument in your lab — from anywhere, in seconds.</p>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <path d="M10 2L3 5.5v5.25C3 15 6.5 18.5 10 19.5c3.5-1 7-4.5 7-8.75V5.5L10 2z"/>
+            <path d="M7 10l2 2 4-4"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">No more double-bookings. Ever.</h3>
+        <p class="feature-desc">Conflict prevention is baked in — overlapping slots are blocked before they happen, not discovered after you've walked across campus.</p>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <path d="M5 7a5 5 0 0 1 10 0c0 5.5-2.5 7.5-2.5 7.5h-5S5 12.5 5 7z"/>
+            <path d="M8.5 17.5a1.5 1.5 0 0 0 3 0"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Timely reminders</h3>
+        <p class="feature-desc">Get notified before your slot starts, if someone cancels ahead of you, or when a previously booked instrument opens up.</p>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <path d="M11 2L3 11.5h7l-1 6.5 8-10h-7l1-6z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Five-minute setup</h3>
+        <p class="feature-desc">Add your instruments, invite your lab, and you're live. No IT ticket. No consultant. No manual.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Features breakdown ──────────────────────────────────────── -->
+<section id="features" class="section" aria-labelledby="features-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">Full feature set</span>
+    <h2 id="features-heading" class="section-title reveal reveal-delay-1">
+      Everything your lab needs,<br/>from day one and beyond.
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      Start with the essentials. We're building the rest based on what labs like yours ask for.
+    </p>
+
+    <div class="ftabs reveal reveal-delay-3">
+      <div class="ftabs-nav" role="tablist">
+        <button class="ftab-btn active" role="tab" aria-selected="true" data-tab="scheduling">Scheduling</button>
+        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="compliance">Compliance</button>
+        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="integrations">Integrations</button>
+        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="operations">Operations</button>
+      </div>
+
+      <!-- Scheduling -->
+      <div class="ftab-panel active" data-panel="scheduling" role="tabpanel">
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"></span>Real-time instrument availability</li>
+          <li class="flist-item"><span class="fbadge available"></span>Mobile-friendly booking</li>
+          <li class="flist-item"><span class="fbadge available"></span>Conflict prevention &mdash; no double bookings</li>
+          <li class="flist-item"><span class="fbadge available"></span>Recurring booking support</li>
+          <li class="flist-item"><span class="fbadge available"></span>Email &amp; push notifications</li>
+          <li class="flist-item"><span class="fbadge available"></span>Cancellation &amp; waitlist alerts</li>
+          <li class="flist-item"><span class="fbadge soon"></span>Multi-day and overnight bookings</li>
+          <li class="flist-item"><span class="fbadge soon"></span>Buffer time between sessions</li>
+        </ul>
+      </div>
+
+      <!-- Compliance -->
+      <div class="ftab-panel" data-panel="compliance" role="tabpanel" hidden>
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"></span>Full audit trail &mdash; who booked, changed, or cancelled</li>
+          <li class="flist-item"><span class="fbadge available"></span>Role-based access control (admin, member, viewer)</li>
+          <li class="flist-item"><span class="fbadge available"></span>Data export (CSV &amp; PDF)</li>
+          <li class="flist-item"><span class="fbadge soon"></span>Training &amp; certification verification</li>
+          <li class="flist-item"><span class="fbadge soon"></span>21 CFR Part 11 electronic signatures</li>
+          <li class="flist-item"><span class="fbadge soon"></span>GLP / GMP compliance mode</li>
+          <li class="flist-item"><span class="fbadge soon"></span>SOC 2 Type II certification</li>
+        </ul>
+      </div>
+
+      <!-- Integrations -->
+      <div class="ftab-panel" data-panel="integrations" role="tabpanel" hidden>
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"></span>Google Calendar sync</li>
+          <li class="flist-item"><span class="fbadge available"></span>Outlook / Microsoft 365 sync</li>
+          <li class="flist-item"><span class="fbadge available"></span>Email notifications (SMTP)</li>
+          <li class="flist-item"><span class="fbadge soon"></span>SSO / LDAP (Okta, Azure AD, Shibboleth)</li>
+          <li class="flist-item"><span class="fbadge soon"></span>LIMS integration (Benchling, LabArchives)</li>
+          <li class="flist-item"><span class="fbadge soon"></span>ELN integration (Signals, RSpace)</li>
+          <li class="flist-item"><span class="fbadge soon"></span>Slack &amp; Teams notifications</li>
+          <li class="flist-item"><span class="fbadge soon"></span>REST API &amp; webhooks</li>
+        </ul>
+      </div>
+
+      <!-- Operations -->
+      <div class="ftab-panel" data-panel="operations" role="tabpanel" hidden>
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"></span>Instrument catalog with status tracking</li>
+          <li class="flist-item"><span class="fbadge available"></span>Usage analytics &amp; reporting</li>
+          <li class="flist-item"><span class="fbadge available"></span>Multi-instrument, multi-room support</li>
+          <li class="flist-item"><span class="fbadge soon"></span>Maintenance window scheduling</li>
+          <li class="flist-item"><span class="fbadge soon"></span>Calibration tracking &amp; reminders</li>
+          <li class="flist-item"><span class="fbadge soon"></span>Usage metering &amp; internal billing</li>
+          <li class="flist-item"><span class="fbadge soon"></span>Multi-department &amp; core facility management</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── Who it's for ────────────────────────────────────────────── -->
+<section id="who" class="section" aria-labelledby="who-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">Who it's for</span>
+    <h2 id="who-heading" class="section-title reveal reveal-delay-1">
+      Built for any lab with shared equipment<br/>and not enough hours in the day.
+    </h2>
+
+    <div class="who-grid">
+
+      <div class="who-card reveal reveal-delay-1">
+        <div class="who-emoji" aria-hidden="true">🔬</div>
+        <h3 class="who-title">Academic labs</h3>
+        <p class="who-desc">When four grad students and two postdocs share one flow cytometer, someone gets burned — unless the schedule is airtight.</p>
+      </div>
+
+      <div class="who-card reveal reveal-delay-2">
+        <div class="who-emoji" aria-hidden="true">🧬</div>
+        <h3 class="who-title">Biotech startups</h3>
+        <p class="who-desc">You bought that plate reader for $40k. You can't afford to have it sit dark because nobody knew it was free Friday afternoon.</p>
+      </div>
+
+      <div class="who-card reveal reveal-delay-3">
+        <div class="who-emoji" aria-hidden="true">🎓</div>
+        <h3 class="who-title">Teaching labs</h3>
+        <p class="who-desc">Coordinate student access, block prep time, and confirm the microscopes are free before 30 undergrads show up at 9am.</p>
+      </div>
+
+      <div class="who-card reveal reveal-delay-4">
+        <div class="who-emoji" aria-hidden="true">🔧</div>
+        <h3 class="who-title">Makerspaces</h3>
+        <p class="who-desc">Laser cutters, 3D printers, CNC machines — when members share expensive tools, a calendar held together with duct tape isn't enough.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Pricing ─────────────────────────────────────────────────── -->
+<section id="pricing" class="section" aria-labelledby="pricing-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">Pricing</span>
+    <h2 id="pricing-heading" class="section-title reveal reveal-delay-1">
+      Free to get started.<br/>Scales as your lab grows.
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      Start free with no strings attached. Upgrade only when you need to.
+    </p>
+
+    <div class="pricing-grid">
+
+      <div class="pricing-card reveal reveal-delay-1">
+        <p class="plan-name">Free</p>
+        <p class="plan-price">$0 <span>/ month</span></p>
+        <p class="plan-desc">Everything you need to get started.</p>
+        <hr class="plan-divider" aria-hidden="true"/>
+        <ul class="plan-features" aria-label="Free plan features">
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Up to 8 users</li>
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Up to 5 instruments</li>
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Conflict prevention</li>
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Email notifications</li>
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Mobile-friendly booking</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card featured reveal reveal-delay-2">
+        <div class="pricing-badge">Most popular</div>
+        <p class="plan-name">Starter</p>
+        <p class="plan-price">$19 <span>/ month</span></p>
+        <p class="plan-desc">For labs that have outgrown the basics.</p>
+        <hr class="plan-divider" aria-hidden="true"/>
+        <ul class="plan-features" aria-label="Starter plan features">
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Unlimited users</li>
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Unlimited instruments</li>
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Everything in Free</li>
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Push notifications</li>
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Google Calendar sync</li>
+          <li><svg viewBox="0 0 14 14" stroke-width="1.8"><polyline points="2 7 5.5 11 12 4"/></svg>Usage analytics</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="pricing-note reveal reveal-delay-3">
+      More plans coming — including core facilities, multi-department institutions, and enterprise deployments.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ── Final CTA ───────────────────────────────────────────────── -->
+<section id="cta" class="section" aria-labelledby="cta-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal" style="color:rgba(255,255,255,.45)">Early access</span>
+    <h2 id="cta-heading" class="section-title reveal reveal-delay-1">
+      Be the first to know<br/>when we launch.
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      We're building this for researchers who've lived the pain. Your input directly shapes what ships first.
+    </p>
+
+    <div class="reveal reveal-delay-3" style="margin-top:36px">
+      <form id="cta-form" class="capture-form" action="https://formspree.io/f/xzdkrekv" method="POST" aria-label="Waitlist signup" novalidate>
+        <input type="hidden" name="source" value="cta" />
+        <input type="email" id="cta-email" name="email"
+          placeholder="you@yourlab.edu" autocomplete="email"
+          aria-label="Your email address" required />
+        <button type="submit" class="btn btn-primary">Join the waitlist</button>
+      </form>
+      <div class="field-error" id="cta-email-error" role="alert">Please enter a valid email address.</div>
+      <div class="form-success" id="cta-success" role="status">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        You're on the list! We'll be in touch soon.
+      </div>
+
+      <div class="priority-wrap" id="priority-wrap">
+        <label for="feature-priority">What feature matters most to you? (optional)</label>
+        <select id="feature-priority" name="feature_priority" form="cta-form">
+          <option value="">Select a feature…</option>
+          <option value="conflict_prevention">Conflict prevention — no more double bookings</option>
+          <option value="mobile_access">Mobile access — book from anywhere</option>
+          <option value="notifications">Notifications — reminders &amp; alerts</option>
+          <option value="usage_analytics">Usage analytics — who's using what</option>
+          <option value="training_verification">Training verification — restrict by certification</option>
+          <option value="calendar_sync">Google / Outlook calendar sync</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+
+      <p class="trust-line">
+        No spam. Unsubscribe any time.
+        <span class="dot" aria-hidden="true"></span>
+        Free tier stays free.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer role="contentinfo">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2"   y="6" width="3" height="8" rx="1" fill="white"/>
+            <rect x="6.5" y="3" width="3" height="11" rx="1" fill="white"/>
+            <rect x="11"  y="8" width="3" height="6"  rx="1" fill="white"/>
+          </svg>
+        </div>
+        Calitra
+      </div>
+      <p class="footer-tagline">Built for researchers, by researchers.</p>
+    </div>
+    <p class="footer-contact">
+      <!-- REPLACE with your email -->
+      Questions? <a href="mailto:hello@calitra.app">hello@calitra.app</a>
+    </p>
+  </div>
+</footer>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/main.js"></script>
+</body>
+</html>
