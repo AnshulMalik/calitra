@@ -1,9 +1,10 @@
 import "server-only";
-import { createClient as createAnonClient } from "@supabase/supabase-js";
 import { LOCALES, isLocale, type Locale } from "@/i18n/locales";
 import { createAdminClient } from "./supabase/admin";
 import { USER_TEXT_FIELDS, resolveI18n } from "./i18n-fields";
 import { translateTexts } from "./translate";
+import { sendMail } from "./mail";
+import { welcomeEmail } from "./emails/welcome";
 import type { ErrorCode } from "./types";
 
 export type NewLab = {
@@ -104,17 +105,20 @@ export async function createLabWithAdmin(input: NewLab, origin: string): Promise
     return { ok: false, code: "UNKNOWN" };
   }
 
-  // Sign-in link straight into setting up equipment.
-  const confirm = new URL("/auth/confirm", process.env.APP_URL ?? origin);
-  confirm.searchParams.set("next", "/admin/equipment");
-  const anon = createAnonClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  const { error: mailErr } = await anon.auth.signInWithOtp({
-    email,
-    options: { shouldCreateUser: false, emailRedirectTo: confirm.toString() },
-  });
-  if (mailErr) console.error("welcome email failed", mailErr.code, mailErr.message);
+  // The welcome email: a one-time sign-in link straight into adding equipment,
+  // written by Calitra (not Supabase's plain sign-in template).
+  const appUrl = process.env.APP_URL ?? origin;
+  const { data: linkData, error: linkErr } = await admin.auth.admin.generateLink({ type: "magiclink", email });
+  if (linkErr || !linkData.properties?.hashed_token) {
+    console.error("welcome link failed", linkErr?.code, linkErr?.message);
+  } else {
+    const confirm = new URL("/auth/confirm", appUrl);
+    confirm.searchParams.set("next", "/admin/equipment");
+    confirm.searchParams.set("token_hash", linkData.properties.hashed_token);
+    confirm.searchParams.set("type", "magiclink");
+    const mail = await welcomeEmail({ lang, labName, adminName: input.adminName.trim(), via: input.via, link: confirm.toString(), appUrl });
+    await sendMail({ to: email, ...mail });
+  }
 
   return { ok: true, labId: lab.id };
 }

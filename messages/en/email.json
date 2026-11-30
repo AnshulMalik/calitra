@@ -1,0 +1,28 @@
+{
+  "email": {
+    "welcome": {
+      "subjectInvite": "You’re invited: set up {lab} on Calitra",
+      "subjectSignup": "{lab} is ready on Calitra",
+      "preheader": "Your lab’s shared instruments, booked in seconds. Here’s how to start.",
+      "kickerInvite": "You’re invited",
+      "kickerSignup": "Welcome to Calitra",
+      "title": "{lab} is ready",
+      "heroSub": "Shared instruments, booked in seconds. No double-bookings.",
+      "hi": "Hi {name},",
+      "introInvite": "You’ve been invited to set up {lab} on Calitra, a simple way for a lab to share its instruments. You’re one of the first labs to use it, and you’re its admin.",
+      "introSignup": "Thanks for creating {lab} on Calitra, a simple way for a lab to share its instruments. You’re one of the first labs to use it, and you’re its admin.",
+      "stepsTitle": "Three steps to get your lab booking",
+      "step1T": "Add your instruments",
+      "step1": "A name, where it is, and how long people can book it. About a minute each.",
+      "step2T": "Print QR stickers",
+      "step2": "Put one on each instrument. Anyone can scan it and book on the spot.",
+      "step3T": "Invite your lab",
+      "step3": "Add members by email. They sign in with a link; nobody needs a password.",
+      "cta": "Set up {lab}",
+      "expiry": "The button signs you in once and works for one hour. After that, sign in at {url} with this email address.",
+      "reply": "Questions or ideas? Reply to this email. We read every message.",
+      "footer": "You’re receiving this because {lab} was set up on Calitra with this email address. If that wasn’t you, you can ignore this email.",
+      "tagline": "Calitra · Lab equipment booking"
+    }
+  }
+}
