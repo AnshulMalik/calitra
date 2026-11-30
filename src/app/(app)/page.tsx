@@ -1,326 +1,332 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CalendarBlank, CaretRight, CheckCircle, Flask, HourglassMedium, SquaresFour, Wrench } from "@phosphor-icons/react/ssr";
+import { ArrowRight, Flask, HourglassMedium, Wrench } from "@phosphor-icons/react/ssr";
 import { AppHeader } from "@/components/AppHeader";
-import { StatusTag } from "@/components/StatusTag";
-import { EquipmentPhoto } from "@/components/EquipmentPhoto";
 import { AutoRefresh } from "@/components/dashboard/AutoRefresh";
-import { SearchBox } from "@/components/dashboard/SearchBox";
+import { NextUpCard, type NextUpView } from "@/components/now/NextUpCard";
 import { requireSession } from "@/lib/session";
 import { bookingsBetween, listEquipment, myBookings, toInterval, type ScheduleBooking } from "@/lib/data";
-import { liveStatus, nextFreeSlot, toStatusView, type StatusView } from "@/lib/availability";
-import { localize, pick, sourceLang } from "@/lib/content";
-import { addDays, dayKey, formatRange, formatRelativeDate, formatTime, startOfDay, type Locale } from "@/lib/time";
-import type { Equipment } from "@/lib/types";
+import { liveStatus, nextFreeSlot } from "@/lib/availability";
+import { displayName, pick } from "@/lib/content";
+import {
+  addDays, dayKey, formatDate, formatDuration, formatRange, formatRelativeDate, formatTime, formatWeekdayShort,
+  startOfDay, zonedParts, type Locale,
+} from "@/lib/time";
 
 export async function generateMetadata() {
   const t = await getTranslations("nav");
-  return { title: t("equipment") };
+  return { title: t("now") };
 }
 
-type StatusFilter = "all" | "available" | "inuse" | "maintenance";
-const STATUS_FILTERS: StatusFilter[] = ["all", "available", "inuse", "maintenance"];
-
-const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
-const norm = (s: string | null | undefined) => (s ?? "").normalize("NFKC").toLowerCase();
-/** Language-independent key for a location chip, so ?area= survives a language switch. */
-/** Stable across UI languages (used in ?area=): the area in its original language. */
-const areaKey = (e: Equipment) => {
-  const src = sourceLang(e.translation_meta, "area");
-  return localize(e.area, (src ?? "en") as Locale, src).trim();
-};
-
-/** Screen 02 · Dashboard: my next bookings + live equipment list (FR-5.2, FR-3.1, FR-3.2). */
-export default async function DashboardPage({ searchParams }: PageProps<"/">) {
+/** Screen · Now (home): my next booking, what is available right now, what is busy. */
+export default async function NowPage() {
   const session = await requireSession();
-  const sp = await searchParams;
   const t = await getTranslations();
   const locale = (await getLocale()) as Locale;
   const tz = session.lab.timezone;
   const now = new Date();
   const today = dayKey(now, tz);
+  const labels = { today: t("day.today"), tomorrow: t("day.tomorrow") };
 
   const [equipment, mine] = await Promise.all([
+    // Include deactivated instruments so my bookings on them can be flagged (FR-2.3).
     listEquipment({ includeInactive: true }),
     myBookings(session.user.id, now),
   ]);
   const active = equipment.filter((e) => e.status !== "inactive");
-  const todays = active.length
-    ? // today plus two days, so "next free" can look past today's last booking
+  const schedule = active.length
+    ? // today plus two days, so "available from" can look past today's last booking
       await bookingsBetween(active.map((e) => e.id), startOfDay(today, tz), startOfDay(addDays(today, 3), tz))
     : [];
+  const eqById = new Map(equipment.map((e) => [e.id, e]));
+
+  // A time today reads 13:00; another day reads Tue, Dec 1 13:00.
+  const at = (d: Date) => (dayKey(d, tz) === today ? formatTime(d, tz) : `${formatDate(d, locale, tz)} ${formatTime(d, tz)}`);
+
+  // ── greeting ──
+  const firstName = displayName(session.user, locale).trim().split(/\s+/)[0] ?? "";
+  const hour = zonedParts(now, tz).h;
+  const greetKey = hour >= 5 && hour < 12 ? "greetMorning" : hour >= 12 && hour < 18 ? "greetAfternoon" : "greetEvening";
+  const labName = pick(session.lab, "name", locale) || t("brand");
+  const dateLong =
+    locale === "ja"
+      ? formatDate(now, locale, tz)
+      : new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", month: "long", day: "numeric" }).format(now);
+
+  // ── my next booking (the hero) and the rest of the week ──
+  const heroView = (b: ScheduleBooking): NextUpView => {
+    const e = eqById.get(b.equipmentId);
+    const start = new Date(b.start);
+    const end = new Date(b.end);
+    const running = start <= now;
+    const sameDay = dayKey(start, tz) === today;
+    const rel = running
+      ? t("dash.untilTime", { t: formatTime(end, tz) })
+      : sameDay
+        ? t("dash.inTime", { d: formatDuration(Math.max(1, Math.ceil((start.getTime() - now.getTime()) / 60_000)), locale) })
+        : formatRelativeDate(start, now, locale, tz, labels);
+    const range = formatRange(start, end, tz);
+    return {
+      id: b.id,
+      equipmentId: b.equipmentId,
+      start: b.start,
+      end: b.end,
+      purpose: b.purpose,
+      day: dayKey(start, tz),
+      range,
+      name: e ? pick(e, "name", locale) || e.code : "",
+      sub: [e ? pick(e, "location", locale) : "", b.purpose ?? ""].filter(Boolean).join(" · "),
+      rel,
+      when: `${formatRelativeDate(start, now, locale, tz, labels)} ${range}`,
+      running,
+      inactive: e?.status === "inactive",
+    };
+  };
+  const [first, ...rest] = mine.upcoming;
+  const hero = first ? heroView(first) : null;
+  const weekEnd = startOfDay(addDays(today, 7), tz);
+  const later = rest
+    .filter((b) => new Date(b.start) < weekEnd)
+    .slice(0, 4)
+    .map((b) => {
+      const e = eqById.get(b.equipmentId);
+      const start = new Date(b.start);
+      return {
+        id: b.id,
+        wd: formatWeekdayShort(start, locale, tz),
+        d: zonedParts(start, tz).d,
+        title: `${formatRange(start, new Date(b.end), tz)} · ${e ? pick(e, "name", locale) || e.code : ""}`,
+        sub: b.purpose || (e ? pick(e, "location", locale) : ""),
+      };
+    });
 
   // ── live status per instrument ──
   const byEq = new Map<string, ScheduleBooking[]>();
-  for (const b of todays) byEq.set(b.equipmentId, [...(byEq.get(b.equipmentId) ?? []), b]);
-  const bookers = new Map(todays.map((b) => [b.userId, b.userName])); // already in the viewer's language
-  const rows = active.map((e) => {
+  for (const b of schedule) byEq.set(b.equipmentId, [...(byEq.get(b.equipmentId) ?? []), b]);
+  const bookers = new Map(schedule.map((b) => [b.userId, b.userName])); // already in the viewer's language
+
+  type Avail = { id: string; code: string; name: string; until: string; slot: string | null };
+  type Busy = { id: string; code: string; name: string; who: string; when: string; kind: "inuse" | "maintenance"; pct: number | null };
+  const available: Avail[] = [];
+  const busy: Busy[] = [];
+  for (const e of active) {
     const intervals = (byEq.get(e.id) ?? []).map(toInterval);
-    const status = toStatusView(liveStatus(e, intervals, now, tz));
-    // FR-3.1: in-use instruments also show their next free slot.
-    const nextFree = status.kind === "inuse" ? nextFreeSlot(e, intervals, now, tz, 3)?.start.toISOString() : undefined;
-    return {
-      e,
-      status,
-      name: pick(e, "name", locale) || e.code,
-      loc: pick(e, "location", locale),
-      area: areaKey(e),
-      byName: status.userId ? bookers.get(status.userId) : undefined,
-      nextFree,
-    };
-  });
+    const s = liveStatus(e, intervals, now, tz);
+    const name = pick(e, "name", locale) || e.code;
+    if (s.kind === "available") {
+      const slot = nextFreeSlot(e, intervals, now, tz, 1);
+      available.push({
+        id: e.id,
+        code: e.code,
+        name,
+        until: s.freeUntil ? t("dash.untilT", { t: formatTime(s.freeUntil, tz) }) : t("dash.allDay"),
+        slot: slot ? formatTime(slot.start, tz) : null,
+      });
+    } else if (s.kind === "inuse") {
+      const next = nextFreeSlot(e, intervals, now, tz, 3);
+      const cur = intervals.find((b) => b.start <= now && b.end > now);
+      const span = cur ? s.until.getTime() - cur.start.getTime() : 0;
+      busy.push({
+        id: e.id,
+        code: e.code,
+        name,
+        who: (s.userId && bookers.get(s.userId)) || "",
+        when: next ? t("dash.availFrom", { t: at(next.start) }) : t("dash.inUseUntil", { t: at(s.until) }),
+        kind: "inuse",
+        pct: cur && span > 0 ? Math.round(((now.getTime() - cur.start.getTime()) / span) * 100) : null,
+      });
+    } else {
+      busy.push({
+        id: e.id,
+        code: e.code,
+        name,
+        who: pick(e, "maintenance_note", locale),
+        when: s.until ? t("dash.backOn", { d: formatDate(s.until, locale, tz) }) : t("dash.maintenance"),
+        kind: "maintenance",
+        pct: null,
+      });
+    }
+  }
+  // In-use first, then maintenance.
+  busy.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "inuse" ? -1 : 1));
 
-  // ── filters (server-side, from the URL) ──
-  const rawStatus = one(sp.status) as StatusFilter;
-  const status: StatusFilter = STATUS_FILTERS.includes(rawStatus) ? rawStatus : "all";
-  const areas = new Map<string, string>();
-  for (const e of active) if (areaKey(e) && !areas.has(areaKey(e))) areas.set(areaKey(e), pick(e, "area", locale));
-  const area = areas.has(one(sp.area)) ? one(sp.area) : "";
-  const q = one(sp.q).trim();
-  const nq = norm(q);
-  const items = rows.filter(
-    (r) =>
-      (status === "all" || r.status.kind === status) &&
-      (!area || r.area === area) &&
-      // FR-3.2: search matches the name in every language, plus the code.
-      (!nq || [...Object.values((r.e.name ?? {}) as Record<string, string>), r.e.code].some((s) => norm(s).includes(nq))),
-  );
-  const count = (k: StatusView["kind"]) => rows.filter((r) => r.status.kind === k).length;
-
-  const href = (p: { status?: StatusFilter; area?: string }) => {
-    const params = new URLSearchParams();
-    const s = p.status ?? status;
-    const a = p.area ?? area;
-    if (s !== "all") params.set("status", s);
-    if (a) params.set("area", a);
-    if (q) params.set("q", q);
-    const qs = params.toString();
-    return qs ? `/?${qs}` : "/";
-  };
-  const searchBase: Record<string, string> = {};
-  if (status !== "all") searchBase.status = status;
-  if (area) searchBase.area = area;
-
-  const statusChips = [
-    { key: "all" as const, label: t("dash.all"), Icon: SquaresFour },
-    { key: "available" as const, label: t("dash.chipAvailable", { n: count("available") }), Icon: CheckCircle },
-    { key: "inuse" as const, label: t("dash.chipInuse", { n: count("inuse") }), Icon: HourglassMedium },
-    { key: "maintenance" as const, label: t("dash.chipMaint", { n: count("maintenance") }), Icon: Wrench },
-  ];
-  const areaChips = [{ key: "", label: t("dash.allLoc") }, ...[...areas].map(([key, label]) => ({ key, label }))];
-
-  // ── my upcoming bookings (FR-5.2) ──
-  const eqById = new Map(equipment.map((e) => [e.id, e]));
-  const upcoming = mine.upcoming.map((b) => {
-    const e = eqById.get(b.equipmentId);
-    const start = new Date(b.start);
-    return {
-      id: b.id,
-      href: `/equipment/${b.equipmentId}?date=${dayKey(start, tz)}`,
-      when: formatRelativeDate(start, now, locale, tz, { today: t("day.today"), tomorrow: t("day.tomorrow") }),
-      range: formatRange(start, new Date(b.end), tz),
-      name: e ? pick(e, "name", locale) || e.code : "",
-      loc: e ? pick(e, "location", locale) : "",
-    };
-  });
-
-  const live = t("dash.live", { t: formatTime(now, tz) });
-  const chipStyle: React.CSSProperties = { whiteSpace: "nowrap", flex: "none", fontSize: 14 };
+  const bookAria = (a: Avail) => (a.slot ? t("dash.bookAtAria", { name: a.name, t: a.slot }) : t("dash.bookAria", { name: a.name }));
+  const bookLabel = (a: Avail) => (a.slot ? t("dash.bookAt", { t: a.slot }) : t("dash.book"));
+  const h2 = { margin: 0, fontSize: 18 } as const;
 
   return (
     <>
       <AppHeader session={session} />
       <AutoRefresh seconds={60} />
       <main
-        className="px-[var(--space-4)] pt-[var(--space-2)] md:px-[var(--space-8)] md:pt-[var(--space-4)]"
-        style={{ display: "flex", flexDirection: "column", gap: "var(--space-8)", paddingBottom: "var(--space-8)" }}
+        className="flex flex-col md:flex-row md:flex-wrap md:items-start px-[var(--space-4)] pt-[var(--space-2)] md:px-[var(--space-8)]"
+        style={{ gap: "var(--space-6) 28px", paddingBottom: "var(--space-8)", width: "100%", maxWidth: 1264, marginInline: "auto" }}
       >
-        {/* ── My upcoming bookings ── */}
-        <section aria-labelledby="up-h" style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
-          <div className="flex gap-[var(--space-3)] md:gap-[var(--space-4)]" style={{ alignItems: "baseline" }}>
-            <h2 id="up-h" className=" text-[20px] md:text-[22px]" style={{ margin: 0 }}>{t("dash.upcoming")}</h2>
-            <Link href="/bookings" className=" ml-auto md:ml-0" style={{ fontSize: 15, whiteSpace: "nowrap", padding: "8px 0" }}>
-              {t("dash.seeAll")}
-            </Link>
+        {/* ── left: greeting, next up, later this week ── */}
+        <div className="flex flex-col md:max-w-[440px] md:flex-[1_1_380px]" style={{ minWidth: 0, gap: 22 }}>
+          <div>
+            <div className="hidden md:block" style={{ fontSize: 14, color: "var(--muted)" }}>{dateLong}</div>
+            <div className="md:hidden" style={{ fontSize: 13, color: "var(--muted)" }}>{`${formatDate(now, locale, tz)} · ${labName}`}</div>
+            <h1 className="text-[24px] md:text-[34px]" style={{ margin: "4px 0 0", letterSpacing: "-0.03em", lineHeight: 1.2 }}>
+              {t(`dash.${greetKey}`, { name: firstName })}
+            </h1>
           </div>
-          {upcoming.length === 0 ? (
-            <div style={{ display: "flex", gap: "var(--space-3)", alignItems: "flex-start", padding: "var(--space-2) 0" }}>
-              <CalendarBlank weight="duotone" size={28} aria-hidden style={{ color: "var(--color-neutral-700)", flex: "none" }} />
-              <div>
-                <div style={{ fontSize: 16, fontWeight: 600 }}>{t("dash.noUp")}</div>
-                <div style={{ fontSize: 14, color: "var(--muted)", textWrap: "pretty" }}>{t("dash.noUpHint")}</div>
+
+          <NextUpCard next={hero} />
+
+          <div className="hidden md:block">
+          <section aria-labelledby="later-h" className="card" style={{ gap: 4, padding: 18 }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 6 }}>
+              <h2 id="later-h" style={{ margin: 0, fontSize: 16 }}>{t("dash.laterWeek")}</h2>
+              <Link href="/bookings" style={{ marginLeft: "auto", fontSize: 13.5, fontWeight: 600, textDecoration: "none" }}>
+                {t("dash.allBookings")}
+              </Link>
+            </div>
+            {later.length === 0 ? (
+              <p style={{ margin: 0, fontSize: 14, color: "var(--muted)" }}>{t("dash.noLater")}</p>
+            ) : (
+              <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                {later.map((w) => (
+                  <li key={w.id}>
+                    <Link href="/bookings" style={{ display: "flex", gap: 14, alignItems: "center", padding: "10px 8px", borderRadius: 12, textDecoration: "none", color: "inherit" }}>
+                      <span style={{ width: 46, textAlign: "center", flex: "none" }}>
+                        <span style={{ display: "block", fontSize: 11, color: "var(--muted)", textTransform: "uppercase" }}>{w.wd}</span>
+                        <span className="tabular" style={{ display: "block", fontSize: 19, fontWeight: 700 }}>{w.d}</span>
+                      </span>
+                      <span style={{ flex: 1, minWidth: 0 }}>
+                        <span className="tabular" style={{ display: "block", fontWeight: 600, fontSize: 14 }}>{w.title}</span>
+                        {w.sub && (
+                          <span style={{ display: "block", fontSize: 13, color: "var(--muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{w.sub}</span>
+                        )}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          </div>
+        </div>
+
+        {/* ── right: available now, busy now ── */}
+        <div className="flex flex-col md:pt-[56px] md:flex-[999_1_520px]" style={{ minWidth: 0, gap: 22 }}>
+          <section aria-labelledby="avail-h" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
+              <h2 id="avail-h" style={h2}>{t("dash.availNow")}</h2>
+              <span className="hidden md:inline" style={{ fontSize: 13, color: "var(--muted)" }}>
+                {t("dash.availCount", { n: available.length, total: active.length, t: formatTime(now, tz) })}
+              </span>
+              <Link href="/equipment" style={{ marginLeft: "auto", fontSize: 13.5, fontWeight: 600, textDecoration: "none", padding: "6px 0" }}>
+                {t("dash.allEquipment")}
+              </Link>
+            </div>
+
+            {active.length === 0 ? (
+              <div className="card" style={{ flexDirection: "row", alignItems: "flex-start", gap: "var(--space-3)" }}>
+                <Flask weight="duotone" size={28} aria-hidden style={{ color: "var(--color-neutral-700)", flex: "none" }} />
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: 15 }}>{t("dash.noEq")}</div>
+                  <div style={{ fontSize: 14, color: "var(--muted)", textWrap: "pretty" }}>{t("dash.noEqHint")}</div>
+                </div>
               </div>
-            </div>
-          ) : (
-            <>
-              {/* phone: next two, row cards */}
-              <ul className="flex md:hidden" style={{ listStyle: "none", margin: 0, padding: 0, flexDirection: "column", gap: "var(--space-3)" }}>
-                {upcoming.slice(0, 2).map((b) => (
-                  <li key={b.id}>
-                    <Link href={b.href} className="card" style={{ flexDirection: "row", alignItems: "center", gap: "var(--space-3)", minHeight: 76 }}>
-                      <div style={{ display: "flex", flexDirection: "column", gap: 2, flex: 1, minWidth: 0 }}>
-                        <span style={{ fontSize: 13, color: "var(--color-accent-700)" }}>{b.when}</span>
-                        <span className="tabular" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 17, lineHeight: 1.25 }}>
-                          {b.range} · {b.name}
-                        </span>
-                        {b.loc && <span style={{ fontSize: 13, color: "var(--muted)" }}>{b.loc}</span>}
-                      </div>
-                      <CaretRight weight="duotone" size={18} aria-hidden style={{ color: "var(--color-neutral-700)", flex: "none" }} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {/* desktop: grid of cards */}
-              <ul className=" hidden md:grid" style={{ listStyle: "none", margin: 0, padding: 0, gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: "var(--space-3)" }}>
-                {upcoming.slice(0, 4).map((b) => (
-                  <li key={b.id} style={{ display: "flex" }}>
-                    <Link href={b.href} className="card" style={{ gap: 4, flex: 1 }}>
-                      <span style={{ fontSize: 13, color: "var(--color-accent-700)" }}>{b.when}</span>
-                      <span className="tabular" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 22, lineHeight: 1.15 }}>{b.range}</span>
-                      <span style={{ fontSize: 15, lineHeight: 1.3 }}>{b.name}</span>
-                      {b.loc && <span style={{ fontSize: 13, color: "var(--muted)" }}>{b.loc}</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </section>
-
-        {/* ── Available now ── */}
-        <section aria-labelledby="now-h" className="flex gap-[var(--space-3)] md:gap-[var(--space-4)]" style={{ flexDirection: "column" }}>
-          <div className="flex gap-[2px] flex-col md:flex-row md:items-baseline md:gap-[var(--space-4)]" style={{ flexWrap: "wrap" }}>
-            <h1 id="now-h" className=" text-[30px] md:text-[36px]" style={{ margin: 0 }}>{t("dash.now")}</h1>
-            <span className="flex text-[13px] md:text-[14px]" style={{ color: "var(--muted)", alignItems: "center", gap: 6 }}>
-              <span aria-hidden style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--color-accent)" }} />
-              {live}
-            </span>
-          </div>
-
-          {active.length === 0 ? (
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "var(--space-2)", padding: "var(--space-6) 0", maxWidth: 460 }}>
-              <Flask weight="duotone" size={44} aria-hidden style={{ color: "var(--color-neutral-700)" }} />
-              <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 22 }}>{t("dash.noEq")}</div>
-              <p style={{ fontSize: 15, color: "var(--muted)", margin: 0, textWrap: "pretty" }}>{t("dash.noEqHint")}</p>
-            </div>
-          ) : (
-            <>
-              <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
-                <div className="flex flex-col gap-[var(--space-2)] md:flex-row md:flex-wrap md:items-center md:gap-x-[var(--space-6)]" style={{ }}>
-                  <nav
-                    aria-label={t("dash.filterStatus")}
-                    className="-mx-[var(--space-4)] px-[var(--space-4)] md:mx-0 md:px-0 md:flex-wrap md:overflow-visible"
-                    style={{ display: "flex", gap: "var(--space-2)", overflowX: "auto", paddingBlock: 2 }}
-                  >
-                    {statusChips.map(({ key, label, Icon }) => (
+            ) : available.length === 0 ? (
+              <p style={{ margin: 0, fontSize: 14, color: "var(--muted)" }}>{t("dash.noneAvail")}</p>
+            ) : (
+              <>
+                {/* phone: horizontally scrolling cards, each one tap to book */}
+                <ul
+                  className="flex md:hidden -mx-[var(--space-4)] px-[var(--space-4)]"
+                  style={{ listStyle: "none", gap: 10, overflowX: "auto", paddingBottom: 6, scrollSnapType: "x proximity", scrollPaddingInline: "var(--space-4)" }}
+                >
+                  {available.map((a) => (
+                    <li key={a.id} style={{ flex: "none", width: 168, scrollSnapAlign: "start" }}>
                       <Link
-                        key={key}
-                        href={href({ status: key })}
-                        replace
-                        scroll={false}
-                        aria-current={status === key ? "true" : undefined}
-                        className={`btn ${status === key ? "btn-primary" : "btn-secondary"}`}
-                        style={chipStyle}
+                        href={`/equipment/${a.id}?book=next`}
+                        className="card"
+                        style={{ padding: 14, gap: 8, height: "100%", borderRadius: 16 }}
                       >
-                        <Icon weight="duotone" size={17} aria-hidden />
-                        {label}
+                        <span className="code-badge" style={{ alignSelf: "flex-start", background: "var(--color-ok-100)", color: "var(--color-ok-800)" }}>{a.code}</span>
+                        <span style={{ fontWeight: 600, fontSize: 14, lineHeight: 1.25, minHeight: 36 }}>{a.name}</span>
+                        <span style={{ fontSize: 12.5, color: "var(--color-ok-800)" }}>{a.until}</span>
+                        <span className="btn btn-primary" style={{ marginTop: "auto", minHeight: 40, fontSize: 13, padding: "8px 10px" }}>{bookLabel(a)}</span>
                       </Link>
-                    ))}
-                  </nav>
-                  {areas.size > 0 && (
-                    <nav
-                      aria-label={t("dash.filterArea")}
-                      className="-mx-[var(--space-4)] px-[var(--space-4)] md:mx-0 md:px-0 md:flex-wrap md:overflow-visible"
-                      style={{ display: "flex", gap: "var(--space-2)", overflowX: "auto", paddingBlock: 2 }}
-                    >
-                      {areaChips.map(({ key, label }) => (
-                        <Link
-                          key={key || "all"}
-                          href={href({ area: key })}
-                          replace
-                          scroll={false}
-                          aria-current={area === key ? "true" : undefined}
-                          className={`btn ${area === key ? "btn-primary" : "btn-secondary"}`}
-                          style={chipStyle}
-                        >
-                          {label}
+                    </li>
+                  ))}
+                </ul>
+                {/* desktop: two-column grid */}
+                <ul className="hidden md:grid" style={{ listStyle: "none", margin: 0, padding: 0, gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
+                  {available.map((a) => (
+                    <li key={a.id} className="card" style={{ flexDirection: "row", alignItems: "center", gap: 14, padding: 16, borderRadius: 18 }}>
+                      <span className="code-badge code-badge-lg" style={{ background: "var(--color-ok-100)", color: "var(--color-ok-800)" }}>{a.code}</span>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <Link href={`/equipment/${a.id}`} style={{ display: "block", fontWeight: 600, fontSize: 14.5, color: "inherit", textDecoration: "none", lineHeight: 1.3 }}>
+                          {a.name}
                         </Link>
-                      ))}
-                    </nav>
-                  )}
-                </div>
-                <div className="flex flex-col md:flex-row md:items-center" style={{ gap: "var(--space-2) var(--space-4)" }}>
-                  <SearchBox q={q} base={searchBase} label={t("dash.search")} />
-                  <span className="hidden md:inline" aria-live="polite" style={{ fontSize: 14, color: "var(--muted)", marginLeft: "auto" }}>
-                    {t("dash.count", { n: items.length })}
-                  </span>
-                </div>
-              </div>
+                        <div style={{ fontSize: 12.5, color: "var(--color-ok-800)" }}>{a.until}</div>
+                      </div>
+                      <Link href={`/equipment/${a.id}?book=next`} className="btn btn-primary" aria-label={bookAria(a)} style={{ fontSize: 13.5, padding: "10px 14px" }}>
+                        {bookLabel(a)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
 
-              {items.length === 0 ? (
-                <p style={{ fontSize: 15, color: "var(--muted)", margin: 0 }}>
-                  {t("dash.noMatch")}{" "}
-                  <Link href="/" replace scroll={false}>{t("dash.clear")}</Link>
-                </p>
-              ) : (
-                <>
-                  {/* phone: list of cards linking to the detail page */}
-                  <ul className="flex md:hidden" style={{ listStyle: "none", margin: 0, padding: 0, flexDirection: "column", gap: "var(--space-2)" }}>
-                    {items.map((r) => (
-                      <li key={r.e.id}>
-                        <Link href={`/equipment/${r.e.id}`} className="card" style={{ flexDirection: "row", alignItems: "center", gap: "var(--space-3)", minHeight: 92 }}>
-                          <div style={{ display: "flex", flexDirection: "column", gap: 4, flex: 1, minWidth: 0 }}>
-                            <span style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 17, lineHeight: 1.25 }}>{r.name}</span>
-                            <span style={{ fontSize: 13, color: "var(--muted)" }}>{r.loc ? `${r.e.code} · ${r.loc}` : r.e.code}</span>
-                            <div style={{ marginTop: 2 }}>
-                              <StatusTag status={r.status} tz={tz} byName={r.byName} nextFree={r.nextFree} />
-                            </div>
-                          </div>
-                          <CaretRight weight="duotone" size={18} aria-hidden style={{ color: "var(--color-neutral-700)", flex: "none" }} />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  {/* desktop: card grid with photo and Book button */}
-                  <ul className=" hidden md:grid" style={{ listStyle: "none", margin: 0, padding: 0, gridTemplateColumns: "repeat(auto-fill, minmax(270px, 1fr))", gap: "var(--space-4)" }}>
-                    {items.map((r) => (
-                      <li key={r.e.id} className="card" style={{ padding: 0, gap: 0, overflow: "hidden" }}>
-                        <Link href={`/equipment/${r.e.id}`} tabIndex={-1} aria-hidden>
-                          <EquipmentPhoto url={r.e.photo_url} code={r.e.code} alt="" height={120} />
-                        </Link>
-                        <div style={{ display: "flex", flexDirection: "column", gap: 6, padding: "var(--space-3)", flex: 1 }}>
-                          <Link
-                            href={`/equipment/${r.e.id}`}
-                            style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 18, lineHeight: 1.25, textWrap: "pretty", color: "inherit", textDecoration: "none" }}
-                          >
-                            {r.name}
-                          </Link>
-                          <span style={{ fontSize: 13, color: "var(--muted)" }}>{r.loc ? `${r.e.code} · ${r.loc}` : r.e.code}</span>
-                          <div style={{ marginTop: "auto", paddingTop: "var(--space-2)" }}>
-                            <StatusTag status={r.status} tz={tz} byName={r.byName} nextFree={r.nextFree} />
-                          </div>
-                          <div style={{ display: "flex", justifyContent: "flex-end", paddingTop: "var(--space-1)" }}>
-                            {r.status.kind === "maintenance" ? (
-                              <span className="btn btn-secondary" aria-disabled="true">{t("dash.book")}</span>
-                            ) : (
-                              <Link
-                                href={`/equipment/${r.e.id}?book=next`}
-                                className={`btn ${r.status.kind === "available" ? "btn-primary" : "btn-secondary"}`}
-                                aria-label={t("dash.bookAria", { name: r.name })}
-                              >
-                                {t("dash.book")}
-                              </Link>
-                            )}
-                          </div>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </>
+          {busy.length > 0 && (
+            <section aria-labelledby="busy-h" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <h2 id="busy-h" style={h2}>{t("dash.busyNow")}</h2>
+              {/* phone: one card per instrument */}
+              <ul className="flex md:hidden" style={{ listStyle: "none", margin: 0, padding: 0, flexDirection: "column", gap: 8 }}>
+                {busy.map((b) => (
+                  <li key={b.id}>
+                    <Link href={`/equipment/${b.id}`} className="card" style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 14, minHeight: 56 }}>
+                      <span style={{ flex: 1, minWidth: 0 }}>
+                        <span style={{ display: "block", fontWeight: 600, fontSize: 14 }}>{b.name}</span>
+                        <span style={{ display: "block", fontSize: 12.5 }}>
+                          {b.who && <span style={{ color: "var(--muted)" }}>{`${b.who} · `}</span>}
+                          <span style={{ color: b.kind === "inuse" ? "var(--color-accent-2-800)" : "var(--color-neutral-800)" }}>{b.when}</span>
+                        </span>
+                      </span>
+                      {b.kind === "inuse" && b.pct != null ? (
+                        <span aria-hidden style={{ width: 64, height: 6, borderRadius: 3, background: "var(--color-accent-2-200)", overflow: "hidden", flex: "none" }}>
+                          <span style={{ display: "block", height: "100%", width: `${b.pct}%`, background: "var(--color-accent-2)" }} />
+                        </span>
+                      ) : (
+                        <Wrench weight="duotone" size={18} aria-hidden style={{ color: "var(--color-neutral-700)", flex: "none" }} />
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {/* desktop: one card, a row per instrument */}
+              <div className="hidden md:block">
+              <ul className="card" style={{ listStyle: "none", margin: 0, padding: "6px 18px", gap: 0, borderRadius: 18 }}>
+                {busy.map((b, i) => (
+                  <li key={b.id} style={{ borderTop: i ? "1px solid var(--color-neutral-200)" : undefined }}>
+                    <Link href={`/equipment/${b.id}`} style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 0", color: "inherit", textDecoration: "none" }}>
+                      {b.kind === "inuse" ? (
+                        <HourglassMedium weight="duotone" size={18} aria-hidden style={{ color: "var(--color-accent-2-700)", flex: "none" }} />
+                      ) : (
+                        <Wrench weight="duotone" size={18} aria-hidden style={{ color: "var(--color-neutral-700)", flex: "none" }} />
+                      )}
+                      <span style={{ flex: 1, minWidth: 0 }}>
+                        <span style={{ fontWeight: 600, fontSize: 14 }}>{b.name}</span>
+                        {b.who && <span style={{ fontSize: 13, color: "var(--muted)" }}>{` · ${b.who}`}</span>}
+                      </span>
+                      <span style={{ fontSize: 13, fontWeight: 500, color: b.kind === "inuse" ? "var(--color-accent-2-800)" : "var(--color-neutral-800)", whiteSpace: "nowrap" }}>
+                        {b.when}
+                      </span>
+                      <ArrowRight size={14} aria-hidden style={{ color: "var(--color-neutral-500)", flex: "none" }} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              </div>
+            </section>
           )}
-        </section>
+        </div>
       </main>
     </>
   );

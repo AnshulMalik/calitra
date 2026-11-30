@@ -15,7 +15,7 @@ export default async function QrNotFound() {
         <QrCode size={44} weight="duotone" style={{ color: "var(--color-accent-700)" }} aria-hidden />
         <h1 style={{ fontSize: 30, margin: 0 }}>{t("notFound")}</h1>
         <p style={{ margin: 0, color: "var(--color-neutral-800)" }}>{t("notFoundSub")}</p>
-        <Link href="/" className="btn btn-primary btn-block" style={{ minHeight: 56, fontSize: 17 }}>{t("toList")}</Link>
+        <Link href="/equipment" className="btn btn-primary btn-block" style={{ minHeight: 56, fontSize: 17 }}>{t("toList")}</Link>
       </main>
     </div>
   );

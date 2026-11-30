@@ -111,18 +111,40 @@ npm run i18n:backfill  # sync sign-in email language; translate missing language
 
 ## Deploying (calitra.app)
 
-1. Create a Supabase project in **Tokyo (ap-northeast-1)** (NFR-6). Link it with `supabase link` and run
-   `supabase db push` to apply `supabase/migrations`.
-2. In Supabase Auth settings: turn off sign-ups, set the Site URL to the app URL, add `<app-url>/**` to the redirect
-   URLs, and paste `supabase/templates/magic_link.html` into the *Magic Link* email template. Configure custom
-   SMTP: the built-in sender is rate-limited and only for testing.
-3. Add the first admin: create the user in Supabase Auth, then insert their `labs` and `users` rows. Admins
-   add everything else in the app. For a throwaway demo you can instead run the seed against a **fresh,
-   empty** project with `SEED_ALLOW_REMOTE=1 npm run db:seed`. ⚠️ The seed deletes every user and booking,
-   so it refuses to run against a non-local database without that flag.
-4. Deploy to Vercel (functions in `hnd1`, set in `vercel.json`) with env vars `NEXT_PUBLIC_SUPABASE_URL`,
-   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `APP_URL` (used in QR codes and email links)
-   and `GOOGLE_TRANSLATE_API_KEY`.
+The Vercel project `calitra` deploys this repo; calitra.app points at it. Production needs a Supabase project, an
+email sender, and a few environment variables.
+
+1. **Supabase project** (Dashboard → New project): name `calitra`, region **Northeast Asia (Tokyo)**, choose a
+   strong database password. Then, from this folder:
+   ```bash
+   supabase link --project-ref <ref>      # asks for the database password
+   supabase db push                       # applies supabase/migrations
+   ```
+2. **Supabase Auth settings** (Dashboard → Authentication):
+   - *Sign In / Providers → Email*: enabled. *Allow new users to sign up*: **off** (labs are created by `/signup`
+     and admins on the server; nobody can create an account directly).
+   - *URL Configuration*: Site URL `https://calitra.app`; Redirect URLs `https://calitra.app/**` and
+     `https://*-anshul-maliks-projects.vercel.app/**` (previews).
+   - *Emails → Magic Link*: subject
+     `{{ if eq .Data.lang "en" }}Sign in to Calitra{{ else }}Calitraへのログイン{{ end }}` and body: the contents of
+     `supabase/templates/magic_link.html`.
+   - *Emails → SMTP Settings*: custom SMTP from Resend: host `smtp.resend.com`, port `465`, user `resend`, password
+     = a Resend API key, sender `no-reply@calitra.app`, name `Calitra`. (Supabase's built-in sender only reaches
+     team members and is rate-limited.)
+   - *Rate Limits*: raise "emails per hour" to suit (Resend's free tier allows 100/day, 3,000/month).
+3. **Resend** (Vercel Marketplace or resend.com): add the domain `calitra.app` and create the DNS records it
+   shows (SPF/DKIM) in Vercel → Domains → calitra.app → DNS. Wait for "Verified".
+4. **Vercel environment variables** (Production and Preview):
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (Supabase → Project
+   Settings → API Keys), `APP_URL=https://calitra.app` (QR codes and email links), `GOOGLE_TRANSLATE_API_KEY`,
+   `CALITRA_OPERATORS=<your email>`.
+5. **First lab**: open https://calitra.app/signup (or `/operator` as an operator) and create the lab. Its admin
+   gets the sign-in email; the QR stickers printed from the app point at `https://calitra.app/q/…`.
+6. **Check**: sign in by email on a phone, scan a printed sticker, book a slot. Then run
+   `npm run i18n:backfill` locally against production only if content was saved while translation was down
+   (point `.env.local` at production temporarily; the script never deletes anything).
+
+The demo seed (`npm run db:seed`) is for local development; it refuses to run against a remote database.
 
 Microsoft (Entra ID) sign-in can be added later as a Supabase OAuth provider. `users.id` is the auth user id,
 and accounts are matched by email, so existing records won't need rework.

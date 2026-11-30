@@ -13,7 +13,7 @@ test("signs in by emailed magic link and returns to the scanned instrument", asy
   await page.goto(`/q/${qr_token}`);
   await expect(page).toHaveURL(/\/login\?next=/);
   await page.getByLabel(/University email|大学のメールアドレス/).fill(MEMBER_EN);
-  await page.getByRole("button", { name: /Send sign-in link|ログインリンクを送信/ }).click();
+  await page.getByRole("button", { name: /Email me a sign-in link|ログインリンクをメールで受け取る/ }).click();
   await expect(page.getByRole("status")).toBeVisible();
 
   let html = "";

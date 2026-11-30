@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getOperatorEmail } from "@/lib/operator";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { localize } from "@/lib/content";
+import { LabMark } from "@/components/AppHeader";
 import { LangSwitch } from "@/components/LangSwitch";
 import type { Locale } from "@/lib/time";
 import { OperatorConsole, type LabRow } from "./OperatorConsole";
@@ -39,10 +40,13 @@ export default async function OperatorPage() {
     };
   });
   return (
-    <main className="px-4 pt-3 pb-10 md:px-8" style={{ maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-4)", paddingTop: "var(--space-2)" }}>
-        <span style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 19 }}>{t("brand")}</span>
-        <span className="text-muted" style={{ fontSize: 13 }}>{operator}</span>
+    <main className="px-4 pt-4 pb-10 md:px-8 md:pt-5" style={{ width: "100%", maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: 20 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
+        <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <LabMark name={t("brand")} />
+          <span style={{ fontWeight: 650, fontSize: 15 }}>{t("brand")}</span>
+        </span>
+        <span className="tag tag-neutral" style={{ overflowWrap: "anywhere" }}>{operator}</span>
         <div style={{ marginLeft: "auto" }}><LangSwitch /></div>
       </div>
       <OperatorConsole labs={rows} locale={locale} />

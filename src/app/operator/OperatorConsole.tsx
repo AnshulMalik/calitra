@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { CheckCircle, Prohibit, WarningCircle } from "@phosphor-icons/react";
 import { api, ApiError, errorCode } from "@/lib/client-api";
 import { LOCALES } from "@/i18n/locales";
 import { formatDate, type Locale } from "@/lib/time";
@@ -50,13 +51,21 @@ export function OperatorConsole({ labs, locale }: { labs: LabRow[]; locale: Loca
   return (
     <>
       <div>
-        <h1 style={{ margin: 0 }}>{t("operator.title")}</h1>
+        <h1 className="text-[28px] md:text-[32px]" style={{ margin: 0 }}>{t("operator.title")}</h1>
         <p className="text-muted" style={{ margin: "4px 0 0" }}>{t("operator.lede")} · {t("operator.count", { n: labs.length })}</p>
       </div>
-      {notice && <p role="status" className="tag tag-accent" style={{ display: "block", padding: "8px 12px", fontSize: 14, margin: 0 }}>{notice}</p>}
-      {error && <p role="alert" className="tag tag-accent-2" style={{ display: "block", padding: "8px 12px", fontSize: 14, margin: 0 }}>{error}</p>}
+      {notice && (
+        <p role="status" style={{ display: "flex", gap: 8, alignItems: "center", padding: "10px 14px", borderRadius: 14, fontSize: 14, margin: 0, background: "var(--color-ok-100)", color: "var(--color-ok-800)" }}>
+          <CheckCircle weight="bold" size={18} aria-hidden style={{ flex: "none" }} />{notice}
+        </p>
+      )}
+      {error && (
+        <p role="alert" style={{ display: "flex", gap: 8, alignItems: "center", padding: "10px 14px", borderRadius: 14, fontSize: 14, margin: 0, background: "var(--color-accent-2-100)", color: "var(--color-accent-2-800)" }}>
+          <WarningCircle weight="bold" size={18} aria-hidden style={{ flex: "none" }} />{error}
+        </p>
+      )}
 
-      <div style={{ overflowX: "auto" }}>
+      <div className="table-card">
         <table className="table" style={{ minWidth: 860 }}>
           <thead>
             <tr>
@@ -71,7 +80,7 @@ export function OperatorConsole({ labs, locale }: { labs: LabRow[]; locale: Loca
           </thead>
           <tbody>
             {labs.map((l) => (
-              <tr key={l.id} style={{ color: l.isActive ? undefined : "var(--muted)" }}>
+              <tr key={l.id} style={{ color: l.isActive ? undefined : "var(--color-neutral-700)" }}>
                 <td>
                   <div style={{ fontWeight: 600 }}>{l.name}</div>
                   <div className="text-muted" style={{ fontSize: 12.5 }}>{l.timezone} · {l.via === "signup" ? t("operator.viaSignup") : t("operator.viaOperator")}</div>
@@ -80,9 +89,15 @@ export function OperatorConsole({ labs, locale }: { labs: LabRow[]; locale: Loca
                 <td className="tabular">{l.members}</td>
                 <td className="tabular">{l.instruments}</td>
                 <td>{formatDate(new Date(l.createdAt), locale, "UTC")}</td>
-                <td>{l.isActive ? t("operator.active") : t("operator.disabled")}</td>
+                <td>
+                  {l.isActive ? (
+                    <span className="tag tag-ok"><CheckCircle weight="bold" size={13} aria-hidden />{t("operator.active")}</span>
+                  ) : (
+                    <span className="tag tag-neutral"><Prohibit weight="bold" size={13} aria-hidden />{t("operator.disabled")}</span>
+                  )}
+                </td>
                 <td style={{ textAlign: "right" }}>
-                  <button type="button" className={l.isActive ? "btn btn-danger" : "btn btn-secondary"} onClick={() => toggle(l)}>
+                  <button type="button" className={l.isActive ? "btn btn-danger" : "btn btn-soft"} style={{ padding: "8px 14px", fontSize: 13 }} onClick={() => toggle(l)}>
                     {l.isActive ? t("operator.disable") : t("operator.enable")}
                   </button>
                 </td>
@@ -92,7 +107,7 @@ export function OperatorConsole({ labs, locale }: { labs: LabRow[]; locale: Loca
         </table>
       </div>
 
-      <form onSubmit={create} className="card" style={{ maxWidth: 640, gap: "var(--space-3)" }}>
+      <form onSubmit={create} className="card" style={{ maxWidth: 680, gap: 16, padding: "20px 20px 22px", borderRadius: 22 }}>
         <h2 style={{ fontSize: 20, margin: 0 }}>{t("operator.createTitle")}</h2>
         <div className="field"><label htmlFor="op-lab">{t("signup.labName")}</label><input id="op-lab" className="input" required value={v.labName} onChange={set("labName")} /></div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: "var(--space-3)" }}>
@@ -106,7 +121,7 @@ export function OperatorConsole({ labs, locale }: { labs: LabRow[]; locale: Loca
           </div>
           <div className="field"><label htmlFor="op-tz">{t("signup.timezone")}</label><input id="op-tz" className="input" required value={v.timezone} onChange={set("timezone")} /></div>
         </div>
-        <div><button type="submit" className="btn btn-primary" disabled={busy}>{t("operator.create")}</button></div>
+        <div><button type="submit" className="btn btn-primary btn-lg" disabled={busy}>{t("operator.create")}</button></div>
       </form>
     </>
   );

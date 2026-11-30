@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppHeader } from "@/components/AppHeader";
+import { AdminTabs } from "@/components/admin/AdminTabs";
 import { UsersAdmin, type AdminUserRow } from "@/components/admin/UsersAdmin";
 import { upcomingBookingsByUser } from "@/components/admin/counts";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
@@ -35,7 +36,7 @@ export default async function AdminUsersPage() {
   return (
     <>
       <AppHeader session={session} />
-      <UsersAdmin users={users} meId={session.user.id} locale={locale} defaultLang={defaultLang} />
+      <UsersAdmin users={users} meId={session.user.id} locale={locale} defaultLang={defaultLang} tabs={<AdminTabs current="users" />} />
     </>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSession } from "@/lib/session";
+import { LabMark } from "@/components/AppHeader";
 import { LangSwitch } from "@/components/LangSwitch";
 import type { Locale } from "@/lib/time";
 import { SignupForm } from "./SignupForm";
@@ -17,19 +18,22 @@ export default async function SignupPage() {
   const t = await getTranslations();
   const locale = (await getLocale()) as Locale;
   return (
-    <main className="px-4 pt-3 pb-10 md:px-24 md:pt-6" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
+    <main className="px-4 pt-4 pb-10 md:px-8 md:pt-5" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
-        <Link href="/" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 18, color: "inherit", textDecoration: "none" }}>{t("brand")}</Link>
+        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, color: "inherit", textDecoration: "none", minHeight: 44 }}>
+          <LabMark name={t("brand")} />
+          <span style={{ fontWeight: 650, fontSize: 15 }}>{t("brand")}</span>
+        </Link>
         <div style={{ marginLeft: "auto" }}>
           <LangSwitch size="lg" />
         </div>
       </div>
-      <div className="mt-12 md:mt-16" style={{ maxWidth: 520, display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
-        <h1 style={{ fontSize: 40, margin: 0 }}>{t("signup.title")}</h1>
-        <p style={{ fontSize: 16, color: "var(--muted)", margin: 0 }}>{t("signup.lede")}</p>
+      <div className="mt-10 md:mt-14" style={{ width: "100%", maxWidth: 560, marginInline: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
+        <h1 className="text-[30px] md:text-[36px]" style={{ margin: 0, lineHeight: 1.1, letterSpacing: "-0.03em" }}>{t("signup.title")}</h1>
+        <p style={{ fontSize: 15.5, color: "var(--muted)", margin: 0, textWrap: "pretty" }}>{t("signup.lede")}</p>
         <SignupForm locale={locale} defaultTimeZone={locale === "ja" ? "Asia/Tokyo" : "UTC"} />
-        <p style={{ fontSize: 14, color: "var(--muted)", margin: 0 }}>
-          {t("signup.haveAccount")} <Link href="/login" style={{ textDecoration: "underline" }}>{t("signup.signIn")}</Link>
+        <p style={{ fontSize: 14, color: "var(--muted)", margin: "6px 0 0", textAlign: "center" }}>
+          {t("signup.haveAccount")} <Link href="/login" style={{ textDecoration: "underline", fontWeight: 600 }}>{t("signup.signIn")}</Link>
         </p>
       </div>
     </main>

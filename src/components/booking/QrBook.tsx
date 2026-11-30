@@ -7,7 +7,7 @@ import type { Me, SheetEquipment } from "./util";
 
 /**
  * QR landing primary action (FR-7.3): one big button that opens the booking
- * sheet pre-filled with the next free slot. Book now → Book → done.
+ * sheet pre-filled with the next slot. Book next slot → Book → done.
  */
 export function QrBook({ eq, tz, me, bookings, slot, label, sub }: {
   eq: SheetEquipment;
@@ -28,12 +28,12 @@ export function QrBook({ eq, tz, me, bookings, slot, label, sub }: {
     <>
       <button
         type="button"
-        className="btn btn-primary btn-block"
+        className="btn btn-primary btn-block btn-xl"
         onClick={() => setOpen((o) => ({ key: (o?.key ?? 0) + 1, start: slot.start, end: slot.end }))}
-        style={{ minHeight: 76, flexDirection: "column", gap: 2 }}
+        style={{ minHeight: 76, borderRadius: 22 }}
       >
-        <span style={{ fontSize: 22 }}>{label}</span>
-        <span className="tabular" style={{ fontSize: 15, fontWeight: 400 }}>{sub}</span>
+        <span style={{ fontSize: 20, fontWeight: 700 }}>{label}</span>
+        <span className="tabular" style={{ fontSize: 14, fontWeight: 500, opacity: 0.92 }}>{sub}</span>
       </button>
       {open && (
         <BookingSheet

@@ -1,7 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ArrowRight, EnvelopeSimple } from "@phosphor-icons/react";
+import { EnvelopeSimple } from "@phosphor-icons/react";
 import { api, errorCode } from "@/lib/client-api";
 
 export function LoginForm({ next }: { next: string }) {
@@ -25,25 +25,21 @@ export function LoginForm({ next }: { next: string }) {
 
   if (state === "sent") {
     return (
-      <div role="status" style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
-        <div style={{ display: "flex", gap: "var(--space-3)", alignItems: "flex-start" }}>
-          <EnvelopeSimple size={32} weight="duotone" color="var(--color-accent)" aria-hidden />
-          <div>
-            <h2 style={{ fontSize: 22, margin: 0 }}>{t("login.sent")}</h2>
-            <p style={{ fontSize: 15, color: "var(--muted)", margin: 0, textWrap: "pretty" }}>{t("login.sentHint", { email })}</p>
-          </div>
-        </div>
-        <div>
-          <button type="button" className="btn btn-ghost" onClick={() => setState("idle")}>{t("login.again")}</button>
-        </div>
+      <div role="status" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 10, padding: "10px 4px 2px" }}>
+        <span aria-hidden style={{ width: 52, height: 52, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--color-accent-100)", color: "var(--color-accent)" }}>
+          <EnvelopeSimple size={26} weight="bold" />
+        </span>
+        <h2 style={{ fontSize: 20, margin: 0 }}>{t("login.sent")}</h2>
+        <p style={{ fontSize: 14.5, color: "var(--muted)", margin: 0, textWrap: "pretty", overflowWrap: "anywhere" }}>{t("login.sentHint", { email })}</p>
+        <button type="button" className="btn btn-soft" style={{ marginTop: 4 }} onClick={() => setState("idle")}>{t("login.again")}</button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }} noValidate>
+    <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 12 }} noValidate>
       <div className="field">
-        <label htmlFor="email" style={{ fontSize: 14 }}>{t("login.email")}</label>
+        <label htmlFor="email" style={{ fontSize: 13.5, color: "var(--color-neutral-800)" }}>{t("login.email")}</label>
         <input
           id="email"
           className="input"
@@ -57,22 +53,14 @@ export function LoginForm({ next }: { next: string }) {
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "email-error" : "email-hint"}
-          style={{ minHeight: 56, fontSize: 17 }}
+          style={{ minHeight: 54, borderRadius: 14 }}
         />
         {error && <span id="email-error" className="field-error">{error}</span>}
       </div>
-      <div className="flex">
-        <button
-          type="submit"
-          className="btn btn-primary w-full md:w-auto"
-          disabled={state === "sending" || !email.trim()}
-          style={{ minHeight: 56, fontSize: 18, paddingInline: "var(--space-6)" }}
-        >
-          {state === "sending" ? t("login.sending") : t("login.send")}
-          <ArrowRight size={20} weight="duotone" aria-hidden />
-        </button>
-      </div>
-      <p id="email-hint" style={{ fontSize: 14, color: "var(--muted)", margin: 0, textWrap: "pretty" }}>{t("login.hint")}</p>
+      <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={state === "sending" || !email.trim()} style={{ fontWeight: 700 }}>
+        {state === "sending" ? t("login.sending") : t("login.send")}
+      </button>
+      <p id="email-hint" style={{ fontSize: 13, color: "var(--muted)", margin: 0, textAlign: "center" }}>{t("login.hint")}</p>
     </form>
   );
 }

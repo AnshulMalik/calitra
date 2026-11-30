@@ -3,7 +3,7 @@ import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
-  ArrowCounterClockwise, CheckCircle, MinusCircle, PaperPlaneTilt, PencilSimple, Prohibit, ShieldCheck, User, UserPlus,
+  ArrowCounterClockwise, CheckCircle, MinusCircle, PaperPlaneTilt, PencilSimple, Prohibit, UserPlus,
 } from "@phosphor-icons/react";
 import { api, ApiError, errorCode } from "@/lib/client-api";
 import { LOCALES } from "@/i18n/locales";
@@ -23,8 +23,10 @@ type Filter = "all" | "active" | "inactive";
 const isShownLocale = (l: string): l is Locale => (LOCALES as readonly string[]).includes(l);
 
 /** Admin · Users: table on desktop, cards on phones. */
-export function UsersAdmin({ users, meId, locale, defaultLang }: {
+export function UsersAdmin({ users, meId, locale, defaultLang, tabs }: {
   users: AdminUserRow[]; meId: string; locale: Locale; defaultLang: Locale;
+  /** The Equipment | Users switch (server-rendered). */
+  tabs: React.ReactNode;
 }) {
   const t = useTranslations("adm");
   const te = useTranslations("errors");
@@ -83,91 +85,104 @@ export function UsersAdmin({ users, meId, locale, defaultLang }: {
   }
 
   const avatar = (u: AdminUserRow) => (
-    <span aria-hidden style={{ width: 34, height: 34, flex: "none", borderRadius: "50%", background: "var(--color-neutral-200)", display: "grid", placeItems: "center", fontSize: 13, fontWeight: 600 }}>
+    <span aria-hidden style={{
+      width: 36, height: 36, flex: "none", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: 12.5, fontWeight: 600,
+      background: u.is_active ? "var(--color-accent-100)" : "var(--color-neutral-200)",
+      color: u.is_active ? "var(--color-accent-700)" : "var(--color-neutral-700)",
+    }}>
       {userInitials(u)}
     </span>
   );
 
   const nameBlock = (u: AdminUserRow) => (
-    <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", minWidth: 0 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
       {avatar(u)}
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontWeight: 600, fontSize: 15, lineHeight: 1.3, display: "flex", flexWrap: "wrap", gap: "2px 8px", alignItems: "center" }}>
+        <div style={{ fontWeight: 600, lineHeight: 1.3, display: "flex", flexWrap: "wrap", gap: "2px 8px", alignItems: "center" }}>
           {u.name}
-          {u.id === meId && <span className="tag tag-outline" style={{ fontSize: 11, padding: "0 6px", fontWeight: 400 }}>{t("you")}</span>}
+          {u.id === meId && <span className="tag tag-outline" style={{ fontSize: 11, padding: "0 7px" }}>{t("you")}</span>}
+          {!u.is_active && (
+            <span className="tag tag-neutral" style={{ fontSize: 11.5, padding: "1px 8px" }}>
+              <MinusCircle weight="bold" size={12} aria-hidden />{t("userInactive")}
+            </span>
+          )}
         </div>
+        <div style={{ fontSize: 12.5, color: "var(--muted)", wordBreak: "break-all" }}>{u.email}</div>
       </div>
     </div>
   );
 
-  const roleControl = (u: AdminUserRow) => (
-    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-      {roleOf(u) === "admin" ? (
-        <ShieldCheck weight="duotone" size={18} aria-hidden style={{ color: "var(--color-accent-2-700)", flex: "none" }} />
-      ) : (
-        <User weight="duotone" size={18} aria-hidden style={{ color: "var(--muted)", flex: "none" }} />
-      )}
+  /** Role as a pill (dark for admins) that is also the control to change it. */
+  const roleControl = (u: AdminUserRow) => {
+    const admin = roleOf(u) === "admin";
+    const off = locked(u) || busy === u.id || !u.is_active;
+    return (
       <select
         className="input"
-        style={{ width: "auto", minWidth: "8.5em", fontSize: 14, minHeight: 44 }}
+        style={{
+          width: "auto", minHeight: 44, padding: "0 32px 0 14px", fontSize: 13, fontWeight: 600, borderRadius: 999, borderColor: "transparent",
+          backgroundColor: admin ? "var(--color-text)" : "var(--color-neutral-200)",
+          color: admin ? "#fff" : "var(--color-neutral-800)",
+          backgroundPosition: "calc(100% - 17px) 50%, calc(100% - 12px) 50%",
+          cursor: off ? "not-allowed" : "pointer", opacity: 1,
+        }}
         aria-label={t("roleOf", { name: u.name })}
         title={locked(u) ? t("lastAdminHint") : undefined}
         value={roleOf(u)}
-        disabled={locked(u) || busy === u.id || !u.is_active}
+        disabled={off}
         onChange={(e) => void changeRole(u, e.target.value as Role)}
       >
         <option value="member">{t("member")}</option>
         <option value="admin">{t("admin")}</option>
       </select>
-    </div>
-  );
+    );
+  };
 
-  const statusLabel = (u: AdminUserRow) => (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 14, whiteSpace: "nowrap" }}>
-      {u.is_active ? <CheckCircle weight="duotone" size={16} aria-hidden style={{ color: "var(--color-accent-700)" }} /> : <MinusCircle weight="duotone" size={16} aria-hidden />}
-      {u.is_active ? t("userActive") : t("userInactive")}
-    </span>
-  );
-
-  const editName = (u: AdminUserRow, phone = false) => (
-    <button type="button" className={phone ? "btn btn-secondary" : "btn btn-ghost"} disabled={busy === u.id}
-      aria-label={t("editNameOf", { name: u.name })} onClick={() => setRenaming(u)}>
-      <PencilSimple weight="duotone" size={16} />{t("editName")}
+  const sz = { minHeight: 44, padding: "8px 12px", fontSize: 13 } as const;
+  const editName = (u: AdminUserRow) => (
+    <button type="button" className="btn btn-soft" style={sz} disabled={busy === u.id}
+      onClick={() => setRenaming(u)}>
+      <PencilSimple weight="bold" size={15} />{t("edit")}<span className="sr-only"> {u.name}</span>
     </button>
   );
 
-  const toggle = (u: AdminUserRow, phone = false) =>
+  const toggle = (u: AdminUserRow) =>
     u.is_active ? (
-      <button type="button" className={phone ? "btn btn-secondary" : "btn btn-ghost"} style={phone ? undefined : { color: "var(--color-neutral-800)" }}
+      <button type="button" className="btn btn-danger" style={sz}
         disabled={locked(u) || busy === u.id} title={locked(u) ? t("lastAdminHint") : undefined} onClick={() => setDeact(u)}>
-        <Prohibit weight="duotone" size={16} />{t("deactivate")}
+        <Prohibit weight="bold" size={15} />{t("deactivate")}
       </button>
     ) : (
-      <button type="button" className={phone ? "btn btn-secondary" : "btn btn-ghost"} style={phone ? undefined : { color: "var(--color-neutral-800)" }}
+      <button type="button" className="btn btn-secondary" style={{ ...sz, color: "var(--color-accent-700)" }}
         disabled={busy === u.id} onClick={() => void reactivate(u)}>
-        <ArrowCounterClockwise weight="duotone" size={16} />{t("reactivate")}
+        <ArrowCounterClockwise weight="bold" size={15} />{t("reactivate")}
       </button>
     );
 
   const langName = (l: string) => (isShownLocale(l) ? t(`langName.${l}`) : l);
   const meLocked = users.some((u) => locked(u));
+  const counts: Record<Filter, number> = { all: users.length, active: activeCount, inactive: users.length - activeCount };
+  const dim = (u: AdminUserRow) => (u.is_active ? undefined : { color: "var(--color-neutral-700)" });
 
   return (
-    <main className="flex px-4 pt-2 pb-8 md:px-8 md:pt-4" style={{ flexDirection: "column", gap: "var(--space-6)" }}>
-      <div style={{ display: "flex", alignItems: "flex-end", gap: "var(--space-3) var(--space-4)", flexWrap: "wrap" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 2, marginRight: "auto" }}>
-          <h1 className=" text-[30px] md:text-[36px]" style={{ margin: 0 }}>{t("usersTitle")}</h1>
-          <span style={{ fontSize: 14, color: "var(--muted)" }}>{t("usersCount", { n: users.length, a: activeCount })}</span>
-        </div>
-        <div className="seg" role="radiogroup" aria-label={t("filterLabel")}>
+    <main className="flex px-4 pt-2 pb-28 md:px-8 md:pt-2 md:pb-10" style={{ flexDirection: "column", gap: 18 }}>
+      <h1 className="sr-only">{t("usersTitle")}</h1>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        {tabs}
+        <div role="group" aria-label={t("filterLabel")} style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           {([["all", t("all")], ["active", t("userActive")], ["inactive", t("userInactive")]] as const).map(([k, label]) => (
-            <button key={k} type="button" role="radio" aria-checked={filter === k} className="seg-opt" onClick={() => setFilter(k)}>{label}</button>
+            <button key={k} type="button" aria-pressed={filter === k} className="chip" style={{ minHeight: 44, paddingInline: 14 }} onClick={() => setFilter(k)}>
+              {label}
+              <span className="tabular" style={{ fontWeight: 500, opacity: 0.85 }}>{counts[k]}</span>
+            </button>
           ))}
         </div>
-        <SearchBox label={t("searchUsers")} onSearch={setQ} width={260} />
-        <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
-          <UserPlus weight="duotone" size={17} />{t("addUser")}
-        </button>
+        <div className="w-full md:w-auto md:ml-auto" style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          <div style={{ flex: "1 1 auto", minWidth: 0 }}><SearchBox label={t("searchUsers")} onSearch={setQ} width={260} /></div>
+          <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
+            <UserPlus weight="bold" size={16} />{t("addUser")}
+          </button>
+        </div>
       </div>
 
       {meLocked && <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>{t("lastAdminHint")}</p>}
@@ -176,50 +191,46 @@ export function UsersAdmin({ users, meId, locale, defaultLang }: {
         <p style={{ color: "var(--muted)" }}>{t("noUsers")}</p>
       ) : (
         <>
-          <div className="hidden md:block">
-            <table className="table">
+          <div className="table-card hidden md:block">
+            <table className="table" style={{ minWidth: 860 }}>
               <thead>
                 <tr>
                   <th>{t("userName")}</th>
-                  <th>{t("email")}</th>
                   <th>{t("role")}</th>
                   <th>{t("language")}</th>
-                  <th>{t("status")}</th>
+                  <th>{t("upcoming")}</th>
                   <th style={{ textAlign: "right" }}>{t("actions")}</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map((u) => {
-                  const dim = u.is_active ? undefined : { color: "var(--color-neutral-700)" };
-                  return (
-                    <tr key={u.id}>
-                      <td style={{ paddingBlock: "var(--space-3)", ...dim }}>{nameBlock(u)}</td>
-                      <td style={{ fontSize: 14, wordBreak: "break-all", verticalAlign: "middle", ...dim }}>{u.email}</td>
-                      <td style={{ verticalAlign: "middle" }}>{roleControl(u)}</td>
-                      <td style={{ fontSize: 14, whiteSpace: "nowrap", verticalAlign: "middle", ...dim }}>{langName(u.preferred_language)}</td>
-                      <td style={{ verticalAlign: "middle" }}>{statusLabel(u)}</td>
-                      <td style={{ textAlign: "right", whiteSpace: "nowrap", verticalAlign: "middle" }}>{editName(u)}{toggle(u)}</td>
-                    </tr>
-                  );
-                })}
+                {rows.map((u) => (
+                  <tr key={u.id}>
+                    <td style={dim(u)}>{nameBlock(u)}</td>
+                    <td>{roleControl(u)}</td>
+                    <td style={{ whiteSpace: "nowrap", ...dim(u) }}>{langName(u.preferred_language)}</td>
+                    <td className="tabular" style={dim(u)}>{u.upcoming || "—"}</td>
+                    <td style={{ textAlign: "right" }}>
+                      <div style={{ display: "inline-flex", gap: 6, justifyContent: "flex-end", flexWrap: "wrap" }}>{editName(u)}{toggle(u)}</div>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
 
-          <ul className="flex md:hidden" style={{ listStyle: "none", margin: 0, padding: 0, flexDirection: "column", gap: "var(--space-3)" }}>
+          <ul className="flex md:hidden" style={{ listStyle: "none", margin: 0, padding: 0, flexDirection: "column", gap: 12 }}>
             {rows.map((u) => (
-              <li key={u.id} className="card">
-                <div style={u.is_active ? undefined : { color: "var(--color-neutral-700)" }}>
-                  {nameBlock(u)}
-                  <div style={{ fontSize: 14, wordBreak: "break-all", marginTop: 6 }}>{u.email}</div>
-                  <div style={{ fontSize: 13, color: "var(--muted)" }}>{langName(u.preferred_language)}</div>
+              <li key={u.id} className="card" style={{ gap: 12 }}>
+                <div style={dim(u)}>{nameBlock(u)}</div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", fontSize: 13.5, color: "var(--muted)" }}>
+                  <span>{langName(u.preferred_language)}</span>
+                  <span>{t("upcomingN", { n: u.upcoming })}</span>
                 </div>
-                {statusLabel(u)}
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--space-2)", justifyContent: "space-between" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, justifyContent: "space-between" }}>
                   {roleControl(u)}
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
-                    {editName(u, true)}
-                    {toggle(u, true)}
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {editName(u)}
+                    {toggle(u)}
                   </div>
                 </div>
               </li>
@@ -401,7 +412,7 @@ function AddUserDialog({ defaultLang, locale, onClose, onAdded }: {
   const text = (k: "name" | "name_furigana" | "email", label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}, hint?: string) => (
     <div className="field">
       <label htmlFor={`${uid}-${k}`}>{label}</label>
-      <input id={`${uid}-${k}`} className="input" value={v[k]} onChange={set(k)} onKeyDown={imeGuard} {...extra} {...inv(k)} />
+      <input id={`${uid}-${k}`} className="input input-soft" value={v[k]} onChange={set(k)} onKeyDown={imeGuard} {...extra} {...inv(k)} />
       {err(k)}
       {hint && <span className="field-hint">{hint}</span>}
     </div>
@@ -514,7 +525,7 @@ function EditNameDialog({ user, locale, onClose, onDone }: {
       <form id={`${uid}-form`} onSubmit={submit} noValidate style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
         <div className="field">
           <label htmlFor={`${uid}-name`}>{t("userName")}</label>
-          <input id={`${uid}-name`} className="input" autoComplete="off" value={name}
+          <input id={`${uid}-name`} className="input input-soft" autoComplete="off" value={name}
             onChange={(e) => setName(e.target.value)} onKeyDown={imeGuard}
             {...(errs.name ? { "aria-invalid": true as const, "aria-describedby": `${uid}-name-e` } : {})} />
           {errs.name && <span id={`${uid}-name-e`} className="field-error">{errs.name}</span>}
@@ -523,7 +534,7 @@ function EditNameDialog({ user, locale, onClose, onDone }: {
         {askFurigana(locale) && (
           <div className="field">
             <label htmlFor={`${uid}-furigana`}>{t("furiganaL")}</label>
-            <input id={`${uid}-furigana`} className="input" autoComplete="off" value={furigana}
+            <input id={`${uid}-furigana`} className="input input-soft" autoComplete="off" value={furigana}
               onChange={(e) => setFurigana(e.target.value)} onKeyDown={imeGuard} />
             <span className="field-hint">{t("furiganaHint")}</span>
           </div>

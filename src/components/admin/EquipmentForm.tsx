@@ -264,7 +264,7 @@ export function EquipmentForm({
   const textField = (k: TextKey, label: string, hint?: string) => {
     const common = {
       id: `${uid}-${k}`,
-      className: "input",
+      className: "input input-soft",
       value: text[k],
       autoComplete: "off",
       onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setText((p) => ({ ...p, [k]: e.target.value })),
@@ -292,7 +292,7 @@ export function EquipmentForm({
     <div className="field">
       <label htmlFor={`${uid}-${k}`}>{label}</label>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <input id={`${uid}-${k}`} className="input tabular" type="number" inputMode="numeric" min={1} step={1}
+        <input id={`${uid}-${k}`} className="input input-soft tabular" type="number" inputMode="numeric" min={1} step={1}
           value={v[k]} onChange={set(k)} style={{ width: 96 }} {...inv(apiKey)} />
         <span style={{ fontSize: 14 }}>{unit}</span>
       </div>
@@ -346,12 +346,12 @@ export function EquipmentForm({
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))", gap: "var(--space-3)" }}>
                 <div className="field">
                   <label htmlFor={`${uid}-code`}>{t("code")}</label>
-                  <input id={`${uid}-code`} className="input" value={v.code} onChange={set("code")} onKeyDown={imeGuard} autoCapitalize="characters" {...inv("code")} />
+                  <input id={`${uid}-code`} className="input input-soft" value={v.code} onChange={set("code")} onKeyDown={imeGuard} autoCapitalize="characters" {...inv("code")} />
                   {err("code")}
                 </div>
                 <div className="field">
                   <label htmlFor={`${uid}-model`}>{t("model")}</label>
-                  <input id={`${uid}-model`} className="input" value={v.model} onChange={set("model")} onKeyDown={imeGuard} {...inv("model")} />
+                  <input id={`${uid}-model`} className="input input-soft" value={v.model} onChange={set("model")} onKeyDown={imeGuard} {...inv("model")} />
                   {err("model")}
                 </div>
               </div>
@@ -408,7 +408,7 @@ export function EquipmentForm({
                 {num("max", "max_slot_minutes", t("maxB"), t("minUnit"), maxN ? formatDuration(maxN, locale) : undefined)}
                 <div className="field">
                   <label htmlFor={`${uid}-step`}>{t("stepB")}</label>
-                  <select id={`${uid}-step`} className="input" value={v.step} onChange={set("step")} {...inv("slot_step_minutes")}>
+                  <select id={`${uid}-step`} className="input input-soft" value={v.step} onChange={set("step")} {...inv("slot_step_minutes")}>
                     {STEPS.map((s) => <option key={s} value={s}>{formatDuration(s, locale)}</option>)}
                   </select>
                   {err("slot_step_minutes")}
@@ -439,7 +439,7 @@ export function EquipmentForm({
                 <>
                   <div className="field" style={{ maxWidth: 260 }}>
                     <label htmlFor={`${uid}-back`}>{t("maintBack")}</label>
-                    <input id={`${uid}-back`} className="input" type="date" value={v.back} onChange={set("back")} {...inv("maintenance_until")} />
+                    <input id={`${uid}-back`} className="input input-soft" type="date" value={v.back} onChange={set("back")} {...inv("maintenance_until")} />
                     {err("maintenance_until")}
                     <span className="field-hint">{t("maintBackHint")}</span>
                   </div>

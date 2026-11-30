@@ -10,14 +10,8 @@
     "undo": "元に戻す",
     "again": "もう一度予約",
     "empty": "まだ予約はありません",
-    "emptyHint": "機器を選んで空き時間をタップするだけで予約できます。",
+    "emptyHint": "機器を選んで時間を指定するだけで予約できます。",
     "browse": "機器を探す",
-    "when": "日時",
-    "instrument": "機器",
-    "location": "設置場所",
-    "purpose": "利用目的",
-    "status": "状態",
-    "actions": "操作",
     "endNow": "今すぐ終了",
     "inProgress": "利用中",
     "ended": "予約を終了しました",
@@ -31,6 +25,8 @@
     "editAria": "変更：{name}、{when}",
     "cancelAria": "取消：{name}、{when}",
     "endAria": "今すぐ終了：{name}",
-    "againAria": "もう一度予約：{name}"
+    "againAria": "もう一度予約：{name}",
+    "upcomingCount": "今後の予約 {n}件",
+    "tabUpcoming": "今後 · {n}"
   }
 }

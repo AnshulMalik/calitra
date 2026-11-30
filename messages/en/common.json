@@ -2,6 +2,7 @@
   "brand": "Calitra",
   "app": "Lab equipment booking",
   "nav": {
+    "now": "Now",
     "equipment": "Equipment",
     "bookings": "My bookings",
     "scan": "Scan QR",
@@ -14,10 +15,10 @@
     "inUseUntil": "In use until {t}",
     "maint": "Maintenance",
     "maintUntil": "Under maintenance until {d}",
-    "freeUntil": "Free until {t}",
-    "freeRest": "Free for the rest of today",
+    "freeUntil": "Available until {t}",
+    "freeRest": "Available for the rest of today",
     "by": "by {n}",
-    "nextFree": "Next free {t}"
+    "nextFree": "Next available {t}"
   },
   "day": {
     "today": "Today",

@@ -2,20 +2,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+/** Which top-level section a path belongs to (header pills and phone tabs). */
 export function activeSection(path: string): string {
-  if (path.startsWith("/admin/equipment")) return "adminEq";
-  if (path.startsWith("/admin/users")) return "adminUsers";
+  if (path.startsWith("/admin")) return "admin";
   if (path.startsWith("/bookings")) return "bookings";
   if (path.startsWith("/scan")) return "scan";
-  return "equipment";
+  if (path.startsWith("/equipment") || path.startsWith("/q/")) return "equipment";
+  return "now";
 }
 
 export function NavLinks({ links }: { links: { href: string; label: string; match: string }[] }) {
   const current = activeSection(usePathname());
   return (
-    <nav className="nav" style={{ display: "flex", gap: "var(--space-4)", flexWrap: "wrap" }}>
+    <nav className="nav-pills" aria-label="Main">
       {links.map((l) => (
-        <Link key={l.href} href={l.href} aria-current={l.match === current ? "page" : undefined} style={{ padding: "var(--space-1) 0", minHeight: 44, display: "inline-flex", alignItems: "center" }}>
+        <Link key={l.href} href={l.href} aria-current={l.match === current ? "page" : undefined}>
           {l.label}
         </Link>
       ))}
