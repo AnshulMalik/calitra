@@ -237,7 +237,7 @@ otp_expiry = 3600
 
 # Uncomment to customize email template
 [auth.email.template.magic_link]
-subject = "{{ if eq .Data.lang \"en\" }}Sign in to Calitra{{ else }}Calitraへのログイン{{ end }}"
+subject = "{{ if eq .Data.lang \"ja\" }}Calitraへのログイン{{ else }}Sign in to Calitra{{ end }}"
 content_path = "./supabase/templates/magic_link.html"
 
 # [auth.email.template.invite]

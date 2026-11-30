@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/content";
 import { readJson } from "@/lib/api";
+import { getLocale } from "next-intl/server";
 import { operatorEmails } from "@/lib/operator";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -21,7 +22,9 @@ export async function POST(request: NextRequest) {
 
   // Operators need not belong to a lab: their sign-in account is created on first use.
   if (operatorEmails().includes(email)) {
-    const { error: createError } = await createAdminClient().auth.admin.createUser({ email, email_confirm: true });
+    const { error: createError } = await createAdminClient().auth.admin.createUser({
+      email, email_confirm: true, user_metadata: { lang: await getLocale() },
+    });
     if (createError && createError.code !== "email_exists") console.error("operator createUser failed", createError.code, createError.message);
   }
 
