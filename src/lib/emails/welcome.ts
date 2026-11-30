@@ -36,7 +36,7 @@ export async function welcomeEmail(opts: {
     .map(
       ([title, body], i) => `
         <tr>
-          <td width="44" valign="top" style="padding:0 0 18px">
+          <td width="42" valign="top" style="padding:0 0 18px">
             <div style="width:32px;height:32px;line-height:32px;border-radius:16px;background:#e8f4f7;color:#0b6b84;font-weight:700;font-size:15px;text-align:center">${i + 1}</div>
           </td>
           <td valign="top" style="padding:4px 0 18px">
@@ -49,31 +49,40 @@ export async function welcomeEmail(opts: {
 
   const html = `<!doctype html>
 <html lang="${opts.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><title>${esc(subject)}</title></head>
+<meta name="color-scheme" content="light"><title>${esc(subject)}</title>
+<style>
+  @media (max-width: 600px) {
+    .wrap { padding: 10px 6px 24px !important; }
+    .card { border-radius: 20px !important; }
+    .hero { padding: 26px 20px 24px !important; }
+    .hero h1 { font-size: 25px !important; }
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+  }
+</style></head>
 <body style="margin:0;padding:0;background:#f4f2ee">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(t("preheader"))}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;font-family:${font};color:#1c1917">
-  <tr><td align="center" style="padding:32px 14px">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:24px;overflow:hidden">
-      <tr><td style="background:#0b6b84;padding:36px 36px 34px;color:#ffffff">
+  <tr><td class="wrap" align="center" style="padding:32px 14px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="card" style="max-width:560px;background:#ffffff;border-radius:24px;overflow:hidden">
+      <tr><td class="hero" style="background:#0b6b84;padding:36px 36px 34px;color:#ffffff">
         <img src="${logo}" width="56" height="56" alt="Calitra" style="display:block;border:0;border-radius:16px;margin:0 0 26px">
         <div style="display:inline-block;background:rgba(255,255,255,0.16);color:#ffffff;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px">${esc(invite ? t("kickerInvite") : t("kickerSignup"))}</div>
         <h1 style="margin:16px 0 8px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;color:#ffffff">${esc(t("title", { lab: opts.labName }))}</h1>
         <p style="margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,0.82)">${esc(t("heroSub"))}</p>
       </td></tr>
-      <tr><td style="padding:32px 36px 8px">
+      <tr><td class="px" style="padding:32px 36px 8px">
         <p style="margin:0 0 12px;font-size:16px;font-weight:600">${esc(t("hi", { name: opts.adminName }))}</p>
         <p style="margin:0 0 28px;font-size:15px;line-height:1.65;color:#44403c">${esc(invite ? t("introInvite", { lab: opts.labName }) : t("introSignup", { lab: opts.labName }))}</p>
         <p style="margin:0 0 16px;font-size:13px;font-weight:600;color:#0b6b84">${esc(t("stepsTitle"))}</p>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${stepRows}</table>
       </td></tr>
-      <tr><td style="padding:6px 36px 30px">
+      <tr><td class="px" style="padding:6px 36px 30px">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="border-radius:16px;background:#0b6b84">
           <a href="${esc(opts.link)}" style="display:block;padding:17px 24px;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:16px">${esc(t("cta", { lab: opts.labName }))} &rarr;</a>
         </td></tr></table>
         <p style="margin:14px 0 0;font-size:12.5px;line-height:1.55;color:#78716c;text-align:center">${esc(t("expiry", { url: host }))}</p>
       </td></tr>
-      <tr><td style="padding:20px 36px 28px;border-top:1px solid #efebe5">
+      <tr><td class="px" style="padding:20px 36px 28px;border-top:1px solid #efebe5">
         <p style="margin:0;font-size:14px;line-height:1.6;color:#44403c">${esc(t("reply"))}</p>
       </td></tr>
     </table>
