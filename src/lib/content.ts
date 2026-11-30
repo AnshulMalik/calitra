@@ -76,5 +76,7 @@ export function compareUsers(locale: Locale) {
 /** Only allow same-site relative paths as post-login destinations. */
 export function safeNext(next: string | null | undefined): string {
   if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return "/";
-  return next;
+  // A link copied out of a sentence often brings the full stop or comma with it
+  // ("/operator."); no Calitra path ends in punctuation, so drop it.
+  return next.replace(/[.,;:!?)\]'"]+$/, "") || "/";
 }
