@@ -27,6 +27,20 @@
     "endAria": "今すぐ終了：{name}",
     "againAria": "もう一度予約：{name}",
     "upcomingCount": "今後の予約 {n}件",
-    "tabUpcoming": "今後 · {n}"
+    "tabUpcoming": "今後 · {n}",
+    "calTitle": "予約をカレンダーに表示",
+    "calHint": "非公開のリンクをGoogle・Outlook・Appleのカレンダーに追加すると、ほかの予定と並べて予約が表示されます。",
+    "calGet": "カレンダー用リンクを作成",
+    "calGoogle": "Googleカレンダー",
+    "calOutlook": "Outlook",
+    "calApple": "Appleカレンダー",
+    "calCopy": "リンクをコピー",
+    "calCopied": "リンクをコピーしました",
+    "calLinkLabel": "カレンダー用リンク",
+    "calNote": "カレンダーアプリは数時間ごとに変更を取り込みます（Googleは最大1日ほどかかります）。このリンクにはご自身の予約だけが含まれます。ほかの人には共有しないでください。",
+    "calReset": "リンクを再発行",
+    "calResetDone": "新しいリンクを作成しました。カレンダーにもう一度追加してください。以前のリンクは使えなくなりました。",
+    "calOff": "オフにする",
+    "calOffDone": "カレンダー用リンクをオフにしました"
   }
 }

@@ -2,7 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { LANG_COOKIE, isLocale, landingLocale } from "@/i18n/locales";
 
-const PUBLIC_PATHS = ["/login", "/signup", "/auth/", "/api/auth/", "/api/signup", "/assets/", "/landing/"];
+// "/cal/": calendar feeds, opened by calendar apps without a session (the token is the key).
+const PUBLIC_PATHS = ["/login", "/signup", "/auth/", "/api/auth/", "/api/signup", "/assets/", "/landing/", "/cal/"];
 const YEAR = 60 * 60 * 24 * 365;
 
 /**

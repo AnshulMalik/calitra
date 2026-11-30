@@ -27,6 +27,20 @@
     "endAria": "End now: {name}",
     "againAria": "Book again: {name}",
     "upcomingCount": "{n} upcoming",
-    "tabUpcoming": "Upcoming · {n}"
+    "tabUpcoming": "Upcoming · {n}",
+    "calTitle": "Your bookings in your calendar",
+    "calHint": "Add a private link to Google, Outlook or Apple Calendar, and your bookings appear there next to everything else.",
+    "calGet": "Get calendar link",
+    "calGoogle": "Google Calendar",
+    "calOutlook": "Outlook",
+    "calApple": "Apple Calendar",
+    "calCopy": "Copy link",
+    "calCopied": "Link copied",
+    "calLinkLabel": "Your calendar link",
+    "calNote": "Calendar apps check for changes every few hours; Google can take up to a day. The link shows only your own bookings, so keep it to yourself.",
+    "calReset": "Reset link",
+    "calResetDone": "New link ready. Add it to your calendar again; the old one no longer works.",
+    "calOff": "Turn off",
+    "calOffDone": "Calendar link turned off"
   }
 }

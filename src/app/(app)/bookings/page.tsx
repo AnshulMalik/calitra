@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppHeader } from "@/components/AppHeader";
 import { requireSession } from "@/lib/session";
@@ -5,6 +6,8 @@ import { listEquipment, myBookings, type ScheduleBooking } from "@/lib/data";
 import { pick } from "@/lib/content";
 import { dayKey, formatDate, formatRange, formatRelativeDate, type Locale } from "@/lib/time";
 import { BookingsList, type BookingRowView } from "./BookingsList";
+import { CalendarFeed } from "./CalendarFeed";
+import { createClient } from "@/lib/supabase/server";
 
 export async function generateMetadata() {
   const t = await getTranslations("my");
@@ -20,11 +23,16 @@ export default async function MyBookingsPage({ searchParams }: PageProps<"/booki
   const tz = session.lab.timezone;
   const now = new Date();
 
-  const [equipment, mine] = await Promise.all([
+  const supabase = await createClient();
+  const [equipment, mine, { data: feed }] = await Promise.all([
     // Include deactivated instruments: their bookings are kept and flagged (FR-2.3).
     listEquipment({ includeInactive: true }),
     myBookings(session.user.id, now),
+    supabase.from("calendar_feeds").select("token").eq("user_id", session.user.id).maybeSingle(),
   ]);
+  const h = await headers();
+  const appUrl = (process.env.APP_URL ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`).replace(/\/$/, "");
+  const feedUrl = feed ? `${appUrl}/cal/${feed.token}.ics` : null;
   const eqById = new Map(equipment.map((e) => [e.id, e]));
   const labels = { today: t("day.today"), tomorrow: t("day.tomorrow") };
 
@@ -62,10 +70,13 @@ export default async function MyBookingsPage({ searchParams }: PageProps<"/booki
     <>
       <AppHeader session={session} />
       <main
-        className="px-[var(--space-4)] pt-[var(--space-2)] md:px-[var(--space-8)] md:pt-[var(--space-4)]"
-        style={{ display: "flex", flexDirection: "column", paddingBottom: "var(--space-8)", maxWidth: 1264, width: "100%", marginInline: "auto" }}
+        className="px-[var(--space-4)] pt-[var(--space-2)] pb-28 md:px-[var(--space-8)] md:pt-[var(--space-4)] md:pb-10"
+        style={{ display: "flex", flexDirection: "column", maxWidth: 1264, width: "100%", marginInline: "auto" }}
       >
         <BookingsList upcoming={upcoming} past={past} initialTab={tab} />
+        <div style={{ marginTop: "var(--space-8)", maxWidth: 640 }}>
+          <CalendarFeed initialUrl={feedUrl} />
+        </div>
       </main>
     </>
   );
