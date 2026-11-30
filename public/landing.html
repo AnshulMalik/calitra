@@ -24,10 +24,13 @@
   <meta name="twitter:image" content="https://calitra.app/assets/og.png" />
 
   <!-- Additional SEO -->
-  <meta name="theme-color" content="#0d9488" />
+  <meta name="theme-color" content="#f4f2ee" />
   <meta name="robots" content="index, follow" />
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -92,7 +95,7 @@
                 <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="/login" class="btn">Sign in</a>
+            <a href="/login" class="btn btn-secondary">Sign in</a>
           </div>
           <p class="trust-line">
             Free to get started
@@ -105,13 +108,15 @@
 
       </div><!-- /hero-copy -->
 
-      <div class="hero-illustration reveal reveal-delay-2">
-        <img
-          src="assets/hero.svg"
-          alt="Calitra scheduling interface showing a weekly instrument calendar with booking blocks for HPLC, Centrifuge, Confocal, and PCR Machine"
-          class="hero-img"
-          width="840" height="520"
-        />
+      <div class="hero-shots reveal reveal-delay-2">
+        <figure class="shot-web">
+          <img src="assets/shot-web-equipment.webp" width="1920" height="1200"
+            alt="Calitra on the web: an instrument list with search and location filter, a week schedule, and a booking panel" />
+        </figure>
+        <figure class="shot-phone">
+          <img src="assets/shot-phone-now.webp" width="780" height="1688"
+            alt="Calitra on a phone: your next booking and the instruments available right now, each with a Book button" />
+        </figure>
       </div>
 
     </div><!-- /hero-grid -->
@@ -201,57 +206,59 @@
         <button class="ftab-btn" role="tab" aria-selected="false" data-tab="operations">Operations</button>
       </div>
 
+      <p class="flegend" aria-hidden="true"><span class="fbadge available"></span>Available now <span class="fbadge soon"></span>Coming soon</p>
+
       <!-- Scheduling -->
       <div class="ftab-panel active" data-panel="scheduling" role="tabpanel">
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"></span>Real-time instrument availability</li>
-          <li class="flist-item"><span class="fbadge available"></span>Mobile-friendly booking</li>
-          <li class="flist-item"><span class="fbadge available"></span>Conflict prevention &mdash; no double bookings</li>
-          <li class="flist-item"><span class="fbadge available"></span>Recurring booking support</li>
-          <li class="flist-item"><span class="fbadge available"></span>Email &amp; push notifications</li>
-          <li class="flist-item"><span class="fbadge available"></span>Cancellation &amp; waitlist alerts</li>
-          <li class="flist-item"><span class="fbadge soon"></span>Multi-day and overnight bookings</li>
-          <li class="flist-item"><span class="fbadge soon"></span>Buffer time between sessions</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Real-time instrument availability</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Mobile-friendly booking</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Conflict prevention &mdash; no double bookings</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Recurring booking support</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Email &amp; push notifications</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Cancellation &amp; waitlist alerts</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Multi-day and overnight bookings</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Buffer time between sessions</li>
         </ul>
       </div>
 
       <!-- Compliance -->
       <div class="ftab-panel" data-panel="compliance" role="tabpanel" hidden>
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"></span>Full audit trail &mdash; who booked, changed, or cancelled</li>
-          <li class="flist-item"><span class="fbadge available"></span>Role-based access control (admin, member, viewer)</li>
-          <li class="flist-item"><span class="fbadge available"></span>Data export (CSV &amp; PDF)</li>
-          <li class="flist-item"><span class="fbadge soon"></span>Training &amp; certification verification</li>
-          <li class="flist-item"><span class="fbadge soon"></span>21 CFR Part 11 electronic signatures</li>
-          <li class="flist-item"><span class="fbadge soon"></span>GLP / GMP compliance mode</li>
-          <li class="flist-item"><span class="fbadge soon"></span>SOC 2 Type II certification</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Full audit trail &mdash; who booked, changed, or cancelled</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Role-based access control (admin, member, viewer)</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Data export (CSV &amp; PDF)</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Training &amp; certification verification</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>21 CFR Part 11 electronic signatures</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>GLP / GMP compliance mode</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>SOC 2 Type II certification</li>
         </ul>
       </div>
 
       <!-- Integrations -->
       <div class="ftab-panel" data-panel="integrations" role="tabpanel" hidden>
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"></span>Google Calendar sync</li>
-          <li class="flist-item"><span class="fbadge available"></span>Outlook / Microsoft 365 sync</li>
-          <li class="flist-item"><span class="fbadge available"></span>Email notifications (SMTP)</li>
-          <li class="flist-item"><span class="fbadge soon"></span>SSO / LDAP (Okta, Azure AD, Shibboleth)</li>
-          <li class="flist-item"><span class="fbadge soon"></span>LIMS integration (Benchling, LabArchives)</li>
-          <li class="flist-item"><span class="fbadge soon"></span>ELN integration (Signals, RSpace)</li>
-          <li class="flist-item"><span class="fbadge soon"></span>Slack &amp; Teams notifications</li>
-          <li class="flist-item"><span class="fbadge soon"></span>REST API &amp; webhooks</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Google Calendar sync</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Outlook / Microsoft 365 sync</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Email notifications (SMTP)</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>SSO / LDAP (Okta, Azure AD, Shibboleth)</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>LIMS integration (Benchling, LabArchives)</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>ELN integration (Signals, RSpace)</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Slack &amp; Teams notifications</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>REST API &amp; webhooks</li>
         </ul>
       </div>
 
       <!-- Operations -->
       <div class="ftab-panel" data-panel="operations" role="tabpanel" hidden>
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"></span>Instrument catalog with status tracking</li>
-          <li class="flist-item"><span class="fbadge available"></span>Usage analytics &amp; reporting</li>
-          <li class="flist-item"><span class="fbadge available"></span>Multi-instrument, multi-room support</li>
-          <li class="flist-item"><span class="fbadge soon"></span>Maintenance window scheduling</li>
-          <li class="flist-item"><span class="fbadge soon"></span>Calibration tracking &amp; reminders</li>
-          <li class="flist-item"><span class="fbadge soon"></span>Usage metering &amp; internal billing</li>
-          <li class="flist-item"><span class="fbadge soon"></span>Multi-department &amp; core facility management</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Instrument catalog with status tracking</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Usage analytics &amp; reporting</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Multi-instrument, multi-room support</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Maintenance window scheduling</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Calibration tracking &amp; reminders</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Usage metering &amp; internal billing</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Multi-department &amp; core facility management</li>
         </ul>
       </div>
 
@@ -273,25 +280,25 @@
     <div class="who-grid">
 
       <div class="who-card reveal reveal-delay-1">
-        <div class="who-emoji" aria-hidden="true">🔬</div>
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></div>
         <h3 class="who-title">Academic labs</h3>
         <p class="who-desc">When four grad students and two postdocs share one flow cytometer, someone gets burned — unless the schedule is airtight.</p>
       </div>
 
       <div class="who-card reveal reveal-delay-2">
-        <div class="who-emoji" aria-hidden="true">🧬</div>
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 15c6.667-6 13.333 0 20-6M9 22c1.798-1.998 2.518-3.995 2.807-5.993M15 2c-1.798 1.998-2.518 3.995-2.807 5.993M17 6l-2.5-2.5M14 8l-1-1M7 18l2.5 2.5M3.5 14.5l.5.5M20 9l.5.5M6.5 12.5l1 1M16.5 10.5l1 1M10 16l1.5 1.5"/></svg></div>
         <h3 class="who-title">Biotech startups</h3>
         <p class="who-desc">You bought that plate reader for $40k. You can't afford to have it sit dark because nobody knew it was free Friday afternoon.</p>
       </div>
 
       <div class="who-card reveal reveal-delay-3">
-        <div class="who-emoji" aria-hidden="true">🎓</div>
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg></div>
         <h3 class="who-title">Teaching labs</h3>
         <p class="who-desc">Coordinate student access, block prep time, and confirm the microscopes are free before 30 undergrads show up at 9am.</p>
       </div>
 
       <div class="who-card reveal reveal-delay-4">
-        <div class="who-emoji" aria-hidden="true">🔧</div>
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
         <h3 class="who-title">Makerspaces</h3>
         <p class="who-desc">Laser cutters, 3D printers, CNC machines — when members share expensive tools, a calendar held together with duct tape isn't enough.</p>
       </div>
@@ -359,7 +366,7 @@
 <section id="cta" class="section" aria-labelledby="cta-heading">
   <div class="container">
 
-    <span class="eyebrow reveal" style="color:rgba(255,255,255,.45)">Early access</span>
+    <span class="eyebrow reveal">Early access</span>
     <h2 id="cta-heading" class="section-title reveal reveal-delay-1">
       Help shape<br/>what we build next.
     </h2>
