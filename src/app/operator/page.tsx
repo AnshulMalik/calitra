@@ -6,6 +6,7 @@ import { inviteStates } from "@/lib/invites";
 import { localize } from "@/lib/content";
 import { CalitraSeal } from "@/components/brand/CalitraSeal";
 import { LangSwitch } from "@/components/LangSwitch";
+import { SignOut } from "@phosphor-icons/react/ssr";
 import type { Locale } from "@/lib/time";
 import { OperatorConsole, type LabRow } from "./OperatorConsole";
 
@@ -50,7 +51,15 @@ export default async function OperatorPage() {
           <span style={{ fontWeight: 650, fontSize: 15 }}>{t("brand")}</span>
         </span>
         <span className="tag tag-neutral" style={{ overflowWrap: "anywhere" }}>{operator}</span>
-        <div style={{ marginLeft: "auto" }}><LangSwitch /></div>
+        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10 }}>
+          <LangSwitch />
+          {/* Operators may have no lab, so no app header and user menu: sign out here. */}
+          <form action="/auth/signout" method="post">
+            <button type="submit" className="btn btn-secondary">
+              <SignOut weight="bold" size={16} aria-hidden />{t("common.signOut")}
+            </button>
+          </form>
+        </div>
       </div>
       <OperatorConsole labs={rows} locale={locale} />
     </main>
