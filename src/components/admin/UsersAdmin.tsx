@@ -16,6 +16,8 @@ import { compareShownUsers, FormError, imeGuard, matches, Modal, SearchBox, user
 export type AdminUserRow = UserView & {
   /** Confirmed bookings that haven't started (what cancelFutureBookings cancels). */
   upcoming: number;
+  /** Added but hasn't signed in yet: their invitation can be sent again. */
+  pending: boolean;
 };
 
 type Filter = "all" | "active" | "inactive";
@@ -71,6 +73,18 @@ export function UsersAdmin({ users, meId, locale, defaultLang, tabs }: {
     }
   }
 
+  async function resendInvite(u: AdminUserRow) {
+    setBusy(u.id);
+    try {
+      await api(`/api/admin/users/${u.id}/invite`, { method: "POST" });
+      toast.show(t("inviteResent", { email: u.email }));
+    } catch (err) {
+      toast.show(te(errorCode(err)));
+    } finally {
+      setBusy(null);
+    }
+  }
+
   async function reactivate(u: AdminUserRow) {
     setBusy(u.id);
     try {
@@ -104,6 +118,11 @@ export function UsersAdmin({ users, meId, locale, defaultLang, tabs }: {
           {!u.is_active && (
             <span className="tag tag-neutral" style={{ fontSize: 11.5, padding: "1px 8px" }}>
               <MinusCircle weight="bold" size={12} aria-hidden />{t("userInactive")}
+            </span>
+          )}
+          {u.is_active && u.pending && (
+            <span className="tag tag-neutral" style={{ fontSize: 11.5, padding: "1px 8px" }} title={t("notJoinedHint")}>
+              <PaperPlaneTilt weight="bold" size={12} aria-hidden />{t("notJoined")}
             </span>
           )}
         </div>
@@ -145,6 +164,13 @@ export function UsersAdmin({ users, meId, locale, defaultLang, tabs }: {
       <PencilSimple weight="bold" size={15} />{t("edit")}<span className="sr-only"> {u.name}</span>
     </button>
   );
+
+  const resend = (u: AdminUserRow) =>
+    u.is_active && u.pending ? (
+      <button type="button" className="btn btn-soft" style={sz} disabled={busy === u.id} onClick={() => void resendInvite(u)}>
+        <PaperPlaneTilt weight="bold" size={15} />{t("resendInvite")}<span className="sr-only"> {u.name}</span>
+      </button>
+    ) : null;
 
   const toggle = (u: AdminUserRow) =>
     u.is_active ? (
@@ -210,7 +236,7 @@ export function UsersAdmin({ users, meId, locale, defaultLang, tabs }: {
                     <td style={{ whiteSpace: "nowrap", ...dim(u) }}>{langName(u.preferred_language)}</td>
                     <td className="tabular" style={dim(u)}>{u.upcoming || "—"}</td>
                     <td style={{ textAlign: "right" }}>
-                      <div style={{ display: "inline-flex", gap: 6, justifyContent: "flex-end", flexWrap: "wrap" }}>{editName(u)}{toggle(u)}</div>
+                      <div style={{ display: "inline-flex", gap: 6, justifyContent: "flex-end", flexWrap: "wrap" }}>{resend(u)}{editName(u)}{toggle(u)}</div>
                     </td>
                   </tr>
                 ))}
@@ -229,6 +255,7 @@ export function UsersAdmin({ users, meId, locale, defaultLang, tabs }: {
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, justifyContent: "space-between" }}>
                   {roleControl(u)}
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {resend(u)}
                     {editName(u)}
                     {toggle(u)}
                   </div>

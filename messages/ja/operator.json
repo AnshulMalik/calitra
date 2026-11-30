@@ -20,6 +20,11 @@
     "created_ok": "研究室を作成しました。{email} にログインリンクを送信しました。",
     "disabled_ok": "研究室を無効にしました。メンバーはログインできなくなります。",
     "enabled_ok": "研究室を再び有効にしました。",
-    "count": "{n, plural, other {#件}}"
+    "count": "{n, plural, other {#件}}",
+    "joined": "参加済み",
+    "invitePending": "招待中",
+    "invitePendingHint": "まだログインしていません",
+    "resendInvite": "招待を再送",
+    "inviteSent": "{emails}に招待を再送しました"
   }
 }

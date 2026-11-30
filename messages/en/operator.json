@@ -20,6 +20,11 @@
     "created_ok": "Lab created. {email} has a sign-in link.",
     "disabled_ok": "Lab disabled. Its members can’t sign in now.",
     "enabled_ok": "Lab enabled again.",
-    "count": "{n, plural, one {# lab} other {# labs}}"
+    "count": "{n, plural, one {# lab} other {# labs}}",
+    "joined": "Joined",
+    "invitePending": "Invited",
+    "invitePendingHint": "Hasn’t signed in yet",
+    "resendInvite": "Resend invite",
+    "inviteSent": "Invite sent again to {emails}"
   }
 }

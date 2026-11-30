@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getOperatorEmail } from "@/lib/operator";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { inviteStates } from "@/lib/invites";
 import { localize } from "@/lib/content";
 import { CalitraSeal } from "@/components/brand/CalitraSeal";
 import { LangSwitch } from "@/components/LangSwitch";
@@ -22,9 +23,11 @@ export default async function OperatorPage() {
   const admin = createAdminClient();
   const [{ data: labs }, { data: users }, { data: equipment }] = await Promise.all([
     admin.from("labs").select("id, name, timezone, default_language, is_active, created_via, created_at").order("created_at", { ascending: false }),
-    admin.from("users").select("lab_id, email, role, is_active"),
+    admin.from("users").select("id, lab_id, email, role, is_active"),
     admin.from("equipment").select("lab_id, status"),
   ]);
+  // Whether each admin has signed in yet (from their auth identity).
+  const states = await inviteStates((users ?? []).filter((u) => u.role === "admin" && u.is_active).map((u) => u.id));
   const rows: LabRow[] = (labs ?? []).map((l) => {
     const members = (users ?? []).filter((u) => u.lab_id === l.id && u.is_active);
     return {
@@ -35,7 +38,7 @@ export default async function OperatorPage() {
       via: l.created_via as LabRow["via"],
       createdAt: l.created_at,
       members: members.length,
-      admins: members.filter((u) => u.role === "admin").map((u) => u.email),
+      admins: members.filter((u) => u.role === "admin").map((u) => ({ email: u.email, joined: Boolean(states[u.id]?.joined) })),
       instruments: (equipment ?? []).filter((e) => e.lab_id === l.id && e.status !== "inactive").length,
     };
   });

@@ -154,6 +154,10 @@
     "statWeek": "今週の予約",
     "upcoming": "今後の予約",
     "upcomingN": "{n, plural, other {今後の予約 #件}}",
-    "qrPreview": "プレビュー"
+    "qrPreview": "プレビュー",
+    "notJoined": "招待中",
+    "notJoinedHint": "まだログインしていません",
+    "resendInvite": "招待を再送",
+    "inviteResent": "{email}に招待を再送しました"
   }
 }

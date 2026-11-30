@@ -154,6 +154,10 @@
     "statWeek": "Bookings this week",
     "upcoming": "Upcoming",
     "upcomingN": "{n, plural, one {# upcoming booking} other {# upcoming bookings}}",
-    "qrPreview": "Preview"
+    "qrPreview": "Preview",
+    "notJoined": "Invited",
+    "notJoinedHint": "Hasn’t signed in yet",
+    "resendInvite": "Resend invite",
+    "inviteResent": "Invitation sent again to {email}"
   }
 }

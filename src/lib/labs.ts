@@ -3,8 +3,7 @@ import { LOCALES, isLocale, type Locale } from "@/i18n/locales";
 import { createAdminClient } from "./supabase/admin";
 import { USER_TEXT_FIELDS, resolveI18n } from "./i18n-fields";
 import { translateTexts } from "./translate";
-import { sendMail } from "./mail";
-import { welcomeEmail } from "./emails/welcome";
+import { sendLabWelcome } from "./invites";
 import type { ErrorCode } from "./types";
 
 export type NewLab = {
@@ -105,20 +104,10 @@ export async function createLabWithAdmin(input: NewLab, origin: string): Promise
     return { ok: false, code: "UNKNOWN" };
   }
 
-  // The welcome email: a one-time sign-in link straight into adding equipment,
-  // written by Calitra (not Supabase's plain sign-in template).
-  const appUrl = process.env.APP_URL ?? origin;
-  const { data: linkData, error: linkErr } = await admin.auth.admin.generateLink({ type: "magiclink", email });
-  if (linkErr || !linkData.properties?.hashed_token) {
-    console.error("welcome link failed", linkErr?.code, linkErr?.message);
-  } else {
-    const confirm = new URL("/auth/confirm", appUrl);
-    confirm.searchParams.set("next", "/admin/equipment");
-    confirm.searchParams.set("token_hash", linkData.properties.hashed_token);
-    confirm.searchParams.set("type", "magiclink");
-    const mail = await welcomeEmail({ lang, labName, adminName: input.adminName.trim(), via: input.via, link: confirm.toString(), appUrl });
-    await sendMail({ to: email, ...mail });
-  }
+  // The welcome email: an invitation to set the lab up, with a one-time sign-in link into Admin.
+  await sendLabWelcome({
+    userId: created.user.id, email, lang, labName, adminName: input.adminName.trim(), via: input.via, appUrl: process.env.APP_URL ?? origin,
+  });
 
   return { ok: true, labId: lab.id };
 }

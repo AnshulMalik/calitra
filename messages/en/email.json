@@ -23,6 +23,27 @@
       "reply": "Questions or ideas? Reply to this email. We read every message.",
       "footer": "You’re receiving this because {lab} was set up on Calitra with this email address. If that wasn’t you, you can ignore this email.",
       "tagline": "Calitra · Lab equipment booking"
+    },
+    "invite": {
+      "subject": "{inviter} added you to {lab} on Calitra",
+      "preheader": "See what’s available and book your lab’s instruments from your phone.",
+      "kicker": "You’re invited",
+      "title": "Join {lab} on Calitra",
+      "heroSub": "Your lab’s shared instruments, booked in seconds.",
+      "hi": "Hi {name},",
+      "intro": "{inviter} added you to {lab}. Your lab uses Calitra to share its instruments: see what’s available, book a time, and never run into a double-booking.",
+      "listTitle": "What you can do",
+      "item1T": "See what’s available right now",
+      "item1": "Every instrument in your lab, with who’s using it and until when.",
+      "item2T": "Book from your phone",
+      "item2": "Pick a time in a few taps, or scan the QR sticker on an instrument.",
+      "item3T": "Change plans easily",
+      "item3": "Move, shorten or cancel a booking in a tap, so others can use the time.",
+      "cta": "Open {lab}",
+      "expiry": "The button signs you in once and works for one hour. After that, sign in at {url} with this email address.",
+      "reply": "Questions about your lab’s instruments? Ask {inviter}. About Calitra itself? Reply to this email.",
+      "footer": "You’re receiving this because {inviter} added this email address to {lab} on Calitra. If you weren’t expecting it, you can ignore this email.",
+      "tagline": "Calitra · Lab equipment booking"
     }
   }
 }

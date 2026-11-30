@@ -8,6 +8,7 @@ import { requireAdminPage } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import type { Locale } from "@/lib/time";
 import { userView } from "@/lib/views";
+import { inviteStates } from "@/lib/invites";
 
 export async function generateMetadata() {
   const t = await getTranslations("adm");
@@ -27,10 +28,17 @@ export default async function AdminUsersPage() {
     upcomingBookingsByUser(),
   ]);
   if (error) throw error;
+  // Who hasn't signed in yet (their invitation can be resent).
+  const states = await inviteStates(data.map((u) => u.id));
   // Furigana is a Japanese reading, used (sorting, search, editing) only in the Japanese UI.
   const users: AdminUserRow[] = data.map((u) => {
     const view = userView(u, locale);
-    return { ...view, name_furigana: locale === "ja" ? view.name_furigana : null, upcoming: upcoming[u.id] ?? 0 };
+    return {
+      ...view,
+      name_furigana: locale === "ja" ? view.name_furigana : null,
+      upcoming: upcoming[u.id] ?? 0,
+      pending: !states[u.id]?.joined,
+    };
   });
   const defaultLang = isLocale(session.lab.default_language) ? session.lab.default_language : DEFAULT_LOCALE;
   return (

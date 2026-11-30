@@ -6,6 +6,8 @@ import { USER_TEXT_FIELDS, resolveI18n } from "@/lib/i18n-fields";
 import { isLocale, type Locale } from "@/i18n/locales";
 import { userView } from "@/lib/views";
 import { translateTexts } from "@/lib/translate";
+import { sendMemberInvite } from "@/lib/invites";
+import { displayName, localize } from "@/lib/content";
 
 type Body = {
   email?: string;
@@ -74,13 +76,15 @@ export async function POST(request: NextRequest) {
   }
 
   if (b?.invite !== false) {
-    const confirm = new URL("/auth/confirm", process.env.APP_URL ?? request.nextUrl.origin);
-    confirm.searchParams.set("next", "/");
-    const { error: mailErr } = await supabase.auth.signInWithOtp({
-      email: email!,
-      options: { shouldCreateUser: false, emailRedirectTo: confirm.toString() },
+    // An invitation in the new member's language, from the admin who added them.
+    const lang = data.preferred_language as Locale;
+    await sendMemberInvite({
+      userId: data.id, email: data.email, lang,
+      labName: localize(g.session.lab.name, lang) || "Calitra",
+      name: displayName(data, lang),
+      inviterName: displayName(g.session.user, lang),
+      appUrl: process.env.APP_URL ?? request.nextUrl.origin,
     });
-    if (mailErr) console.error("invite email failed", mailErr);
   }
   return NextResponse.json({ user: userView(data, g.session.user.preferred_language as Locale), untranslated: names.untranslated }, { status: 201 });
 }
