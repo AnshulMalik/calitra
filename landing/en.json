@@ -155,24 +155,6 @@
           1
         ]
       ]
-    },
-    {
-      "id": "security",
-      "label": "Security",
-      "items": [
-        [
-          "Sign in with an email link",
-          0
-        ],
-        [
-          "Each lab’s data kept separate",
-          0
-        ],
-        [
-          "University sign-in",
-          1
-        ]
-      ]
     }
   ]
 }
