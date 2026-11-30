@@ -407,3 +407,15 @@ s3_secret_key = "env(S3_SECRET_KEY)"
 # declarative_schema_path = "./database"
 # JSON string passed through to pg-delta SQL formatting.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":80,\"commaStyle\":\"trailing\"}"
+
+# Production (calitra.app). `supabase config push` applies these over the values above.
+[remotes.production]
+project_id = "occhjmfzyrriyretpcje"
+
+[remotes.production.auth]
+site_url = "https://calitra.app"
+additional_redirect_urls = ["https://calitra.app/**"]
+
+[remotes.production.auth.email]
+enable_signup = true
+max_frequency = "60s"
