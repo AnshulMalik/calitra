@@ -31,8 +31,8 @@
   "f4T": "Five-minute setup",
   "f4": "Add your instruments, invite your lab, and you're live. No IT ticket. No consultant. No manual.",
   "featEyebrow": "Features",
-  "featTitle": "What Calitra does today,<br/>and what’s next.",
-  "featSub": "Everything marked available works now. What comes next is shaped by what labs like yours ask for.",
+  "featTitle": "Everything your lab needs.",
+  "featSub": "What works today, and what’s next.",
   "availableNow": "Available now",
   "comingSoon": "Coming soon",
   "whoEyebrow": "Who it's for",
@@ -79,47 +79,27 @@
       "label": "Booking",
       "items": [
         [
-          "See what’s available right now, and until when",
+          "See what’s available right now",
           0
         ],
         [
-          "Book from your phone in a few taps",
+          "Book from your phone",
           0
         ],
         [
-          "Scan the QR sticker on an instrument to book on the spot",
+          "Scan a QR sticker to book on the spot",
           0
         ],
         [
-          "Day and week schedules, with search and a location filter",
+          "No double-bookings, ever",
           0
         ],
         [
-          "No double-bookings, even when two people book at the same moment",
-          0
-        ],
-        [
-          "Change, end early or cancel; undo right after booking",
-          0
-        ],
-        [
-          "A note on each booking, so others know what’s running",
-          0
-        ],
-        [
-          "Reminders before your booking starts",
+          "Reminders",
           1
         ],
         [
-          "Outlook and Google Calendar sync",
-          1
-        ],
-        [
-          "Book and get reminders in Microsoft Teams",
-          1
-        ],
-        [
-          "Booking per channel on multi-channel instruments, such as battery cyclers",
+          "Calendar sync",
           1
         ]
       ]
@@ -129,43 +109,27 @@
       "label": "For lab admins",
       "items": [
         [
-          "Instrument list with code, model, location and usage notes",
+          "Booking rules per instrument",
           0
         ],
         [
-          "Booking rules per instrument: shortest and longest booking, time steps, how far ahead",
+          "Maintenance mode",
           0
         ],
         [
-          "Under maintenance, with an end date; nobody can book it meanwhile",
+          "Printable QR stickers",
           0
         ],
         [
-          "Print QR stickers, in up to two languages",
+          "Invite members by email",
           0
         ],
         [
-          "Invite members by email, resend invitations, admin and member roles",
-          0
-        ],
-        [
-          "Deactivate instruments or members without losing history; their future bookings are flagged",
-          0
-        ],
-        [
-          "Planned maintenance that tells everyone affected",
+          "Training certification",
           1
         ],
         [
-          "Training certification: only trained members can book an instrument",
-          1
-        ],
-        [
-          "Fairness rules, such as a weekly limit per person",
-          1
-        ],
-        [
-          "Add a whole new intake of members at once",
+          "Usage reports",
           1
         ]
       ]
@@ -175,23 +139,15 @@
       "label": "Languages",
       "items": [
         [
-          "English and Japanese, and everyone sees only their own language",
+          "English and Japanese",
           0
         ],
         [
-          "Type once: names, notes and instrument details are translated automatically",
+          "Everyone sees their own language",
           0
         ],
         [
-          "Correct any translation by hand",
-          0
-        ],
-        [
-          "Emails and QR stickers in each person’s language",
-          0
-        ],
-        [
-          "Japanese dates and times, and names sorted by furigana",
+          "Type once, translated automatically",
           0
         ],
         [
@@ -202,34 +158,22 @@
     },
     {
       "id": "security",
-      "label": "Security & data",
+      "label": "Security",
       "items": [
         [
-          "Sign in with an email link; no passwords to manage",
+          "Sign in with an email link",
           0
         ],
         [
-          "Each lab’s data kept separate, enforced in the database",
+          "Each lab’s data kept separate",
           0
         ],
         [
-          "Only names and email addresses are stored about people",
+          "Only names and emails stored",
           0
         ],
         [
-          "Built to WCAG AA accessibility guidelines",
-          0
-        ],
-        [
-          "Microsoft 365 and university sign-in",
-          1
-        ],
-        [
-          "Usage reports and export",
-          1
-        ],
-        [
-          "A tablet by the instruments, showing what’s in use",
+          "University sign-in",
           1
         ]
       ]
