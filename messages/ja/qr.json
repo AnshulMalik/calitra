@@ -1,0 +1,21 @@
+{
+  "qr": {
+    "bookNow": "今すぐ予約",
+    "bookNext": "次の空き時間を予約",
+    "unavailable": "{d}まで予約できません",
+    "unavailableNoDate": "メンテナンス中のため予約できません",
+    "noFree": "予約できる空き時間がありません",
+    "slot": "{r} · {d}",
+    "slotDay": "{day} {r} · {d}",
+    "schedule": "本日のスケジュール",
+    "fullCal": "カレンダー・他の日を見る",
+    "free": "空き",
+    "now": "現在",
+    "nowSuffix": "{n} · 利用中",
+    "scanned": "{l}で読み取り",
+    "notes": "使用前の確認",
+    "notFound": "QRコードを認識できません",
+    "notFoundSub": "このコードに対応する機器が研究室にありません。貼り替えられた可能性があります。",
+    "toList": "機器一覧へ"
+  }
+}

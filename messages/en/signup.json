@@ -1,0 +1,22 @@
+{
+  "signup": {
+    "title": "Create your lab",
+    "lede": "Set up Calitra for your lab in a minute. You’ll be its first admin and can add your instruments and members right away.",
+    "labName": "Lab name",
+    "labNamePh": "e.g. Komaba Lab",
+    "name": "Your name",
+    "email": "Your email",
+    "emailHint": "We’ll send a sign-in link here. No password needed.",
+    "language": "Language",
+    "timezone": "Time zone",
+    "timezoneHint": "Bookings are shown in this time zone.",
+    "submit": "Create lab",
+    "creating": "Creating…",
+    "doneTitle": "Check your email",
+    "doneHint": "We sent a sign-in link to {email}. Open it to start adding your instruments.",
+    "haveAccount": "Already using Calitra?",
+    "signIn": "Sign in",
+    "taken": "This email already belongs to a Calitra lab. Sign in instead, or ask that lab’s admin.",
+    "terms": "Free while in early access."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "qr": {
+    "bookNow": "Book now",
+    "bookNext": "Book next free slot",
+    "unavailable": "Not bookable until {d}",
+    "unavailableNoDate": "Not bookable during maintenance",
+    "noFree": "No free time to book",
+    "slot": "{r} · {d}",
+    "slotDay": "{day} {r} · {d}",
+    "schedule": "Today’s schedule",
+    "fullCal": "Full calendar & other days",
+    "free": "Free",
+    "now": "Now",
+    "nowSuffix": "{n} · now",
+    "scanned": "Scanned at {l}",
+    "notes": "Before you start",
+    "notFound": "QR code not recognised",
+    "notFoundSub": "This code doesn’t match any instrument in your lab. It may have been replaced.",
+    "toList": "Go to the equipment list"
+  }
+}

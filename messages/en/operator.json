@@ -1,0 +1,25 @@
+{
+  "operator": {
+    "title": "Labs",
+    "lede": "Every lab on Calitra. Create a lab for someone, or disable one.",
+    "name": "Lab",
+    "admins": "Admins",
+    "members": "Members",
+    "instruments": "Instruments",
+    "created": "Created",
+    "via": "Source",
+    "viaSignup": "Sign-up",
+    "viaOperator": "Created by Calitra",
+    "status": "Status",
+    "active": "Active",
+    "disabled": "Disabled",
+    "disable": "Disable",
+    "enable": "Enable",
+    "createTitle": "Create a lab",
+    "create": "Create lab and send invite",
+    "created_ok": "Lab created. {email} has a sign-in link.",
+    "disabled_ok": "Lab disabled. Its members can’t sign in now.",
+    "enabled_ok": "Lab enabled again.",
+    "count": "{n, plural, one {# lab} other {# labs}}"
+  }
+}

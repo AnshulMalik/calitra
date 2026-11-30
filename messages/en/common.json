@@ -1,0 +1,67 @@
+{
+  "brand": "Calitra",
+  "app": "Lab equipment booking",
+  "nav": {
+    "equipment": "Equipment",
+    "bookings": "My bookings",
+    "scan": "Scan QR",
+    "adminEq": "Manage equipment",
+    "adminUsers": "Manage users",
+    "admin": "Admin"
+  },
+  "status": {
+    "available": "Available",
+    "inUseUntil": "In use until {t}",
+    "maint": "Maintenance",
+    "maintUntil": "Under maintenance until {d}",
+    "freeUntil": "Free until {t}",
+    "freeRest": "Free for the rest of today",
+    "by": "by {n}",
+    "nextFree": "Next free {t}"
+  },
+  "day": {
+    "today": "Today",
+    "tomorrow": "Tomorrow"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "retry": "Try again",
+    "signOut": "Sign out",
+    "settings": "Settings",
+    "weekStart": "Week starts on",
+    "mon": "Monday",
+    "sun": "Sunday",
+    "language": "Language",
+    "saved": "Saved",
+    "somethingWrong": "Something went wrong. Please try again.",
+    "refresh": "Refresh",
+    "metaDescription": "Book the lab’s shared instruments."
+  },
+  "errors": {
+    "BOOKING_CONFLICT": "Someone else booked this time just now. The schedule has been refreshed.",
+    "BOOKING_TOO_SHORT": "Shorter than the minimum booking for this instrument.",
+    "BOOKING_TOO_LONG": "Longer than the maximum booking for this instrument.",
+    "BOOKING_IN_PAST": "That time has already passed.",
+    "BOOKING_MISALIGNED": "Start and end must fall on the instrument’s time steps.",
+    "BOOKING_TOO_FAR_AHEAD": "That date is too far ahead for this instrument.",
+    "EQUIPMENT_MAINTENANCE": "This instrument is under maintenance and can’t be booked.",
+    "EQUIPMENT_INACTIVE": "This instrument is no longer available for booking.",
+    "BOOKING_STARTED": "This booking has started. You can end it early, but not move it.",
+    "BOOKING_ENDED": "This booking has already ended.",
+    "BOOKING_CANCELLED": "This booking was cancelled.",
+    "BOOKING_INVALID_RANGE": "The end must be after the start.",
+    "BOOKING_IMMUTABLE": "This change isn’t allowed.",
+    "BOOKING_INVALID_STATUS": "This change isn’t allowed.",
+    "LAST_ADMIN": "You’re the last admin. Make someone else an admin first.",
+    "FORBIDDEN": "You don’t have permission to do that.",
+    "UNAUTHORIZED": "Please sign in again.",
+    "NOT_FOUND": "Not found.",
+    "EMAIL_TAKEN": "A user with this email already exists.",
+    "VALIDATION": "Please check the highlighted fields.",
+    "RATE_LIMITED": "Too many attempts. Please wait a minute and try again.",
+    "UNKNOWN": "Something went wrong. Please try again."
+  }
+}
