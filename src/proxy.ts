@@ -1,7 +1,27 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { LANG_COOKIE, isLocale, landingLocale } from "@/i18n/locales";
 
-const PUBLIC_PATHS = ["/login", "/signup", "/auth/", "/api/auth/", "/api/signup", "/assets/", "/landing.html"];
+const PUBLIC_PATHS = ["/login", "/signup", "/auth/", "/api/auth/", "/api/signup", "/assets/", "/landing/"];
+const YEAR = 60 * 60 * 24 * 365;
+
+/**
+ * The marketing page for a signed-out visitor, in their language (built per
+ * language into public/landing/). `/?lang=ja` picks a language explicitly and
+ * remembers it, so the sign-in and sign-up pages follow.
+ */
+function landing(request: NextRequest) {
+  const asked = request.nextUrl.searchParams.get("lang");
+  const lang = landingLocale({
+    chosen: isLocale(asked) ? asked : request.cookies.get(LANG_COOKIE)?.value,
+    acceptLanguage: request.headers.get("accept-language"),
+    country: request.headers.get("x-vercel-ip-country"),
+  });
+  const res = NextResponse.rewrite(new URL(`/landing/${lang}.html`, request.url));
+  if (isLocale(asked)) res.cookies.set(LANG_COOKIE, asked, { path: "/", maxAge: YEAR, sameSite: "lax" });
+  res.headers.set("Vary", "Cookie, Accept-Language");
+  return res;
+}
 
 /**
  * Refreshes the Supabase session cookie on every request and sends signed-out
@@ -15,11 +35,11 @@ export async function proxy(request: NextRequest) {
   // without a Supabase session cookie gets it straight away.
   const hasSession = request.cookies.getAll().some((c) => c.name.startsWith("sb-") && c.name.includes("auth-token"));
   if (pathname === "/" && !hasSession) {
-    return NextResponse.rewrite(new URL("/landing.html", request.url));
+    return landing(request);
   }
   // Not configured yet (e.g. a fresh deployment): say so instead of crashing.
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
-    if (pathname === "/") return NextResponse.rewrite(new URL("/landing.html", request.url));
+    if (pathname === "/") return landing(request);
     return new NextResponse("Calitra is being set up. Please check back soon.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
 
@@ -47,7 +67,7 @@ export async function proxy(request: NextRequest) {
 
   // Signed-out visitors to the home page see the Calitra landing page.
   if (!signedIn && pathname === "/") {
-    return NextResponse.rewrite(new URL("/landing.html", request.url));
+    return landing(request);
   }
 
   if (!signedIn && !PUBLIC_PATHS.some((p) => pathname.startsWith(p))) {
@@ -66,5 +86,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Static files (incl. the landing page and its assets) skip the proxy entirely.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|assets/|landing\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?|css|js)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|assets/|landing/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?|css|js)$).*)"],
 };

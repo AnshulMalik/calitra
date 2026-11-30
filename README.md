@@ -66,8 +66,13 @@ npm run i18n:backfill  # sync sign-in email language; translate missing language
 
 ## Labs, onboarding and operators
 
-- **Landing page**: signed-out visitors to `/` see the marketing page (`public/landing.html`, assets in
-  `public/assets/`); signed-in users get their lab's dashboard.
+- **Landing page**: signed-out visitors to `/` see the marketing page; signed-in users get their lab's dashboard.
+  It's written once in `landing/template.html`, with the text in `landing/en.json` and `landing/ja.json`.
+  `npm run landing` (also run before every build) writes `public/landing/<lang>.html`; assets are in `public/assets/`.
+  The language is the visitor's own choice (`/?lang=ja`, remembered in the `lang` cookie the sign-in pages also use),
+  then their device language, then their location (Japan → Japanese), else English.
+- **Waitlist** ("Keep me posted" on the landing page) posts to Formspree (`formspree.io/f/xzdkrekv`), with the
+  visitor's email, optional feature choice and page language.
 - **Self-serve sign-up** (`/signup`): lab name, time zone, language, and the founder's name and email. Creates
   the lab and makes the founder its first admin, then emails a sign-in link straight into adding equipment.
 - **Operator console** (`/operator`): Calitra staff see every lab (members, instruments, admins, source) and

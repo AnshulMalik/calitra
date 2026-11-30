@@ -13,7 +13,9 @@
     "test": "node scripts/check-i18n.mjs && vitest run",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
-    "i18n:backfill": "node scripts/backfill-i18n.mjs"
+    "i18n:backfill": "node scripts/backfill-i18n.mjs",
+    "landing": "node scripts/build-landing.mjs",
+    "prebuild": "node scripts/build-landing.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

@@ -108,6 +108,28 @@ nav {
 .nav-links a.nav-cta { background: var(--text); color: #fff; font-weight: 600; min-height: 40px; border-radius: 999px; box-shadow: none; padding: 0 18px; }
 .nav-links a.nav-cta:hover { background: #000; }
 
+.nav-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+/* Language switch: the same pill as in the app (EN | 日本語) */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px; flex: none;
+  background: var(--surface); padding: 4px; border-radius: 999px; box-shadow: var(--shadow-sm);
+}
+.lang-switch a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; min-width: 44px; padding: 0 12px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; color: #44403c;
+  transition: background-color .15s ease, color .15s ease;
+}
+.lang-switch a:hover { background: var(--n-100); color: var(--text); }
+.lang-switch a[aria-current="true"] { background: var(--accent); color: #fff; }
+
+/* Japanese: no negative tracking (it crowds kana), and break headings at phrase boundaries */
+:lang(ja) .hero-headline, :lang(ja) .section-title { letter-spacing: -0.01em; line-height: 1.22; word-break: auto-phrase; }
+:lang(ja) .hero-headline { font-size: clamp(34px, 5.6vw, 64px); }
+:lang(ja) .section-title { font-size: clamp(26px, 3.6vw, 40px); }
+:lang(ja) body { line-height: 1.75; }
+
 /* ── Hero ────────────────────────────────────────────────────── */
 #hero { padding: 56px 0 88px; overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
@@ -130,6 +152,7 @@ nav {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px;
   margin-top: 20px; font-size: 13.5px; color: var(--faint);
 }
+.trust-item { white-space: nowrap; }
 .trust-line .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .6; }
 
 /* screenshots: the web app in a soft frame, the phone app overlapping it */
@@ -283,7 +306,12 @@ footer { padding: 56px 0 64px; }
 .footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
 .footer-brand .logo-mark { width: 28px; height: 28px; border-radius: 9px; }
 .footer-tagline { margin-top: 6px; font-size: 14px; color: var(--faint); }
+.footer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .footer-contact { font-size: 14px; color: var(--muted); }
+.footer-lang { display: flex; gap: 8px; align-items: center; font-size: 13.5px; color: var(--faint); }
+.footer-lang a { color: var(--muted); min-height: 32px; display: inline-flex; align-items: center; }
+.footer-lang a:hover { color: var(--text); text-decoration: underline; }
+.footer-lang a[aria-current="true"] { color: var(--text); font-weight: 600; }
 .footer-contact a { color: var(--accent); font-weight: 600; }
 .footer-contact a:hover { text-decoration: underline; }
 
@@ -318,11 +346,22 @@ footer { padding: 56px 0 64px; }
   .section { padding: 72px 0; }
   .section-title br { display: none; }
   .container { padding: 0 16px; }
-  .nav-links li:not(:nth-last-child(-n+2)) { display: none; }
-  .nav-links a { padding: 0 12px; }
+  /* phones: logo, language, and one action; "Sign in" sits right below in the hero */
+  .nav-inner { height: 68px; gap: 10px; }
+  .nav-logo { font-size: 17px; gap: 8px; }
+  .nav-right { gap: 8px; }
+  .nav-links { background: transparent; box-shadow: none; padding: 0; }
+  .nav-links li:not(:last-child) { display: none; }
+  .nav-links a.nav-cta { min-height: 44px; padding: 0 14px; font-size: 13.5px; }
+  .lang-switch { padding: 3px; }
+  .lang-switch a { min-height: 38px; min-width: 40px; padding: 0 10px; font-size: 13px; }
+  .footer-side { align-items: flex-start; }
   #hero { padding: 28px 0 56px; }
   .hero-grid { gap: 40px; }
   .hero-form-wrap .capture-form .btn { flex: 1 1 100%; }
+  /* the separators would dangle at line ends once the line wraps */
+  .trust-line { gap: 4px 16px; }
+  .trust-line .dot { display: none; }
   /* phones: just the phone screenshot, centred */
   .hero-shots { padding: 0; }
   .shot-web { display: none; }
@@ -333,6 +372,10 @@ footer { padding: 56px 0 64px; }
   .flist-item:nth-last-child(2) { border-bottom: 1px solid var(--n-200); }
   #cta .container { max-width: calc(100% - 32px); border-radius: 28px; padding: 56px 20px; }
   #cta .capture-form .btn { flex: 1 1 100%; }
+}
+@media (max-width: 380px) {
+  .nav-logo span, .nav-logo { font-size: 0; }   /* very narrow: the seal alone */
+  .nav-logo svg { width: 32px; height: 32px; }
   .ftabs-nav { border-radius: 22px; }
 }
 

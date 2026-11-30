@@ -68,25 +68,29 @@ function handleForm(formId, emailId, errorId, successId) {
     var source   = (form.querySelector('[name="source"]') || {}).value || formId;
     var priority = (document.getElementById('feature-priority') || {}).value || '';
 
+    // Messages come from the page, in its language (data-msg-* on the form).
+    var msg = function (k, fallback) { return form.getAttribute('data-msg-' + k) || fallback; };
+
     function onSuccess() {
       form.style.display = 'none';
       var wrap = document.getElementById('priority-wrap');
       if (wrap) wrap.style.display = 'none';
       successEl.classList.add('visible');
-      showToast('You\'re on the list!');
+      showToast(msg('success', 'You\'re on the list!'));
     }
 
     if (action && action.indexOf('formspree') !== -1) {
       var btn = form.querySelector('button[type="submit"]');
+      var label = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Submitting\u2026';
+      btn.textContent = msg('sending', 'Submitting\u2026');
 
       fetch(action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (res) {
           if (res.ok) { onSuccess(); }
-          else { btn.disabled = false; btn.textContent = 'Join the waitlist'; showToast('Something went wrong. Try again?'); }
+          else { btn.disabled = false; btn.textContent = label; showToast(msg('error', 'Something went wrong. Try again?')); }
         })
-        .catch(function () { btn.disabled = false; btn.textContent = 'Join the waitlist'; showToast('Network error. Please try again.'); });
+        .catch(function () { btn.disabled = false; btn.textContent = label; showToast(msg('network', 'Network error. Please try again.')); });
     } else {
       saveLocally(email, source, priority);
       onSuccess();

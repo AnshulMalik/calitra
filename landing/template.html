@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <link rel="canonical" href="https://calitra.app/?lang={{htmlLang}}" />
+  <link rel="alternate" hreflang="en" href="https://calitra.app/?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://calitra.app/?lang=ja" />
+  <link rel="alternate" hreflang="x-default" href="https://calitra.app/" />
+
+  <!-- Open Graph (Facebook, LinkedIn, iMessage, Slack, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://calitra.app/?lang={{htmlLang}}" />
+  <meta property="og:locale" content="{{ogLocale}}" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{ogDescription}}" />
+  <meta property="og:image" content="https://calitra.app/assets/og.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Calitra" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{title}}" />
+  <meta name="twitter:description" content="{{ogDescription}}" />
+  <meta name="twitter:image" content="https://calitra.app/assets/og.png?v=3" />
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#f4f2ee" />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="{{fontsUrl}}" />
+  <link rel="stylesheet" href="/assets/style.css?v=7" />
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav role="navigation" aria-label="{{navLabel}}">
+  <div class="container nav-inner">
+
+    <a href="#hero" class="nav-logo" aria-label="{{homeLabel}}">
+      <svg class="seal seal-stamp" width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect class="seal-ink" x="6" y="6" width="52" height="52" rx="16"/><g class="seal-body"><rect x="6" y="6" width="52" height="52" rx="16" stroke="#0b6b84" stroke-width="4.5"/><rect x="12.5" y="12.5" width="39" height="39" rx="10" stroke="#0b6b84" stroke-width="1.8" opacity=".5"/><path class="seal-c" pathLength="1" d="M42.5 23.5A13 13 0 1 0 43 40" stroke="#0b6b84" stroke-width="5.5" stroke-linecap="round"/><path class="seal-check" pathLength="1" d="M27 32.5l4.5 4.5 9-10" stroke="#db2777" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      Calitra
+    </a>
+
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="{{langLabel}}">
+        <a href="/?lang=en" hreflang="en" lang="en"{{currentEn}}>EN</a>
+        <a href="/?lang=ja" hreflang="ja" lang="ja"{{currentJa}}>日本語</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#solution">{{navHow}}</a></li>
+        <li><a href="#features">{{navFeatures}}</a></li>
+        <li><a href="/login">{{signIn}}</a></li>
+        <li><a href="/signup" class="btn btn-primary nav-cta">{{createLab}}</a></li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- ── Hero ───────────────────────────────────────────────────── -->
+<section id="hero" aria-labelledby="hero-headline">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-copy">
+
+        <div class="hero-badge reveal" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 3v3l1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          {{badge}}
+        </div>
+
+        <h1 id="hero-headline" class="hero-headline reveal reveal-delay-1">{{headline}}</h1>
+
+        <p class="hero-sub reveal reveal-delay-2">
+          {{heroSub}}
+        </p>
+
+        <div class="hero-form-wrap reveal reveal-delay-3">
+          <div class="capture-form" style="gap:12px;flex-wrap:wrap">
+            <a href="/signup" class="btn btn-primary">
+              {{createLab}}
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="/login" class="btn btn-secondary">{{signIn}}</a>
+          </div>
+          <p class="trust-line">
+            <span class="trust-item">{{trust1}}</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="trust-item">{{trust2}}</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="trust-item">{{trust3}}</span>
+          </p>
+        </div>
+
+      </div><!-- /hero-copy -->
+
+      <div class="hero-shots reveal reveal-delay-2">
+        <figure class="shot-web">
+          <img src="/assets/{{shotWeb}}" width="1920" height="1200"
+            alt="{{altWeb}}" />
+        </figure>
+        <figure class="shot-phone">
+          <img src="/assets/{{shotPhone}}" width="780" height="1688"
+            alt="{{altPhone}}" />
+        </figure>
+      </div>
+
+    </div><!-- /hero-grid -->
+  </div>
+</section>
+
+
+<!-- ── Solution ───────────────────────────────────────────────── -->
+<section id="solution" class="section" aria-labelledby="solution-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">{{howEyebrow}}</span>
+    <h2 id="solution-heading" class="section-title reveal reveal-delay-1">
+      {{howTitle}}
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      {{howSub}}
+    </p>
+
+    <div class="features-grid">
+
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <rect x="4" y="1" width="12" height="18" rx="2.5"/>
+            <circle cx="10" cy="14.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">{{f1T}}</h3>
+        <p class="feature-desc">{{f1}}</p>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <path d="M10 2L3 5.5v5.25C3 15 6.5 18.5 10 19.5c3.5-1 7-4.5 7-8.75V5.5L10 2z"/>
+            <path d="M7 10l2 2 4-4"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">{{f2T}}</h3>
+        <p class="feature-desc">{{f2}}</p>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <path d="M5 7a5 5 0 0 1 10 0c0 5.5-2.5 7.5-2.5 7.5h-5S5 12.5 5 7z"/>
+            <path d="M8.5 17.5a1.5 1.5 0 0 0 3 0"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">{{f3T}}</h3>
+        <p class="feature-desc">{{f3}}</p>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <path d="M11 2L3 11.5h7l-1 6.5 8-10h-7l1-6z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">{{f4T}}</h3>
+        <p class="feature-desc">{{f4}}</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Features breakdown ──────────────────────────────────────── -->
+<section id="features" class="section" aria-labelledby="features-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">{{featEyebrow}}</span>
+    <h2 id="features-heading" class="section-title reveal reveal-delay-1">
+      {{featTitle}}
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      {{featSub}}
+    </p>
+
+    <div class="ftabs reveal reveal-delay-3">
+      <div class="ftabs-nav" role="tablist">
+        <button class="ftab-btn active" role="tab" aria-selected="true" data-tab="scheduling">{{tabScheduling}}</button>
+        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="compliance">{{tabCompliance}}</button>
+        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="integrations">{{tabIntegrations}}</button>
+        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="operations">{{tabOperations}}</button>
+      </div>
+
+      <p class="flegend" aria-hidden="true"><span class="fbadge available"></span>{{availableNow}} <span class="fbadge soon"></span>{{comingSoon}}</p>
+
+      <!-- Scheduling -->
+      <div class="ftab-panel active" data-panel="scheduling" role="tabpanel">
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s1}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s2}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s3}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s4}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s5}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s6}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{s7}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{s8}}</li>
+        </ul>
+      </div>
+
+      <!-- Compliance -->
+      <div class="ftab-panel" data-panel="compliance" role="tabpanel" hidden>
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{c1}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{c2}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{c3}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{c4}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{c5}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{c6}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{c7}}</li>
+        </ul>
+      </div>
+
+      <!-- Integrations -->
+      <div class="ftab-panel" data-panel="integrations" role="tabpanel" hidden>
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{i1}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{i2}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{i3}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i4}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i5}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i6}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i7}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i8}}</li>
+        </ul>
+      </div>
+
+      <!-- Operations -->
+      <div class="ftab-panel" data-panel="operations" role="tabpanel" hidden>
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{o1}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{o2}}</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{o3}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{o4}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{o5}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{o6}}</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{o7}}</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── Who it's for ────────────────────────────────────────────── -->
+<section id="who" class="section" aria-labelledby="who-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">{{whoEyebrow}}</span>
+    <h2 id="who-heading" class="section-title reveal reveal-delay-1">
+      {{whoTitle}}
+    </h2>
+
+    <div class="who-grid">
+
+      <div class="who-card reveal reveal-delay-1">
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></div>
+        <h3 class="who-title">{{w1T}}</h3>
+        <p class="who-desc">{{w1}}</p>
+      </div>
+
+      <div class="who-card reveal reveal-delay-2">
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 15c6.667-6 13.333 0 20-6M9 22c1.798-1.998 2.518-3.995 2.807-5.993M15 2c-1.798 1.998-2.518 3.995-2.807 5.993M17 6l-2.5-2.5M14 8l-1-1M7 18l2.5 2.5M3.5 14.5l.5.5M20 9l.5.5M6.5 12.5l1 1M16.5 10.5l1 1M10 16l1.5 1.5"/></svg></div>
+        <h3 class="who-title">{{w2T}}</h3>
+        <p class="who-desc">{{w2}}</p>
+      </div>
+
+      <div class="who-card reveal reveal-delay-3">
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg></div>
+        <h3 class="who-title">{{w3T}}</h3>
+        <p class="who-desc">{{w3}}</p>
+      </div>
+
+      <div class="who-card reveal reveal-delay-4">
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3 class="who-title">{{w4T}}</h3>
+        <p class="who-desc">{{w4}}</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Final CTA ───────────────────────────────────────────────── -->
+<section id="cta" class="section" aria-labelledby="cta-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">{{ctaEyebrow}}</span>
+    <h2 id="cta-heading" class="section-title reveal reveal-delay-1">
+      {{ctaTitle}}
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      {{ctaSub}}
+    </p>
+
+    <div class="reveal reveal-delay-3" style="margin-top:36px">
+      <form id="cta-form" class="capture-form" action="https://formspree.io/f/xzdkrekv" method="POST" aria-label="{{formLabel}}" novalidate
+        data-msg-sending="{{sending}}" data-msg-success="{{toastSuccess}}" data-msg-error="{{sendError}}" data-msg-network="{{networkError}}">
+        <input type="hidden" name="source" value="cta" />
+        <input type="hidden" name="lang" value="{{htmlLang}}" />
+        <input type="email" id="cta-email" name="email"
+          placeholder="{{emailPh}}" autocomplete="email"
+          aria-label="{{emailLabel}}" required />
+        <button type="submit" class="btn btn-primary">{{keepPosted}}</button>
+      </form>
+      <div class="field-error" id="cta-email-error" role="alert">{{emailError}}</div>
+      <div class="form-success" id="cta-success" role="status">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        {{success}}
+      </div>
+
+      <div class="priority-wrap" id="priority-wrap">
+        <label for="feature-priority">{{priorityLabel}}</label>
+        <select id="feature-priority" name="feature_priority" form="cta-form">
+          <option value="">{{priorityPh}}</option>
+          <option value="conflict_prevention">{{p1}}</option>
+          <option value="mobile_access">{{p2}}</option>
+          <option value="notifications">{{p3}}</option>
+          <option value="usage_analytics">{{p4}}</option>
+          <option value="training_verification">{{p5}}</option>
+          <option value="calendar_sync">{{p6}}</option>
+          <option value="other">{{p7}}</option>
+        </select>
+      </div>
+
+      <p class="trust-line">
+        <span class="trust-item">{{ctaTrust1}}</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="trust-item">{{ctaTrust2}}</span>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer role="contentinfo">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">
+        <svg class="seal" width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g class="seal-body"><rect x="6" y="6" width="52" height="52" rx="16" stroke="#0b6b84" stroke-width="4.5"/><rect x="12.5" y="12.5" width="39" height="39" rx="10" stroke="#0b6b84" stroke-width="1.8" opacity=".5"/><path class="seal-c" pathLength="1" d="M42.5 23.5A13 13 0 1 0 43 40" stroke="#0b6b84" stroke-width="5.5" stroke-linecap="round"/><path class="seal-check" pathLength="1" d="M27 32.5l4.5 4.5 9-10" stroke="#db2777" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        Calitra
+      </div>
+      <p class="footer-tagline">{{tagline}}</p>
+    </div>
+    <div class="footer-side">
+      <p class="footer-contact">
+        {{questions}} <a href="mailto:hello@calitra.app">hello@calitra.app</a>
+      </p>
+      <p class="footer-lang">
+        <a href="/?lang=en" hreflang="en" lang="en"{{currentEn}}>English</a>
+        <span aria-hidden="true">·</span>
+        <a href="/?lang=ja" hreflang="ja" lang="ja"{{currentJa}}>日本語</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/main.js?v=3"></script>
+
+<!-- Vercel Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

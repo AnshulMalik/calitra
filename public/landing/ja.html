@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calitra — 研究機器の予約を、もっとシンプルに</title>
+  <meta name="description" content="Calitraは、研究室の共用機器をいちばんかんたんに予約できるサービスです。空き状況を確認して、スマートフォンから予約。ダブルブッキングはもう起きません。" />
+  <link rel="canonical" href="https://calitra.app/?lang=ja" />
+  <link rel="alternate" hreflang="en" href="https://calitra.app/?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://calitra.app/?lang=ja" />
+  <link rel="alternate" hreflang="x-default" href="https://calitra.app/" />
+
+  <!-- Open Graph (Facebook, LinkedIn, iMessage, Slack, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://calitra.app/?lang=ja" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="Calitra — 研究機器の予約を、もっとシンプルに" />
+  <meta property="og:description" content="共用機器の予約、重複の防止、誰が使っているかの確認を、ひとつの場所で。数分で導入でき、IT部門への依頼も不要です。" />
+  <meta property="og:image" content="https://calitra.app/assets/og.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Calitra" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calitra — 研究機器の予約を、もっとシンプルに" />
+  <meta name="twitter:description" content="共用機器の予約、重複の防止、誰が使っているかの確認を、ひとつの場所で。数分で導入でき、IT部門への依頼も不要です。" />
+  <meta name="twitter:image" content="https://calitra.app/assets/og.png?v=3" />
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#f4f2ee" />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="/assets/style.css?v=7" />
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────── -->
+<nav role="navigation" aria-label="メインナビゲーション">
+  <div class="container nav-inner">
+
+    <a href="#hero" class="nav-logo" aria-label="Calitra ホーム">
+      <svg class="seal seal-stamp" width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect class="seal-ink" x="6" y="6" width="52" height="52" rx="16"/><g class="seal-body"><rect x="6" y="6" width="52" height="52" rx="16" stroke="#0b6b84" stroke-width="4.5"/><rect x="12.5" y="12.5" width="39" height="39" rx="10" stroke="#0b6b84" stroke-width="1.8" opacity=".5"/><path class="seal-c" pathLength="1" d="M42.5 23.5A13 13 0 1 0 43 40" stroke="#0b6b84" stroke-width="5.5" stroke-linecap="round"/><path class="seal-check" pathLength="1" d="M27 32.5l4.5 4.5 9-10" stroke="#db2777" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+      Calitra
+    </a>
+
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="言語">
+        <a href="/?lang=en" hreflang="en" lang="en">EN</a>
+        <a href="/?lang=ja" hreflang="ja" lang="ja" aria-current="true">日本語</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#solution">使い方</a></li>
+        <li><a href="#features">機能</a></li>
+        <li><a href="/login">ログイン</a></li>
+        <li><a href="/signup" class="btn btn-primary nav-cta">研究室を作成</a></li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- ── Hero ───────────────────────────────────────────────────── -->
+<section id="hero" aria-labelledby="hero-headline">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-copy">
+
+        <div class="hero-badge reveal" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 3v3l1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          アーリーアクセス受付中
+        </div>
+
+        <h1 id="hero-headline" class="hero-headline reveal reveal-delay-1">研究機器の予約を、<br/><em>もっとシンプルに。</em></h1>
+
+        <p class="hero-sub reveal reveal-delay-2">
+          共用機器の予約、重複の防止、誰が使っているかの確認を、ひとつの場所で。数分で導入でき、IT部門への依頼も不要です。
+        </p>
+
+        <div class="hero-form-wrap reveal reveal-delay-3">
+          <div class="capture-form" style="gap:12px;flex-wrap:wrap">
+            <a href="/signup" class="btn btn-primary">
+              研究室を作成
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="/login" class="btn btn-secondary">ログイン</a>
+          </div>
+          <p class="trust-line">
+            <span class="trust-item">アーリーアクセス期間中は無料</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="trust-item">クレジットカード不要</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="trust-item">5分以内に導入</span>
+          </p>
+        </div>
+
+      </div><!-- /hero-copy -->
+
+      <div class="hero-shots reveal reveal-delay-2">
+        <figure class="shot-web">
+          <img src="/assets/shot-web-equipment-ja.webp" width="1920" height="1200"
+            alt="WebでのCalitra：検索と設置場所で絞り込める機器一覧、週間スケジュール、予約パネル" />
+        </figure>
+        <figure class="shot-phone">
+          <img src="/assets/shot-phone-now-ja.webp" width="780" height="1688"
+            alt="スマートフォンでのCalitra：次の予約と、いま使える機器の一覧（それぞれに予約ボタン）" />
+        </figure>
+      </div>
+
+    </div><!-- /hero-grid -->
+  </div>
+</section>
+
+
+<!-- ── Solution ───────────────────────────────────────────────── -->
+<section id="solution" class="section" aria-labelledby="solution-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">使い方</span>
+    <h2 id="solution-heading" class="section-title reveal reveal-delay-1">
+      機器の使用時間で、<br/>もう揉めない研究室へ。
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      操作の説明は不要です。レストランを予約できる人なら、PCR装置もすぐに予約できます。
+    </p>
+
+    <div class="features-grid">
+
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <rect x="4" y="1" width="12" height="18" rx="2.5"/>
+            <circle cx="10" cy="14.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">スマートフォンから予約</h3>
+        <p class="feature-desc">研究室のすべての機器の空き状況を、どこからでも数秒で確認できます。</p>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <path d="M10 2L3 5.5v5.25C3 15 6.5 18.5 10 19.5c3.5-1 7-4.5 7-8.75V5.5L10 2z"/>
+            <path d="M7 10l2 2 4-4"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">ダブルブッキングは起きません</h3>
+        <p class="feature-desc">重複する予約は、確定する前に自動で防ぎます。キャンパスを歩いて行ってから気づく、ということはもうありません。</p>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <path d="M5 7a5 5 0 0 1 10 0c0 5.5-2.5 7.5-2.5 7.5h-5S5 12.5 5 7z"/>
+            <path d="M8.5 17.5a1.5 1.5 0 0 0 3 0"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">タイムリーなお知らせ</h3>
+        <p class="feature-desc">予約の開始前、前の人がキャンセルしたとき、予約済みの機器が空いたときにお知らせします。</p>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" stroke-width="1.5">
+            <path d="M11 2L3 11.5h7l-1 6.5 8-10h-7l1-6z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">5分で導入</h3>
+        <p class="feature-desc">機器を登録して、メンバーを招待すれば、すぐに使い始められます。IT部門への依頼も、コンサルタントも、マニュアルも不要です。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Features breakdown ──────────────────────────────────────── -->
+<section id="features" class="section" aria-labelledby="features-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">機能一覧</span>
+    <h2 id="features-heading" class="section-title reveal reveal-delay-1">
+      研究室に必要なものを、<br/>初日からその先まで。
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      まずは基本の機能から。その先は、皆さんの研究室の声をもとに開発しています。
+    </p>
+
+    <div class="ftabs reveal reveal-delay-3">
+      <div class="ftabs-nav" role="tablist">
+        <button class="ftab-btn active" role="tab" aria-selected="true" data-tab="scheduling">予約</button>
+        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="compliance">コンプライアンス</button>
+        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="integrations">連携</button>
+        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="operations">運用</button>
+      </div>
+
+      <p class="flegend" aria-hidden="true"><span class="fbadge available"></span>利用可能 <span class="fbadge soon"></span>近日公開</p>
+
+      <!-- Scheduling -->
+      <div class="ftab-panel active" data-panel="scheduling" role="tabpanel">
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>機器の空き状況をリアルタイム表示</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>スマートフォンに最適化された予約</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>重複予約の防止 &mdash; ダブルブッキングなし</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>定期予約</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>メール・プッシュ通知</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>キャンセル・空き待ちのお知らせ</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>複数日・夜間の予約</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>予約間のインターバル設定</li>
+        </ul>
+      </div>
+
+      <!-- Compliance -->
+      <div class="ftab-panel" data-panel="compliance" role="tabpanel" hidden>
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>操作履歴の記録 &mdash; 誰が予約・変更・キャンセルしたか</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>役割に応じたアクセス権限（管理者・メンバー・閲覧者）</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>データのエクスポート（CSV・PDF）</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>講習・資格の確認</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>21 CFR Part 11 対応の電子署名</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>GLP / GMP 対応モード</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>SOC 2 Type II 認証</li>
+        </ul>
+      </div>
+
+      <!-- Integrations -->
+      <div class="ftab-panel" data-panel="integrations" role="tabpanel" hidden>
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>Googleカレンダー連携</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>Outlook / Microsoft 365 連携</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>メール通知（SMTP）</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>SSO / LDAP（Okta、Azure AD、Shibboleth）</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>LIMS連携（Benchling、LabArchives）</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>電子実験ノート連携（Signals、RSpace）</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>Slack・Teams 通知</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>REST API・Webhook</li>
+        </ul>
+      </div>
+
+      <!-- Operations -->
+      <div class="ftab-panel" data-panel="operations" role="tabpanel" hidden>
+        <ul class="flist">
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>状態管理つきの機器カタログ</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>利用状況の分析・レポート</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>複数の機器・部屋に対応</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>メンテナンス期間の設定</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>校正の管理・リマインダー</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>利用量の計測・学内課金</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>複数部門・共用施設の管理</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── Who it's for ────────────────────────────────────────────── -->
+<section id="who" class="section" aria-labelledby="who-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">こんな研究室に</span>
+    <h2 id="who-heading" class="section-title reveal reveal-delay-1">
+      共用機器があって、<br/>時間がいつも足りない研究室に。
+    </h2>
+
+    <div class="who-grid">
+
+      <div class="who-card reveal reveal-delay-1">
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></div>
+        <h3 class="who-title">大学の研究室</h3>
+        <p class="who-desc">院生4人とポスドク2人で1台のフローサイトメーターを使うなら、きちんとした予約表がないと誰かが困ることになります。</p>
+      </div>
+
+      <div class="who-card reveal reveal-delay-2">
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 15c6.667-6 13.333 0 20-6M9 22c1.798-1.998 2.518-3.995 2.807-5.993M15 2c-1.798 1.998-2.518 3.995-2.807 5.993M17 6l-2.5-2.5M14 8l-1-1M7 18l2.5 2.5M3.5 14.5l.5.5M20 9l.5.5M6.5 12.5l1 1M16.5 10.5l1 1M10 16l1.5 1.5"/></svg></div>
+        <h3 class="who-title">バイオ系スタートアップ</h3>
+        <p class="who-desc">600万円で導入したプレートリーダー。金曜の午後が空いていると誰も知らずに、使われないままでは困ります。</p>
+      </div>
+
+      <div class="who-card reveal reveal-delay-3">
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg></div>
+        <h3 class="who-title">学生実習</h3>
+        <p class="who-desc">学生の利用時間を調整し、準備の時間を確保して、30人の学生が朝9時に来る前に顕微鏡が空いているかを確認できます。</p>
+      </div>
+
+      <div class="who-card reveal reveal-delay-4">
+        <div class="who-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3 class="who-title">メイカースペース</h3>
+        <p class="who-desc">レーザーカッター、3Dプリンター、CNC。高価な機器を共有するなら、その場しのぎのカレンダーでは足りません。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Final CTA ───────────────────────────────────────────────── -->
+<section id="cta" class="section" aria-labelledby="cta-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">アーリーアクセス</span>
+    <h2 id="cta-heading" class="section-title reveal reveal-delay-1">
+      次につくるものを、<br/>一緒に決めませんか。
+    </h2>
+    <p class="section-sub reveal reveal-delay-2">
+      機器の予約で苦労してきた研究者のためにつくっています。いただいたご意見が、次に公開する機能を決めます。
+    </p>
+
+    <div class="reveal reveal-delay-3" style="margin-top:36px">
+      <form id="cta-form" class="capture-form" action="https://formspree.io/f/xzdkrekv" method="POST" aria-label="最新情報の登録" novalidate
+        data-msg-sending="送信中…" data-msg-success="登録しました" data-msg-error="うまくいきませんでした。もう一度お試しください。" data-msg-network="通信エラーです。もう一度お試しください。">
+        <input type="hidden" name="source" value="cta" />
+        <input type="hidden" name="lang" value="ja" />
+        <input type="email" id="cta-email" name="email"
+          placeholder="you@yourlab.ac.jp" autocomplete="email"
+          aria-label="メールアドレス" required />
+        <button type="submit" class="btn btn-primary">最新情報を受け取る</button>
+      </form>
+      <div class="field-error" id="cta-email-error" role="alert">有効なメールアドレスを入力してください。</div>
+      <div class="form-success" id="cta-success" role="status">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        登録しました。近日中にご連絡します。
+      </div>
+
+      <div class="priority-wrap" id="priority-wrap">
+        <label for="feature-priority">いちばん欲しい機能は？（任意）</label>
+        <select id="feature-priority" name="feature_priority" form="cta-form">
+          <option value="">機能を選択…</option>
+          <option value="conflict_prevention">重複予約の防止 — ダブルブッキングをなくす</option>
+          <option value="mobile_access">モバイル対応 — どこからでも予約</option>
+          <option value="notifications">通知 — リマインダーとお知らせ</option>
+          <option value="usage_analytics">利用状況の分析 — 誰が何を使っているか</option>
+          <option value="training_verification">講習の確認 — 資格のある人だけが予約</option>
+          <option value="calendar_sync">Google / Outlook カレンダー連携</option>
+          <option value="other">その他</option>
+        </select>
+      </div>
+
+      <p class="trust-line">
+        <span class="trust-item">迷惑メールは送りません。いつでも配信停止できます。</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="trust-item">アーリーアクセス期間中は無料です。</span>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── Footer ─────────────────────────────────────────────────── -->
+<footer role="contentinfo">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">
+        <svg class="seal" width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g class="seal-body"><rect x="6" y="6" width="52" height="52" rx="16" stroke="#0b6b84" stroke-width="4.5"/><rect x="12.5" y="12.5" width="39" height="39" rx="10" stroke="#0b6b84" stroke-width="1.8" opacity=".5"/><path class="seal-c" pathLength="1" d="M42.5 23.5A13 13 0 1 0 43 40" stroke="#0b6b84" stroke-width="5.5" stroke-linecap="round"/><path class="seal-check" pathLength="1" d="M27 32.5l4.5 4.5 9-10" stroke="#db2777" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        Calitra
+      </div>
+      <p class="footer-tagline">研究者による、研究者のためのサービス。</p>
+    </div>
+    <div class="footer-side">
+      <p class="footer-contact">
+        お問い合わせ： <a href="mailto:hello@calitra.app">hello@calitra.app</a>
+      </p>
+      <p class="footer-lang">
+        <a href="/?lang=en" hreflang="en" lang="en">English</a>
+        <span aria-hidden="true">·</span>
+        <a href="/?lang=ja" hreflang="ja" lang="ja" aria-current="true">日本語</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/main.js?v=3"></script>
+
+<!-- Vercel Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

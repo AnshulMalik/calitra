@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calitra — Lab instrument scheduling, finally simple</title>
   <meta name="description" content="Calitra is the simplest way to schedule shared lab instruments. See availability, book from your phone, and never double-book again." />
-  <link rel="canonical" href="https://calitra.app/" />
+  <link rel="canonical" href="https://calitra.app/?lang=en" />
+  <link rel="alternate" hreflang="en" href="https://calitra.app/?lang=en" />
+  <link rel="alternate" hreflang="ja" href="https://calitra.app/?lang=ja" />
+  <link rel="alternate" hreflang="x-default" href="https://calitra.app/" />
 
   <!-- Open Graph (Facebook, LinkedIn, iMessage, Slack, etc.) -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://calitra.app/" />
+  <meta property="og:url" content="https://calitra.app/?lang=en" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Calitra — Lab instrument scheduling, finally simple" />
   <meta property="og:description" content="One place to book shared instruments, resolve conflicts, and see who's using what. Set up in minutes — no IT needed." />
   <meta property="og:image" content="https://calitra.app/assets/og.png?v=3" />
@@ -27,12 +31,12 @@
   <meta name="theme-color" content="#f4f2ee" />
   <meta name="robots" content="index, follow" />
 
-  <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/style.css?v=4" />
+  <link rel="stylesheet" href="/assets/style.css?v=7" />
 </head>
 <body>
 
@@ -45,12 +49,18 @@
       Calitra
     </a>
 
-    <ul class="nav-links">
-      <li><a href="#solution">How it works</a></li>
-      <li><a href="#features">Features</a></li>
-      <li><a href="/login">Sign in</a></li>
-      <li><a href="/signup" class="btn btn-primary nav-cta">Create your lab</a></li>
-    </ul>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="/?lang=en" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="/?lang=ja" hreflang="ja" lang="ja">日本語</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#solution">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="/login">Sign in</a></li>
+        <li><a href="/signup" class="btn btn-primary nav-cta">Create your lab</a></li>
+      </ul>
+    </div>
 
   </div>
 </nav>
@@ -71,14 +81,10 @@
           Now in early access
         </div>
 
-        <h1 id="hero-headline" class="hero-headline reveal reveal-delay-1">
-          Lab instrument scheduling,<br/>
-          <em>finally simple.</em>
-        </h1>
+        <h1 id="hero-headline" class="hero-headline reveal reveal-delay-1">Lab instrument scheduling,<br/><em>finally simple.</em></h1>
 
         <p class="hero-sub reveal reveal-delay-2">
-          One place to book shared instruments, resolve conflicts,
-          and see who's using what. Set up in minutes &mdash; no IT needed.
+          One place to book shared instruments, resolve conflicts, and see who's using what. Set up in minutes &mdash; no IT needed.
         </p>
 
         <div class="hero-form-wrap reveal reveal-delay-3">
@@ -92,11 +98,11 @@
             <a href="/login" class="btn btn-secondary">Sign in</a>
           </div>
           <p class="trust-line">
-            Free during early access
+            <span class="trust-item">Free during early access</span>
             <span class="dot" aria-hidden="true"></span>
-            No credit card required
+            <span class="trust-item">No credit card required</span>
             <span class="dot" aria-hidden="true"></span>
-            Set up in under 5 minutes
+            <span class="trust-item">Set up in under 5 minutes</span>
           </p>
         </div>
 
@@ -104,11 +110,11 @@
 
       <div class="hero-shots reveal reveal-delay-2">
         <figure class="shot-web">
-          <img src="assets/shot-web-equipment.webp" width="1920" height="1200"
+          <img src="/assets/shot-web-equipment.webp" width="1920" height="1200"
             alt="Calitra on the web: an instrument list with search and location filter, a week schedule, and a booking panel" />
         </figure>
         <figure class="shot-phone">
-          <img src="assets/shot-phone-now.webp" width="780" height="1688"
+          <img src="/assets/shot-phone-now.webp" width="780" height="1688"
             alt="Calitra on a phone: your next booking and the instruments available right now, each with a Book button" />
         </figure>
       </div>
@@ -315,8 +321,10 @@
     </p>
 
     <div class="reveal reveal-delay-3" style="margin-top:36px">
-      <form id="cta-form" class="capture-form" action="https://formspree.io/f/xzdkrekv" method="POST" aria-label="Waitlist signup" novalidate>
+      <form id="cta-form" class="capture-form" action="https://formspree.io/f/xzdkrekv" method="POST" aria-label="Waitlist signup" novalidate
+        data-msg-sending="Submitting…" data-msg-success="You're on the list!" data-msg-error="Something went wrong. Try again?" data-msg-network="Network error. Please try again.">
         <input type="hidden" name="source" value="cta" />
+        <input type="hidden" name="lang" value="en" />
         <input type="email" id="cta-email" name="email"
           placeholder="you@yourlab.edu" autocomplete="email"
           aria-label="Your email address" required />
@@ -346,9 +354,9 @@
       </div>
 
       <p class="trust-line">
-        No spam. Unsubscribe any time.
+        <span class="trust-item">No spam. Unsubscribe any time.</span>
         <span class="dot" aria-hidden="true"></span>
-        Free during early access.
+        <span class="trust-item">Free during early access.</span>
       </p>
     </div>
 
@@ -366,16 +374,22 @@
       </div>
       <p class="footer-tagline">Built for researchers, by researchers.</p>
     </div>
-    <p class="footer-contact">
-      <!-- REPLACE with your email -->
-      Questions? <a href="mailto:hello@calitra.app">hello@calitra.app</a>
-    </p>
+    <div class="footer-side">
+      <p class="footer-contact">
+        Questions? <a href="mailto:hello@calitra.app">hello@calitra.app</a>
+      </p>
+      <p class="footer-lang">
+        <a href="/?lang=en" hreflang="en" lang="en" aria-current="true">English</a>
+        <span aria-hidden="true">·</span>
+        <a href="/?lang=ja" hreflang="ja" lang="ja">日本語</a>
+      </p>
+    </div>
   </div>
 </footer>
 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/main.js?v=2"></script>
+<script src="/assets/main.js?v=3"></script>
 
 <!-- Vercel Analytics -->
 <script>
