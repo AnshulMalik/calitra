@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSession } from "@/lib/session";
-import { LabMark } from "@/components/AppHeader";
+import { CalitraSeal } from "@/components/brand/CalitraSeal";
 import { LangSwitch } from "@/components/LangSwitch";
 import type { Locale } from "@/lib/time";
 import { SignupForm } from "./SignupForm";
@@ -21,7 +21,7 @@ export default async function SignupPage() {
     <main className="px-4 pt-4 pb-10 md:px-8 md:pt-5" style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, color: "inherit", textDecoration: "none", minHeight: 44 }}>
-          <LabMark name={t("brand")} />
+          <CalitraSeal size={32} />
           <span style={{ fontWeight: 650, fontSize: 15 }}>{t("brand")}</span>
         </Link>
         <div style={{ marginLeft: "auto" }}>

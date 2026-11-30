@@ -1,4 +1,5 @@
 "use client";
+import { CalitraSeal } from "@/components/brand/CalitraSeal";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CheckCircle, HourglassMedium, Warning, X } from "@phosphor-icons/react";
@@ -422,7 +423,9 @@ export function BookingForm(props: FormProps & { variant: "panel" | "sheet"; tit
     return (
       <>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
-          <CheckCircle size={sheet ? 30 : 36} weight="duotone" style={{ color: "var(--color-accent)", flex: "none" }} aria-hidden />
+          {showRange
+            ? <CalitraSeal size={sheet ? 40 : 44} stamp />
+            : <CheckCircle size={sheet ? 30 : 36} weight="duotone" style={{ color: "var(--color-accent)", flex: "none" }} aria-hidden />}
           <h2 id={titleId} role="status" style={{ fontSize: sheet ? 24 : 22, margin: 0, marginRight: "auto", lineHeight: 1.1 }}>{heading}</h2>
           {sheet && phase === "done" && (
             <button type="button" className="btn btn-ghost" onClick={undo} disabled={busy}>{t("book.undo")}</button>

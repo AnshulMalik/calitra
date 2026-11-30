@@ -368,3 +368,24 @@ footer { padding: 56px 0 64px; }
   #cta .capture-form .btn { flex: 1 1 100%; }
   .ftabs-nav { border-radius: 22px; }
 }
+
+/* ── Calitra seal (same stamp animation as the app) ───────────── */
+.seal { flex: none; overflow: visible; }
+.seal .seal-body { transform-box: fill-box; transform-origin: 50% 50%; }
+.seal-stamp .seal-body { animation: seal-press .62s .15s cubic-bezier(.2, .9, .25, 1) both; }
+.seal-stamp .seal-c { stroke-dasharray: 1 2; animation: seal-draw .42s .53s ease-out both; }
+.seal-stamp .seal-check { stroke-dasharray: 1 2; animation: seal-draw .3s .85s cubic-bezier(.3, .7, .3, 1) both; }
+.seal-ink { fill: none; stroke: #0b6b84; stroke-width: 3; transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; animation: seal-ink .7s .45s ease-out both; }
+@keyframes seal-press {
+  0% { transform: scale(1.45) rotate(-9deg); opacity: 0; }
+  45% { transform: scale(.9) rotate(1deg); opacity: 1; }
+  62% { transform: scale(1.04) rotate(0); }
+  80% { transform: scale(.985); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes seal-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 6% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes seal-ink { 0% { transform: scale(.96); opacity: .35; } 100% { transform: scale(1.32); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .seal-stamp .seal-body, .seal-stamp .seal-c, .seal-stamp .seal-check { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .seal-ink { display: none; }
+}

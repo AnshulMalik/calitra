@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { WarningCircle } from "@phosphor-icons/react/ssr";
 import { getSession } from "@/lib/session";
 import { safeNext } from "@/lib/content";
-import { LabMark } from "@/components/AppHeader";
+import { CalitraSeal } from "@/components/brand/CalitraSeal";
 import { LangSwitch } from "@/components/LangSwitch";
 import { LoginForm } from "./LoginForm";
 
@@ -30,8 +30,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
       <div className="mt-16 md:my-auto md:py-10" style={{ width: "100%", maxWidth: 440, marginInline: "auto", display: "flex", flexDirection: "column" }}>
         <div className="md:items-center md:text-center" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <span style={{ display: "inline-flex", borderRadius: 16, boxShadow: "0 10px 24px rgb(11 107 132 / 0.3)", width: "fit-content" }}>
-            <LabMark name={t("brand")} size={52} />
+          <span style={{ display: "inline-flex", width: "fit-content" }}>
+            <CalitraSeal size={60} stamp />
           </span>
           <h1 className="text-[32px] md:text-[36px]" style={{ margin: "10px 0 0", lineHeight: 1.1, letterSpacing: "-0.03em" }}>
             {t("brand")}

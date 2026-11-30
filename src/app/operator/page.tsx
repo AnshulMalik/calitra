@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getOperatorEmail } from "@/lib/operator";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { localize } from "@/lib/content";
-import { LabMark } from "@/components/AppHeader";
+import { CalitraSeal } from "@/components/brand/CalitraSeal";
 import { LangSwitch } from "@/components/LangSwitch";
 import type { Locale } from "@/lib/time";
 import { OperatorConsole, type LabRow } from "./OperatorConsole";
@@ -43,7 +43,7 @@ export default async function OperatorPage() {
     <main className="px-4 pt-4 pb-10 md:px-8 md:pt-5" style={{ width: "100%", maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: 20 }}>
       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
         <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <LabMark name={t("brand")} />
+          <CalitraSeal size={32} />
           <span style={{ fontWeight: 650, fontSize: 15 }}>{t("brand")}</span>
         </span>
         <span className="tag tag-neutral" style={{ overflowWrap: "anywhere" }}>{operator}</span>

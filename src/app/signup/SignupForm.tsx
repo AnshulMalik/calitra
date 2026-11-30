@@ -1,7 +1,7 @@
 "use client";
+import { CalitraSeal } from "@/components/brand/CalitraSeal";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { EnvelopeSimple } from "@phosphor-icons/react";
 import { api, ApiError, errorCode } from "@/lib/client-api";
 import { LOCALES } from "@/i18n/locales";
 
@@ -49,9 +49,7 @@ export function SignupForm({ locale, defaultTimeZone }: { locale: string; defaul
   if (state === "sent") {
     return (
       <div role="status" className="card" style={{ alignItems: "center", textAlign: "center", gap: 10, marginTop: 14, padding: "26px 20px", borderRadius: 22 }}>
-        <span aria-hidden style={{ width: 52, height: 52, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--color-accent-100)", color: "var(--color-accent)" }}>
-          <EnvelopeSimple size={26} weight="bold" />
-        </span>
+        <CalitraSeal size={60} stamp />
         <h2 style={{ fontSize: 20, margin: 0 }}>{t("signup.doneTitle")}</h2>
         <p style={{ fontSize: 15, color: "var(--muted)", margin: 0, overflowWrap: "anywhere" }}>{t("signup.doneHint", { email: v.email })}</p>
       </div>
