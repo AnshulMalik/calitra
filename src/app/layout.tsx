@@ -1,22 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Serif_JP, Source_Serif_4 } from "next/font/google";
+import { Inter, Noto_Sans_JP } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTimeZone, getTranslations } from "next-intl/server";
 import "./globals.css";
 
-const latin = Source_Serif_4({
-  variable: "--font-latin",
+const latin = Inter({
+  variable: "--font-sans-latin",
   subsets: ["latin"],
-  weight: ["400", "600"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
 // I18N-8: full Japanese coverage. Not preloaded: the browser fetches only the
 // unicode-range slices a page actually uses.
-const jp = Noto_Serif_JP({
-  variable: "--font-jp",
-  weight: ["400", "600"],
+const jp = Noto_Sans_JP({
+  variable: "--font-sans-jp",
+  weight: ["400", "500", "600", "700"],
   preload: false,
   display: "swap",
 });
@@ -32,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f3f2f2",
+  themeColor: "#f4f2ee",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

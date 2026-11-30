@@ -2,6 +2,7 @@
   "brand": "Calitra",
   "app": "研究室の機器予約",
   "nav": {
+    "now": "いま",
     "equipment": "機器一覧",
     "bookings": "マイ予約",
     "scan": "QR読取",
@@ -14,10 +15,10 @@
     "inUseUntil": "{t}まで使用中",
     "maint": "メンテナンス中",
     "maintUntil": "{d}までメンテナンス中",
-    "freeUntil": "{t}まで空き",
-    "freeRest": "本日は終日空き",
+    "freeUntil": "{t}まで利用可能",
+    "freeRest": "本日は終日利用可能",
     "by": "{n}",
-    "nextFree": "次の空き {t}"
+    "nextFree": "次の利用可能時間 {t}"
   },
   "day": {
     "today": "今日",

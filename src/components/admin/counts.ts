@@ -36,3 +36,16 @@ export async function upcomingBookingsByUser(): Promise<Record<string, number>> 
   for (const r of data) out[r.user_id] = (out[r.user_id] ?? 0) + 1;
   return out;
 }
+
+/** Confirmed bookings starting in [from, to): the "bookings this week" figure on Admin · Equipment. */
+export async function bookingsStartingBetween(from: Date, to: Date): Promise<number> {
+  const supabase = await createClient();
+  const { count, error } = await supabase
+    .from("bookings")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "confirmed")
+    .gte("starts_at", from.toISOString())
+    .lt("starts_at", to.toISOString());
+  if (error) throw error;
+  return count ?? 0;
+}

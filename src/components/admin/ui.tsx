@@ -21,14 +21,14 @@ export function SearchBox({ label, onSearch, width = 280 }: { label: string; onS
   const [value, setValue] = useState("");
   return (
     <div className="no-print" style={{ position: "relative", width: `min(${width}px, 100%)` }}>
-      <MagnifyingGlass weight="duotone" size={17} aria-hidden style={{ position: "absolute", left: 10, top: 13, color: "var(--muted)" }} />
+      <MagnifyingGlass weight="bold" size={16} aria-hidden style={{ position: "absolute", left: 14, top: 15, color: "var(--muted)" }} />
       <input
         className="input"
         type="search"
         aria-label={label}
         placeholder={label}
         value={value}
-        style={{ paddingLeft: 34 }}
+        style={{ paddingLeft: 38, borderColor: "transparent", boxShadow: "var(--shadow-sm)" }}
         onChange={(e) => {
           setValue(e.target.value);
           if (!(e.nativeEvent as InputEvent).isComposing) onSearch(e.target.value);
@@ -95,7 +95,7 @@ export function Modal({
   const header = (
     <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
       <h2 id={id} className="dialog-title" style={{ marginRight: "auto", fontSize: variant === "panel" ? 26 : 22 }}>{title}</h2>
-      <button type="button" data-close className="btn btn-icon" onClick={onClose} disabled={busy} aria-label={closeLabel}>
+      <button type="button" data-close className="btn btn-icon btn-soft" onClick={onClose} disabled={busy} aria-label={closeLabel} style={{ borderRadius: "50%" }}>
         <X weight="duotone" size={20} />
       </button>
     </div>
@@ -105,7 +105,7 @@ export function Modal({
     return (
       <div
         className="no-print"
-        style={{ position: "fixed", inset: 0, zIndex: 50, display: "flex", justifyContent: "flex-end", background: "color-mix(in srgb, var(--color-neutral-900) 45%, transparent)" }}
+        style={{ position: "fixed", inset: 0, zIndex: 50, display: "flex", justifyContent: "flex-end", background: "rgb(28 25 23 / 0.42)" }}
         onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onClose(); }}
       >
         <div
@@ -113,15 +113,15 @@ export function Modal({
           role="dialog"
           aria-modal="true"
           aria-labelledby={id}
-          className="w-full md:w-[min(780px,100%)]"
-          style={{ height: "100dvh", display: "flex", flexDirection: "column", background: "var(--color-bg)", boxShadow: "var(--shadow-lg)" }}
+          className="w-full md:w-[min(780px,100%)] md:rounded-l-[24px]"
+          style={{ height: "100dvh", display: "flex", flexDirection: "column", overflow: "hidden", background: "var(--color-surface)", boxShadow: "var(--shadow-lg)" }}
         >
           <div className="px-4 pt-4 pb-2 md:px-6 md:pt-6 md:pb-3">{header}</div>
           <div className="px-4 pb-6 md:px-6" style={{ flex: 1, overflowY: "auto" }}>{children}</div>
           {footer && (
             <div
               className="px-4 py-3 md:px-6 md:py-4"
-              style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap", background: "var(--color-surface)", paddingBottom: "max(var(--space-3), env(safe-area-inset-bottom))" }}
+              style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap", background: "var(--color-surface)", borderTop: "1px solid var(--color-neutral-200)", paddingBottom: "max(var(--space-3), env(safe-area-inset-bottom))" }}
             >
               {footer}
             </div>

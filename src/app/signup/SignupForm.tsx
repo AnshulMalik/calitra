@@ -15,6 +15,11 @@ function timeZones(): string[] {
   }
 }
 
+/** Enter must not submit while an IME is still composing. */
+function imeGuard(e: React.KeyboardEvent) {
+  if (e.key === "Enter" && e.nativeEvent.isComposing) e.preventDefault();
+}
+
 export function SignupForm({ locale, defaultTimeZone }: { locale: string; defaultTimeZone: string }) {
   const t = useTranslations();
   const zones = useMemo(() => timeZones(), []);
@@ -43,26 +48,26 @@ export function SignupForm({ locale, defaultTimeZone }: { locale: string; defaul
 
   if (state === "sent") {
     return (
-      <div role="status" style={{ display: "flex", gap: "var(--space-3)", alignItems: "flex-start", marginTop: "var(--space-4)" }}>
-        <EnvelopeSimple size={32} weight="duotone" color="var(--color-accent)" aria-hidden />
-        <div>
-          <h2 style={{ fontSize: 22, margin: 0 }}>{t("signup.doneTitle")}</h2>
-          <p style={{ fontSize: 15, color: "var(--muted)", margin: 0 }}>{t("signup.doneHint", { email: v.email })}</p>
-        </div>
+      <div role="status" className="card" style={{ alignItems: "center", textAlign: "center", gap: 10, marginTop: 14, padding: "26px 20px", borderRadius: 22 }}>
+        <span aria-hidden style={{ width: 52, height: 52, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--color-accent-100)", color: "var(--color-accent)" }}>
+          <EnvelopeSimple size={26} weight="bold" />
+        </span>
+        <h2 style={{ fontSize: 20, margin: 0 }}>{t("signup.doneTitle")}</h2>
+        <p style={{ fontSize: 15, color: "var(--muted)", margin: 0, overflowWrap: "anywhere" }}>{t("signup.doneHint", { email: v.email })}</p>
       </div>
     );
   }
 
   const inv = (k: string) => (bad.includes(k) ? { "aria-invalid": true as const } : {});
   return (
-    <form onSubmit={submit} noValidate style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)", marginTop: "var(--space-4)" }}>
+    <form onSubmit={submit} noValidate className="card" style={{ gap: 16, marginTop: 14, padding: "20px 20px 22px", borderRadius: 22 }}>
       <div className="field">
         <label htmlFor="su-lab">{t("signup.labName")}</label>
-        <input id="su-lab" className="input" required placeholder={t("signup.labNamePh")} value={v.labName} onChange={set("labName")} {...inv("labName")} />
+        <input id="su-lab" className="input" onKeyDown={imeGuard} required placeholder={t("signup.labNamePh")} value={v.labName} onChange={set("labName")} {...inv("labName")} />
       </div>
       <div className="field">
         <label htmlFor="su-name">{t("signup.name")}</label>
-        <input id="su-name" className="input" required autoComplete="name" value={v.name} onChange={set("name")} {...inv("adminName")} />
+        <input id="su-name" className="input" onKeyDown={imeGuard} required autoComplete="name" value={v.name} onChange={set("name")} {...inv("adminName")} />
       </div>
       <div className="field">
         <label htmlFor="su-email">{t("signup.email")}</label>
@@ -86,13 +91,12 @@ export function SignupForm({ locale, defaultTimeZone }: { locale: string; defaul
       </div>
       {/* Honeypot for bots; hidden from people and assistive tech. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden value={v.website} onChange={set("website")} style={{ position: "absolute", left: -10000, width: 1, height: 1, opacity: 0 }} />
-      {error && <p role="alert" className="field-error" style={{ margin: 0, fontSize: 14 }}>{error}</p>}
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
-        <button type="submit" className="btn btn-primary" disabled={state === "sending"} style={{ minHeight: 52, fontSize: 16, paddingInline: "var(--space-6)" }}>
-          {state === "sending" ? t("signup.creating") : t("signup.submit")}
-        </button>
-        <span style={{ fontSize: 13, color: "var(--muted)" }}>{t("signup.terms")}</span>
-      </div>
+      {error && (
+        <p role="alert" style={{ margin: 0, padding: "10px 12px", borderRadius: 14, fontSize: 14, background: "var(--color-accent-2-100)", color: "var(--color-accent-2-800)" }}>{error}</p>
+      )}
+      <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={state === "sending"} style={{ fontWeight: 700 }}>
+        {state === "sending" ? t("signup.creating") : t("signup.submit")}
+      </button>
     </form>
   );
 }

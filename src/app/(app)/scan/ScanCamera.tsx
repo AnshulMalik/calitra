@@ -39,7 +39,7 @@ type Phase = "idle" | "scanning" | "opening";
  * page cover everyone else (the phone's camera app opens the label URL).
  */
 export function ScanCamera() {
-  const t = useTranslations("dash");
+  const t = useTranslations("qr");
   const router = useRouter();
   const [supported, setSupported] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");

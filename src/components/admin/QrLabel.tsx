@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { CaretLeft, DownloadSimple, Printer, Warning } from "@phosphor-icons/react";
+import { CaretLeft, Check, DownloadSimple, Printer, Warning } from "@phosphor-icons/react";
 
 type Size = "label" | "sheet" | "sign";
 
@@ -121,70 +121,87 @@ export function QrLabel({ id, code, title, inactive, texts, defaultLangs }: {
     <main className="qrl-main px-4 pt-2 pb-8 md:px-8 md:pt-4">
       <style>{CSS + PAGE[size]}</style>
 
-      <div className="qrl-screen no-print" style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)", maxWidth: 760 }}>
-        <Link href="/admin/equipment" className="hidden md:inline-flex" style={{ alignItems: "center", gap: 6, minHeight: 44, fontSize: 15, textDecoration: "none", alignSelf: "flex-start" }}>
-          <CaretLeft weight="duotone" size={18} />
-          {t("eqTitle")}
-        </Link>
-        <div>
-          <h1 className="text-[30px] md:text-[36px]" style={{ margin: 0 }}>{t("qrTitle")}</h1>
-          <p style={{ fontSize: 15, color: "var(--muted)", margin: "var(--space-1) 0 0" }}>{t("qrHint")}</p>
+      <div className="qrl-screen no-print" style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 1100 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <Link href="/admin/equipment" className="btn btn-icon hidden md:inline-flex" aria-label={t("eqTitle")} style={{ borderRadius: "50%", boxShadow: "var(--shadow-sm)" }}>
+            <CaretLeft weight="bold" size={18} />
+          </Link>
+          <div style={{ minWidth: 0 }}>
+            <h1 className="text-[26px] md:text-[30px]" style={{ margin: 0 }}>{t("qrTitle")}</h1>
+            <p style={{ fontSize: 14.5, color: "var(--muted)", margin: "2px 0 0" }}>{title} · {code}</p>
+          </div>
         </div>
 
         {inactive && (
-          <p className="tag tag-accent-2" style={{ display: "flex", gap: 6, fontSize: 14, padding: "8px 12px", margin: 0 }}>
-            <Warning weight="duotone" size={18} style={{ flex: "none" }} aria-hidden />
+          <p className="tag tag-accent-2" style={{ display: "flex", gap: 6, fontSize: 14, padding: "10px 14px", borderRadius: 14, margin: 0 }}>
+            <Warning weight="bold" size={18} style={{ flex: "none" }} aria-hidden />
             {t("qrInactive")}
           </p>
         )}
 
-        <div style={{ overflowX: "auto", padding: "var(--space-2) 0" }}>
-          <div className={`qrl-preview ${size === "sign" ? "qrl-preview-sign" : ""}`} style={{ width: "fit-content" }}>{label()}</div>
-        </div>
+        <div className="grid md:grid-cols-[minmax(0,1fr)_380px]" style={{ gap: 18, alignItems: "start" }}>
+          <section className="card" aria-label={t("qrPreview")} style={{ alignItems: "center", justifyContent: "center", padding: "28px 18px", minHeight: 260, background: "var(--color-neutral-100)", boxShadow: "inset 0 0 0 1px var(--color-neutral-200)" }}>
+            <div style={{ overflowX: "auto", maxWidth: "100%", padding: "var(--space-2)" }}>
+              <div className={`qrl-preview ${size === "sign" ? "qrl-preview-sign" : ""}`} style={{ width: "fit-content" }}>{label()}</div>
+            </div>
+            <p style={{ fontSize: 13.5, color: "var(--muted)", margin: 0, textAlign: "center", maxWidth: 420 }}>{t("qrHint")}</p>
+          </section>
 
-        <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "var(--space-1)" }}>
-          <legend className="field-label" style={{ padding: 0, marginBottom: 5 }}>{t("qrLangs")}</legend>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2) var(--space-4)" }}>
-            {texts.map((x) => {
-              const on = langs.includes(x.lang);
-              const blocked = !on && langs.length >= MAX_LANGS;
-              return (
-                <label key={x.lang} className="radio" style={{ opacity: blocked ? 0.55 : 1, cursor: blocked ? "not-allowed" : "pointer" }}>
-                  <input type="checkbox" checked={on} disabled={blocked || (on && langs.length === 1)} onChange={() => toggle(x.lang)}
-                    style={{ position: "static", opacity: 1, width: 18, height: 18, pointerEvents: "auto", accentColor: "var(--color-accent)" }} />
-                  {t(`langName.${x.lang}`)}
-                </label>
-              );
-            })}
+          <div className="card" style={{ gap: 20, padding: "20px 20px 22px" }}>
+            <div role="group" aria-labelledby="qrl-langs" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <span className="field-label" id="qrl-langs">{t("qrLangs")}</span>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {texts.map((x) => {
+                  const on = langs.includes(x.lang);
+                  const blocked = !on && langs.length >= MAX_LANGS;
+                  return (
+                    <button key={x.lang} type="button" className="chip" aria-pressed={on} disabled={blocked || (on && langs.length === 1)}
+                      onClick={() => toggle(x.lang)}
+                      style={{ minHeight: 44, paddingInline: 16, fontSize: 14, background: on ? undefined : "var(--color-field)", boxShadow: "none", opacity: blocked ? 0.55 : 1, cursor: blocked ? "not-allowed" : on && langs.length === 1 ? "default" : "pointer" }}>
+                      {on && <Check weight="bold" size={14} aria-hidden />}
+                      {t(`langName.${x.lang}`)}
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="field-hint">{langs.length >= MAX_LANGS && texts.length > MAX_LANGS ? t("qrLangsMax") : t("qrLangsHint")}</span>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <span className="field-label" id="qrl-size">{t("qrSize")}</span>
+              <div role="radiogroup" aria-labelledby="qrl-size" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                {(["label", "sheet", "sign"] as const).map((s) => (
+                  <button key={s} type="button" role="radio" aria-checked={size === s} onClick={() => setSize(s)}
+                    style={{
+                      display: "flex", alignItems: "center", gap: 10, minHeight: 48, padding: "0 14px", borderRadius: 14, cursor: "pointer", textAlign: "left",
+                      fontSize: 14, fontWeight: size === s ? 600 : 500, color: "var(--color-text)",
+                      background: size === s ? "var(--color-accent-100)" : "var(--color-field)",
+                      border: `1.5px solid ${size === s ? "var(--color-accent)" : "transparent"}`,
+                    }}>
+                    <span aria-hidden style={{ width: 18, height: 18, flex: "none", borderRadius: "50%", border: `1.5px solid ${size === s ? "var(--color-accent)" : "var(--color-neutral-500)"}`, background: size === s ? "var(--color-accent)" : "transparent", boxShadow: size === s ? "inset 0 0 0 3.5px var(--color-accent-100)" : "none" }} />
+                    {s === "label" ? t("qrSizeLabel") : s === "sheet" ? t("qrSizeSheet") : t("qrSizeSign")}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <button type="button" className="btn btn-primary btn-lg btn-block" onClick={() => window.print()}>
+              <Printer weight="bold" size={20} />
+              {t("qrPrint")}
+            </button>
+
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, paddingTop: 14, borderTop: "1px solid var(--color-neutral-200)" }}>
+              <span style={{ fontSize: 13.5, color: "var(--muted)", marginRight: "auto" }}>{t("qrDownload")}</span>
+              <a className="btn btn-soft" href={`/api/admin/equipment/${id}/qr?format=png&download=1`} download>
+                <DownloadSimple weight="bold" size={16} />
+                {t("qrPng")}
+              </a>
+              <a className="btn btn-soft" href={`/api/admin/equipment/${id}/qr?format=svg&download=1`} download>
+                <DownloadSimple weight="bold" size={16} />
+                {t("qrSvg")}
+              </a>
+            </div>
           </div>
-          <span className="field-hint">{langs.length >= MAX_LANGS && texts.length > MAX_LANGS ? t("qrLangsMax") : t("qrLangsHint")}</span>
-        </fieldset>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-1)" }}>
-          <span className="field-label" id="qrl-size">{t("qrSize")}</span>
-          <div className="seg" role="radiogroup" aria-labelledby="qrl-size" style={{ alignSelf: "flex-start", flexWrap: "wrap" }}>
-            {(["label", "sheet", "sign"] as const).map((s) => (
-              <button key={s} type="button" role="radio" aria-checked={size === s} className="seg-opt" onClick={() => setSize(s)}>
-                {s === "label" ? t("qrSizeLabel") : s === "sheet" ? t("qrSizeSheet") : t("qrSizeSign")}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--space-2)" }}>
-          <button type="button" className="btn btn-primary" style={{ minHeight: 56, fontSize: 16 }} onClick={() => window.print()}>
-            <Printer weight="duotone" size={20} />
-            {t("qrPrint")}
-          </button>
-          <span style={{ fontSize: 14, color: "var(--muted)", marginLeft: "var(--space-2)" }}>{t("qrDownload")}</span>
-          <a className="btn btn-secondary" href={`/api/admin/equipment/${id}/qr?format=png&download=1`} download>
-            <DownloadSimple weight="duotone" size={17} />
-            {t("qrPng")}
-          </a>
-          <a className="btn btn-secondary" href={`/api/admin/equipment/${id}/qr?format=svg&download=1`} download>
-            <DownloadSimple weight="duotone" size={17} />
-            {t("qrSvg")}
-          </a>
         </div>
       </div>
 

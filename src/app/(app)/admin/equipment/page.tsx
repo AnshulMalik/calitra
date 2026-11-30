@@ -1,11 +1,12 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { AppHeader } from "@/components/AppHeader";
+import { AdminTabs } from "@/components/admin/AdminTabs";
 import { EquipmentAdmin } from "@/components/admin/EquipmentAdmin";
-import { futureBookingsByEquipment } from "@/components/admin/counts";
+import { bookingsStartingBetween, futureBookingsByEquipment } from "@/components/admin/counts";
 import { listEquipment } from "@/lib/data";
 import { requireAdminPage } from "@/lib/session";
 import { equipmentView } from "@/lib/views";
-import type { Locale } from "@/lib/time";
+import { addDays, dayKey, startOfDay, startOfWeek, type Locale } from "@/lib/time";
 
 export async function generateMetadata() {
   const t = await getTranslations("adm");
@@ -19,12 +20,25 @@ export async function generateMetadata() {
 export default async function AdminEquipmentPage() {
   const session = await requireAdminPage();
   const locale = (await getLocale()) as Locale;
-  const [rows, future] = await Promise.all([listEquipment({ includeInactive: true }), futureBookingsByEquipment()]);
+  const tz = session.lab.timezone;
+  // "This week" in the lab's time zone, starting on the admin's first day of the week.
+  const weekKey = startOfWeek(dayKey(new Date(), tz), session.user.week_start === "sun" ? "sun" : "mon");
+  const [rows, future, week] = await Promise.all([
+    listEquipment({ includeInactive: true }),
+    futureBookingsByEquipment(),
+    bookingsStartingBetween(startOfDay(weekKey, tz), startOfDay(addDays(weekKey, 7), tz)),
+  ]);
   const equipment = rows.map((e) => equipmentView(e, locale));
+  const stats = {
+    total: rows.length,
+    active: rows.filter((e) => e.status === "active").length,
+    maintenance: rows.filter((e) => e.status === "maintenance").length,
+    week,
+  };
   return (
     <>
       <AppHeader session={session} />
-      <EquipmentAdmin equipment={equipment} future={future} tz={session.lab.timezone} locale={locale} />
+      <EquipmentAdmin equipment={equipment} future={future} stats={stats} tabs={<AdminTabs current="equipment" />} tz={tz} locale={locale} />
     </>
   );
 }

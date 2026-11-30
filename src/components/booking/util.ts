@@ -14,7 +14,7 @@ import {
   startOfDay,
   type Locale,
 } from "@/lib/time";
-import { inMaintenance } from "@/lib/availability";
+import { inMaintenance, validateBooking } from "@/lib/availability";
 
 /** What the booking UI needs to know about an instrument (serializable). */
 export type SheetEquipment = BookingRules & {
@@ -115,4 +115,26 @@ export function durationPresets(eq: BookingRules): number[] {
     (m) => m >= eq.min_slot_minutes && m <= eq.max_slot_minutes && m % eq.slot_step_minutes === 0,
   );
   return [...new Set(c)].sort((a, b) => a - b).slice(0, 4);
+}
+
+/**
+ * Start times offered as chips in the booking sheet: from `from` onwards on
+ * the same day, every half hour (rounded up to the slot step), where at least
+ * a minimum-length booking fits.
+ */
+export function startChoices(eq: BookingRules, others: Interval[], from: Date, now: Date, tz: string, count = 8): Date[] {
+  const out: Date[] = [];
+  const day = dayKey(from, tz);
+  const inc = eq.slot_step_minutes * Math.max(1, Math.ceil(30 / eq.slot_step_minutes));
+  for (let t = from; dayKey(t, tz) === day && out.length < count; t = addMinutes(t, inc)) {
+    if (!validateBooking(eq, t, addMinutes(t, eq.min_slot_minutes), now, tz, others)) out.push(t);
+  }
+  return out;
+}
+
+/** Every allowed booking length (minutes), shortest first. */
+export function lengthChoices(eq: BookingRules): number[] {
+  const out: number[] = [];
+  for (let m = eq.min_slot_minutes; m <= eq.max_slot_minutes; m += eq.slot_step_minutes) out.push(m);
+  return out;
 }

@@ -33,7 +33,7 @@ export function LangSwitch({ size = "md" }: { size?: "md" | "lg" }) {
       </select>
     );
   }
-  const pad = size === "lg" ? "8px 14px" : "6px 14px";
+  const pad = size === "lg" ? "8px 14px" : "5px 12px";
   return (
     <div className="seg" role="radiogroup" aria-label={t("language")} aria-busy={pending}>
       {LOCALES.map((l) => (

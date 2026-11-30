@@ -3,7 +3,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { requireSession } from "@/lib/session";
 import { listEquipment, myBookings, type ScheduleBooking } from "@/lib/data";
 import { pick } from "@/lib/content";
-import { dayKey, formatRange, formatRelativeDate, type Locale } from "@/lib/time";
+import { dayKey, formatDate, formatRange, formatRelativeDate, type Locale } from "@/lib/time";
 import { BookingsList, type BookingRowView } from "./BookingsList";
 
 export async function generateMetadata() {
@@ -11,7 +11,7 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
-/** Screen · My bookings (FR-5.1): upcoming soonest first, past most recent first. */
+/** Screen · My bookings (FR-5.1): upcoming by day, soonest first; past most recent first. */
 export default async function MyBookingsPage({ searchParams }: PageProps<"/bookings">) {
   const session = await requireSession("/bookings");
   const sp = await searchParams;
@@ -43,9 +43,11 @@ export default async function MyBookingsPage({ searchParams }: PageProps<"/booki
       purpose: b.purpose,
       day,
       when: formatRelativeDate(start, now, locale, tz, labels),
+      date: formatDate(start, locale, tz),
       range: formatRange(start, end, tz),
       name,
-      meta: e ? (loc ? `${e.code} · ${loc}` : e.code) : "",
+      code: e?.code ?? "",
+      loc,
       inactive: e?.status === "inactive",
       running: !past && start <= now && end > now,
       state: past ? (b.status === "cancelled" ? "cancelled" : "completed") : "upcoming",
@@ -61,7 +63,7 @@ export default async function MyBookingsPage({ searchParams }: PageProps<"/booki
       <AppHeader session={session} />
       <main
         className="px-[var(--space-4)] pt-[var(--space-2)] md:px-[var(--space-8)] md:pt-[var(--space-4)]"
-        style={{ display: "flex", flexDirection: "column", paddingBottom: "var(--space-8)", maxWidth: 1100, width: "100%" }}
+        style={{ display: "flex", flexDirection: "column", paddingBottom: "var(--space-8)", maxWidth: 1264, width: "100%", marginInline: "auto" }}
       >
         <BookingsList upcoming={upcoming} past={past} initialTab={tab} />
       </main>

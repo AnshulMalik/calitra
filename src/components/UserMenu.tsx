@@ -44,7 +44,7 @@ export function UserMenu({ initials, name, email, weekStart, showName }: {
       >
         <span
           aria-hidden
-          style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--color-accent-100)", color: "var(--color-accent-800)", display: "grid", placeItems: "center", fontSize: 14, fontWeight: 600, flex: "none" }}
+          style={{ width: 40, height: 40, borderRadius: "50%", background: "var(--color-surface)", color: "var(--color-accent)", boxShadow: "var(--shadow-sm)", display: "grid", placeItems: "center", fontSize: 14, fontWeight: 600, flex: "none" }}
         >
           {initials}
         </span>
