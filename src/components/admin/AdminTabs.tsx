@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-/** Page-level switch between the two admin screens (links, not ARIA tabs: each is its own page). */
-export async function AdminTabs({ current }: { current: "equipment" | "users" }) {
+/** Page-level switch between the admin screens (links, not ARIA tabs: each is its own page). */
+export async function AdminTabs({ current }: { current: "equipment" | "users" | "reports" }) {
   const t = await getTranslations("adm");
   const items = [
     { key: "equipment", href: "/admin/equipment", label: t("eqTitle") },
     { key: "users", href: "/admin/users", label: t("usersTitle") },
+    { key: "reports", href: "/admin/reports", label: t("repTitle") },
   ] as const;
   return (
     <nav aria-label={t("sections")} className="no-print" style={{ display: "flex", gap: 4, padding: 4, borderRadius: 14, background: "var(--color-neutral-200)", flex: "none" }}>

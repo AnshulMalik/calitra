@@ -158,6 +158,7 @@
     "notJoined": "招待中",
     "notJoinedHint": "まだログインしていません",
     "resendInvite": "招待を再送",
-    "inviteResent": "{email}に招待を再送しました"
+    "inviteResent": "{email}に招待を再送しました",
+    "repTitle": "レポート"
   }
 }

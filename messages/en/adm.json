@@ -158,6 +158,7 @@
     "notJoined": "Invited",
     "notJoinedHint": "Hasn’t signed in yet",
     "resendInvite": "Resend invite",
-    "inviteResent": "Invitation sent again to {email}"
+    "inviteResent": "Invitation sent again to {email}",
+    "repTitle": "Reports"
   }
 }

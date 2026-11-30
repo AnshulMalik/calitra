@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { getSession } from "@/lib/session";
 import { DEFAULT_LOCALE, LANG_COOKIE, fromAcceptLanguage, isLocale, type Locale } from "./locales";
 
-const NAMESPACES = ["common", "login", "signup", "operator", "dash", "qr", "detail", "book", "my", "adm"] as const;
+const NAMESPACES = ["common", "login", "signup", "operator", "dash", "qr", "detail", "book", "my", "adm", "rep"] as const;
 
 export { LANG_COOKIE };
 

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { ADMIN, MEMBER_EN, MEMBER_JA, equipment, loginUrl, setLanguage } from "./helpers";
+import { ADMIN, MEMBER_EN, MEMBER_JA, equipment, loginUrl, setLanguage, sql } from "./helpers";
 
 /** NFR-3: WCAG 2.1 AA on the main screens, both languages. */
 async function audit(page: import("@playwright/test").Page, label: string) {
@@ -34,7 +34,11 @@ for (const [lang, email] of [["en", MEMBER_EN], ["ja", MEMBER_JA]] as const) {
 test("admin screens are accessible", async ({ page }) => {
   const sem = await equipment("SEM");
   await page.goto(await loginUrl(ADMIN));
-  for (const url of ["/admin/equipment", "/admin/users", `/admin/equipment/${sem.id}/qr`]) {
+  const users = await sql<{ id: string }>("select id from public.users where email = $1", [MEMBER_EN]);
+  for (const url of [
+    "/admin/equipment", "/admin/users", `/admin/equipment/${sem.id}/qr`,
+    "/admin/reports", `/admin/reports/equipment/${sem.id}`, `/admin/reports/members/${users[0].id}`,
+  ]) {
     await page.goto(url);
     await page.waitForLoadState("networkidle");
     await audit(page, url);
