@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { CaretLeft, Check, DownloadSimple, Printer, Warning } from "@phosphor-icons/react";
+import { stickerPng } from "./stickerPng";
 
 type Size = "label" | "sheet" | "sign";
 
@@ -92,6 +93,23 @@ export function QrLabel({ id, code, title, inactive, texts, defaultLangs }: {
   const src = `/api/admin/equipment/${id}/qr?format=svg`;
   const shown = texts.filter((x) => langs.includes(x.lang));
   const two = shown.length > 1;
+  const [saving, setSaving] = useState(false);
+
+  /** The whole sticker as it looks in the preview (size and languages), at 300 dpi. */
+  async function downloadPng() {
+    setSaving(true);
+    try {
+      const blob = await stickerPng({ size, code, texts: shown, qrSrc: `/api/admin/equipment/${id}/qr?format=png` });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sticker-${code.replace(/[^\w-]/g, "_")}-${size}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   const toggle = (l: string) =>
     setLangs((cur) => (cur.includes(l) ? (cur.length > 1 ? cur.filter((x) => x !== l) : cur) : cur.length < MAX_LANGS ? [...cur, l] : cur));
 
@@ -191,12 +209,12 @@ export function QrLabel({ id, code, title, inactive, texts, defaultLangs }: {
             </button>
 
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, paddingTop: 14, borderTop: "1px solid var(--color-neutral-200)" }}>
-              <span style={{ fontSize: 13.5, color: "var(--muted)", marginRight: "auto" }}>{t("qrDownload")}</span>
-              <a className="btn btn-soft" href={`/api/admin/equipment/${id}/qr?format=png&download=1`} download>
+              <span style={{ fontSize: 13.5, color: "var(--muted)", width: "100%" }}>{t("qrDownload")}</span>
+              <button type="button" className="btn btn-soft" onClick={() => void downloadPng()} disabled={saving}>
                 <DownloadSimple weight="bold" size={16} />
                 {t("qrPng")}
-              </a>
-              <a className="btn btn-soft" href={`/api/admin/equipment/${id}/qr?format=svg&download=1`} download>
+              </button>
+              <a className="btn btn-ghost" href={`/api/admin/equipment/${id}/qr?format=svg&download=1`} download>
                 <DownloadSimple weight="bold" size={16} />
                 {t("qrSvg")}
               </a>
