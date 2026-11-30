@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="/assets/style.css?v=7" />
+  <link rel="stylesheet" href="/assets/style.css?v=10" />
 </head>
 <body>
 
@@ -163,12 +163,14 @@
       <div class="feature-card reveal reveal-delay-3">
         <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 20 20" stroke-width="1.5">
-            <path d="M5 7a5 5 0 0 1 10 0c0 5.5-2.5 7.5-2.5 7.5h-5S5 12.5 5 7z"/>
-            <path d="M8.5 17.5a1.5 1.5 0 0 0 3 0"/>
+            <rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.2"/>
+            <rect x="12" y="2.5" width="5.5" height="5.5" rx="1.2"/>
+            <rect x="2.5" y="12" width="5.5" height="5.5" rx="1.2"/>
+            <path d="M12 12h2.5v2.5M17.5 12v.01M12 17.5h.01M15 17.5h2.5V15"/>
           </svg>
         </div>
-        <h3 class="feature-title">Timely reminders</h3>
-        <p class="feature-desc">Get notified before your slot starts, if someone cancels ahead of you, or when a previously booked instrument opens up.</p>
+        <h3 class="feature-title">QR stickers on every instrument</h3>
+        <p class="feature-desc">Print a sticker for each instrument. Anyone can scan it with their phone camera and book on the spot.</p>
       </div>
 
       <div class="feature-card reveal reveal-delay-4">
@@ -190,75 +192,86 @@
 <section id="features" class="section" aria-labelledby="features-heading">
   <div class="container">
 
-    <span class="eyebrow reveal">Full feature set</span>
+    <span class="eyebrow reveal">Features</span>
     <h2 id="features-heading" class="section-title reveal reveal-delay-1">
-      Everything your lab needs,<br/>from day one and beyond.
+      What Calitra does today,<br/>and what’s next.
     </h2>
     <p class="section-sub reveal reveal-delay-2">
-      Start with the essentials. We're building the rest based on what labs like yours ask for.
+      Everything marked available works now. What comes next is shaped by what labs like yours ask for.
     </p>
 
     <div class="ftabs reveal reveal-delay-3">
       <div class="ftabs-nav" role="tablist">
-        <button class="ftab-btn active" role="tab" aria-selected="true" data-tab="scheduling">Scheduling</button>
-        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="compliance">Compliance</button>
-        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="integrations">Integrations</button>
-        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="operations">Operations</button>
+        <button class="ftab-btn active" role="tab" id="tab-booking" aria-controls="panel-booking" aria-selected="true" data-tab="booking">Booking</button>
+        <button class="ftab-btn" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin">For lab admins</button>
+        <button class="ftab-btn" role="tab" id="tab-languages" aria-controls="panel-languages" aria-selected="false" data-tab="languages">Languages</button>
+        <button class="ftab-btn" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" data-tab="security">Security &amp; data</button>
       </div>
 
-      <p class="flegend" aria-hidden="true"><span class="fbadge available"></span>Available now <span class="fbadge soon"></span>Coming soon</p>
 
-      <!-- Scheduling -->
-      <div class="ftab-panel active" data-panel="scheduling" role="tabpanel">
+      <div class="ftab-panel active" id="panel-booking" data-panel="booking" role="tabpanel" aria-labelledby="tab-booking">
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Real-time instrument availability</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Mobile-friendly booking</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Conflict prevention &mdash; no double bookings</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Recurring booking support</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Email &amp; push notifications</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Cancellation &amp; waitlist alerts</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Multi-day and overnight bookings</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Buffer time between sessions</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>See what’s available right now, and until when</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Book from your phone in a few taps</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Scan the QR sticker on an instrument to book on the spot</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Day and week schedules, with search and a location filter</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>No double-bookings, even when two people book at the same moment</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Change, end early or cancel; undo right after booking</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>A note on each booking, so others know what’s running</li>
+        </ul>
+        <p class="flist-sub">Coming soon</p>
+        <ul class="flist flist-soon">
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Reminders before your booking starts</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Outlook and Google Calendar sync</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Book and get reminders in Microsoft Teams</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Booking per channel on multi-channel instruments, such as battery cyclers</li>
         </ul>
       </div>
 
-      <!-- Compliance -->
-      <div class="ftab-panel" data-panel="compliance" role="tabpanel" hidden>
+      <div class="ftab-panel" id="panel-admin" data-panel="admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Full audit trail &mdash; who booked, changed, or cancelled</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Role-based access control (admin, member, viewer)</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Data export (CSV &amp; PDF)</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Training &amp; certification verification</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>21 CFR Part 11 electronic signatures</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>GLP / GMP compliance mode</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>SOC 2 Type II certification</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Instrument list with code, model, location and usage notes</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Booking rules per instrument: shortest and longest booking, time steps, how far ahead</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Under maintenance, with an end date; nobody can book it meanwhile</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Print QR stickers, in up to two languages</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Invite members by email, resend invitations, admin and member roles</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Deactivate instruments or members without losing history; their future bookings are flagged</li>
+        </ul>
+        <p class="flist-sub">Coming soon</p>
+        <ul class="flist flist-soon">
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Planned maintenance that tells everyone affected</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Training certification: only trained members can book an instrument</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Fairness rules, such as a weekly limit per person</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Add a whole new intake of members at once</li>
         </ul>
       </div>
 
-      <!-- Integrations -->
-      <div class="ftab-panel" data-panel="integrations" role="tabpanel" hidden>
+      <div class="ftab-panel" id="panel-languages" data-panel="languages" role="tabpanel" aria-labelledby="tab-languages" hidden>
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Google Calendar sync</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Outlook / Microsoft 365 sync</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Email notifications (SMTP)</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>SSO / LDAP (Okta, Azure AD, Shibboleth)</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>LIMS integration (Benchling, LabArchives)</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>ELN integration (Signals, RSpace)</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Slack &amp; Teams notifications</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>REST API &amp; webhooks</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>English and Japanese, and everyone sees only their own language</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Type once: names, notes and instrument details are translated automatically</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Correct any translation by hand</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Emails and QR stickers in each person’s language</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Japanese dates and times, and names sorted by furigana</li>
+        </ul>
+        <p class="flist-sub">Coming soon</p>
+        <ul class="flist flist-soon">
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>More languages</li>
         </ul>
       </div>
 
-      <!-- Operations -->
-      <div class="ftab-panel" data-panel="operations" role="tabpanel" hidden>
+      <div class="ftab-panel" id="panel-security" data-panel="security" role="tabpanel" aria-labelledby="tab-security" hidden>
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Instrument catalog with status tracking</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Usage analytics &amp; reporting</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Multi-instrument, multi-room support</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Maintenance window scheduling</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Calibration tracking &amp; reminders</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Usage metering &amp; internal billing</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Multi-department &amp; core facility management</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Sign in with an email link; no passwords to manage</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Each lab’s data kept separate, enforced in the database</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Only names and email addresses are stored about people</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">Available now: </span></span>Built to WCAG AA accessibility guidelines</li>
+        </ul>
+        <p class="flist-sub">Coming soon</p>
+        <ul class="flist flist-soon">
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Microsoft 365 and university sign-in</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>Usage reports and export</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">Coming soon: </span></span>A tablet by the instruments, showing what’s in use</li>
         </ul>
       </div>
 

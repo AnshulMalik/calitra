@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="/assets/style.css?v=7" />
+  <link rel="stylesheet" href="/assets/style.css?v=10" />
 </head>
 <body>
 
@@ -163,12 +163,14 @@
       <div class="feature-card reveal reveal-delay-3">
         <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 20 20" stroke-width="1.5">
-            <path d="M5 7a5 5 0 0 1 10 0c0 5.5-2.5 7.5-2.5 7.5h-5S5 12.5 5 7z"/>
-            <path d="M8.5 17.5a1.5 1.5 0 0 0 3 0"/>
+            <rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.2"/>
+            <rect x="12" y="2.5" width="5.5" height="5.5" rx="1.2"/>
+            <rect x="2.5" y="12" width="5.5" height="5.5" rx="1.2"/>
+            <path d="M12 12h2.5v2.5M17.5 12v.01M12 17.5h.01M15 17.5h2.5V15"/>
           </svg>
         </div>
-        <h3 class="feature-title">タイムリーなお知らせ</h3>
-        <p class="feature-desc">予約の開始前、前の人がキャンセルしたとき、予約済みの機器が空いたときにお知らせします。</p>
+        <h3 class="feature-title">すべての機器にQRステッカー</h3>
+        <p class="feature-desc">機器ごとにステッカーを印刷できます。スマートフォンのカメラで読み取れば、その場ですぐに予約できます。</p>
       </div>
 
       <div class="feature-card reveal reveal-delay-4">
@@ -190,75 +192,86 @@
 <section id="features" class="section" aria-labelledby="features-heading">
   <div class="container">
 
-    <span class="eyebrow reveal">機能一覧</span>
+    <span class="eyebrow reveal">機能</span>
     <h2 id="features-heading" class="section-title reveal reveal-delay-1">
-      研究室に必要なものを、<br/>初日からその先まで。
+      Calitraでいまできること、<br/>これからできること。
     </h2>
     <p class="section-sub reveal reveal-delay-2">
-      まずは基本の機能から。その先は、皆さんの研究室の声をもとに開発しています。
+      「利用可能」の機能は、すべて今日から使えます。これからの機能は、皆さんの研究室の声をもとに開発しています。
     </p>
 
     <div class="ftabs reveal reveal-delay-3">
       <div class="ftabs-nav" role="tablist">
-        <button class="ftab-btn active" role="tab" aria-selected="true" data-tab="scheduling">予約</button>
-        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="compliance">コンプライアンス</button>
-        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="integrations">連携</button>
-        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="operations">運用</button>
+        <button class="ftab-btn active" role="tab" id="tab-booking" aria-controls="panel-booking" aria-selected="true" data-tab="booking">予約</button>
+        <button class="ftab-btn" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin">管理者向け</button>
+        <button class="ftab-btn" role="tab" id="tab-languages" aria-controls="panel-languages" aria-selected="false" data-tab="languages">多言語</button>
+        <button class="ftab-btn" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" data-tab="security">セキュリティとデータ</button>
       </div>
 
-      <p class="flegend" aria-hidden="true"><span class="fbadge available"></span>利用可能 <span class="fbadge soon"></span>近日公開</p>
 
-      <!-- Scheduling -->
-      <div class="ftab-panel active" data-panel="scheduling" role="tabpanel">
+      <div class="ftab-panel active" id="panel-booking" data-panel="booking" role="tabpanel" aria-labelledby="tab-booking">
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>機器の空き状況をリアルタイム表示</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>スマートフォンに最適化された予約</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>重複予約の防止 &mdash; ダブルブッキングなし</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>定期予約</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>メール・プッシュ通知</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>キャンセル・空き待ちのお知らせ</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>複数日・夜間の予約</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>予約間のインターバル設定</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>いま使える機器と、いつまで使えるかがわかる</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>スマートフォンから数回のタップで予約</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>機器のQRステッカーを読み取って、その場で予約</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>日・週のスケジュール表示、検索と設置場所での絞り込み</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>同時に予約しても、ダブルブッキングは起きません</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>変更・早めの終了・キャンセル、予約直後の取り消しも</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>予約ごとのメモで、何を測定中かを共有</li>
+        </ul>
+        <p class="flist-sub">近日公開</p>
+        <ul class="flist flist-soon">
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>予約開始前のリマインダー</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>Outlook・Googleカレンダー連携</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>Microsoft Teamsで予約・リマインダー</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>充放電装置など、複数チャンネル機器のチャンネルごとの予約</li>
         </ul>
       </div>
 
-      <!-- Compliance -->
-      <div class="ftab-panel" data-panel="compliance" role="tabpanel" hidden>
+      <div class="ftab-panel" id="panel-admin" data-panel="admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>操作履歴の記録 &mdash; 誰が予約・変更・キャンセルしたか</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>役割に応じたアクセス権限（管理者・メンバー・閲覧者）</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>データのエクスポート（CSV・PDF）</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>講習・資格の確認</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>21 CFR Part 11 対応の電子署名</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>GLP / GMP 対応モード</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>SOC 2 Type II 認証</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>コード・型番・設置場所・利用上の注意つきの機器一覧</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>機器ごとの予約ルール：最短・最長の予約時間、時間の刻み、何日先まで予約できるか</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>終了日つきの「メンテナンス中」設定。その間は予約できません</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>QRステッカーの印刷（最大2言語）</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>メールでメンバーを招待、招待の再送、管理者とメンバーの権限</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>機器やメンバーを履歴を残したまま無効化。今後の予約は管理者に表示</li>
+        </ul>
+        <p class="flist-sub">近日公開</p>
+        <ul class="flist flist-soon">
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>影響する人にお知らせする、計画メンテナンス</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>講習の修了者だけが予約できる機器の設定</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>1人あたりの週の上限など、公平な利用ルール</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>新年度のメンバーをまとめて追加</li>
         </ul>
       </div>
 
-      <!-- Integrations -->
-      <div class="ftab-panel" data-panel="integrations" role="tabpanel" hidden>
+      <div class="ftab-panel" id="panel-languages" data-panel="languages" role="tabpanel" aria-labelledby="tab-languages" hidden>
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>Googleカレンダー連携</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>Outlook / Microsoft 365 連携</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>メール通知（SMTP）</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>SSO / LDAP（Okta、Azure AD、Shibboleth）</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>LIMS連携（Benchling、LabArchives）</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>電子実験ノート連携（Signals、RSpace）</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>Slack・Teams 通知</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>REST API・Webhook</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>英語と日本語。一人ひとりが自分の言語だけで使えます</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>入力は1回だけ：名前・メモ・機器の情報は自動で翻訳</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>翻訳はいつでも手で修正できます</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>メールやQRステッカーも、それぞれの言語で</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>日本式の日付・時刻表示、ふりがなでの名前の並べ替え</li>
+        </ul>
+        <p class="flist-sub">近日公開</p>
+        <ul class="flist flist-soon">
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>対応言語の追加</li>
         </ul>
       </div>
 
-      <!-- Operations -->
-      <div class="ftab-panel" data-panel="operations" role="tabpanel" hidden>
+      <div class="ftab-panel" id="panel-security" data-panel="security" role="tabpanel" aria-labelledby="tab-security" hidden>
         <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>状態管理つきの機器カタログ</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>利用状況の分析・レポート</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>複数の機器・部屋に対応</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>メンテナンス期間の設定</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>校正の管理・リマインダー</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>利用量の計測・学内課金</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>複数部門・共用施設の管理</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>メールのリンクでログイン。パスワードの管理は不要です</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>研究室ごとのデータは、データベースで確実に分離</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>人について保存するのは、名前とメールアドレスだけ</li>
+          <li class="flist-item"><span class="fbadge available"><span class="sr-only">利用可能: </span></span>WCAG AAのアクセシビリティ基準に沿って設計</li>
+        </ul>
+        <p class="flist-sub">近日公開</p>
+        <ul class="flist flist-soon">
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>Microsoft 365・大学アカウントでのログイン</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>利用状況のレポートとエクスポート</li>
+          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">近日公開: </span></span>機器のそばに置くタブレットで使用状況を表示</li>
         </ul>
       </div>
 

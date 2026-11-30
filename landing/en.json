@@ -26,49 +26,15 @@
   "f1": "See real-time availability for every instrument in your lab — from anywhere, in seconds.",
   "f2T": "No more double-bookings. Ever.",
   "f2": "Conflict prevention is baked in — overlapping slots are blocked before they happen, not discovered after you've walked across campus.",
-  "f3T": "Timely reminders",
-  "f3": "Get notified before your slot starts, if someone cancels ahead of you, or when a previously booked instrument opens up.",
+  "f3T": "QR stickers on every instrument",
+  "f3": "Print a sticker for each instrument. Anyone can scan it with their phone camera and book on the spot.",
   "f4T": "Five-minute setup",
   "f4": "Add your instruments, invite your lab, and you're live. No IT ticket. No consultant. No manual.",
-  "featEyebrow": "Full feature set",
-  "featTitle": "Everything your lab needs,<br/>from day one and beyond.",
-  "featSub": "Start with the essentials. We're building the rest based on what labs like yours ask for.",
-  "tabScheduling": "Scheduling",
-  "tabCompliance": "Compliance",
-  "tabIntegrations": "Integrations",
-  "tabOperations": "Operations",
+  "featEyebrow": "Features",
+  "featTitle": "What Calitra does today,<br/>and what’s next.",
+  "featSub": "Everything marked available works now. What comes next is shaped by what labs like yours ask for.",
   "availableNow": "Available now",
   "comingSoon": "Coming soon",
-  "s1": "Real-time instrument availability",
-  "s2": "Mobile-friendly booking",
-  "s3": "Conflict prevention &mdash; no double bookings",
-  "s4": "Recurring booking support",
-  "s5": "Email &amp; push notifications",
-  "s6": "Cancellation &amp; waitlist alerts",
-  "s7": "Multi-day and overnight bookings",
-  "s8": "Buffer time between sessions",
-  "c1": "Full audit trail &mdash; who booked, changed, or cancelled",
-  "c2": "Role-based access control (admin, member, viewer)",
-  "c3": "Data export (CSV &amp; PDF)",
-  "c4": "Training &amp; certification verification",
-  "c5": "21 CFR Part 11 electronic signatures",
-  "c6": "GLP / GMP compliance mode",
-  "c7": "SOC 2 Type II certification",
-  "i1": "Google Calendar sync",
-  "i2": "Outlook / Microsoft 365 sync",
-  "i3": "Email notifications (SMTP)",
-  "i4": "SSO / LDAP (Okta, Azure AD, Shibboleth)",
-  "i5": "LIMS integration (Benchling, LabArchives)",
-  "i6": "ELN integration (Signals, RSpace)",
-  "i7": "Slack &amp; Teams notifications",
-  "i8": "REST API &amp; webhooks",
-  "o1": "Instrument catalog with status tracking",
-  "o2": "Usage analytics &amp; reporting",
-  "o3": "Multi-instrument, multi-room support",
-  "o4": "Maintenance window scheduling",
-  "o5": "Calibration tracking &amp; reminders",
-  "o6": "Usage metering &amp; internal billing",
-  "o7": "Multi-department &amp; core facility management",
   "whoEyebrow": "Who it's for",
   "whoTitle": "Built for any lab with shared equipment<br/>and not enough hours in the day.",
   "w1T": "Academic labs",
@@ -106,5 +72,167 @@
   "tagline": "Built for researchers, by researchers.",
   "questions": "Questions?",
   "shotWeb": "shot-web-equipment.webp",
-  "shotPhone": "shot-phone-now.webp"
+  "shotPhone": "shot-phone-now.webp",
+  "features": [
+    {
+      "id": "booking",
+      "label": "Booking",
+      "items": [
+        [
+          "See what’s available right now, and until when",
+          0
+        ],
+        [
+          "Book from your phone in a few taps",
+          0
+        ],
+        [
+          "Scan the QR sticker on an instrument to book on the spot",
+          0
+        ],
+        [
+          "Day and week schedules, with search and a location filter",
+          0
+        ],
+        [
+          "No double-bookings, even when two people book at the same moment",
+          0
+        ],
+        [
+          "Change, end early or cancel; undo right after booking",
+          0
+        ],
+        [
+          "A note on each booking, so others know what’s running",
+          0
+        ],
+        [
+          "Reminders before your booking starts",
+          1
+        ],
+        [
+          "Outlook and Google Calendar sync",
+          1
+        ],
+        [
+          "Book and get reminders in Microsoft Teams",
+          1
+        ],
+        [
+          "Booking per channel on multi-channel instruments, such as battery cyclers",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "admin",
+      "label": "For lab admins",
+      "items": [
+        [
+          "Instrument list with code, model, location and usage notes",
+          0
+        ],
+        [
+          "Booking rules per instrument: shortest and longest booking, time steps, how far ahead",
+          0
+        ],
+        [
+          "Under maintenance, with an end date; nobody can book it meanwhile",
+          0
+        ],
+        [
+          "Print QR stickers, in up to two languages",
+          0
+        ],
+        [
+          "Invite members by email, resend invitations, admin and member roles",
+          0
+        ],
+        [
+          "Deactivate instruments or members without losing history; their future bookings are flagged",
+          0
+        ],
+        [
+          "Planned maintenance that tells everyone affected",
+          1
+        ],
+        [
+          "Training certification: only trained members can book an instrument",
+          1
+        ],
+        [
+          "Fairness rules, such as a weekly limit per person",
+          1
+        ],
+        [
+          "Add a whole new intake of members at once",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "languages",
+      "label": "Languages",
+      "items": [
+        [
+          "English and Japanese, and everyone sees only their own language",
+          0
+        ],
+        [
+          "Type once: names, notes and instrument details are translated automatically",
+          0
+        ],
+        [
+          "Correct any translation by hand",
+          0
+        ],
+        [
+          "Emails and QR stickers in each person’s language",
+          0
+        ],
+        [
+          "Japanese dates and times, and names sorted by furigana",
+          0
+        ],
+        [
+          "More languages",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Security & data",
+      "items": [
+        [
+          "Sign in with an email link; no passwords to manage",
+          0
+        ],
+        [
+          "Each lab’s data kept separate, enforced in the database",
+          0
+        ],
+        [
+          "Only names and email addresses are stored about people",
+          0
+        ],
+        [
+          "Built to WCAG AA accessibility guidelines",
+          0
+        ],
+        [
+          "Microsoft 365 and university sign-in",
+          1
+        ],
+        [
+          "Usage reports and export",
+          1
+        ],
+        [
+          "A tablet by the instruments, showing what’s in use",
+          1
+        ]
+      ]
+    }
+  ]
 }

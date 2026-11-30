@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="{{fontsUrl}}" />
-  <link rel="stylesheet" href="/assets/style.css?v=7" />
+  <link rel="stylesheet" href="/assets/style.css?v=10" />
 </head>
 <body>
 
@@ -163,8 +163,10 @@
       <div class="feature-card reveal reveal-delay-3">
         <div class="feature-icon" aria-hidden="true">
           <svg viewBox="0 0 20 20" stroke-width="1.5">
-            <path d="M5 7a5 5 0 0 1 10 0c0 5.5-2.5 7.5-2.5 7.5h-5S5 12.5 5 7z"/>
-            <path d="M8.5 17.5a1.5 1.5 0 0 0 3 0"/>
+            <rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1.2"/>
+            <rect x="12" y="2.5" width="5.5" height="5.5" rx="1.2"/>
+            <rect x="2.5" y="12" width="5.5" height="5.5" rx="1.2"/>
+            <path d="M12 12h2.5v2.5M17.5 12v.01M12 17.5h.01M15 17.5h2.5V15"/>
           </svg>
         </div>
         <h3 class="feature-title">{{f3T}}</h3>
@@ -200,67 +202,11 @@
 
     <div class="ftabs reveal reveal-delay-3">
       <div class="ftabs-nav" role="tablist">
-        <button class="ftab-btn active" role="tab" aria-selected="true" data-tab="scheduling">{{tabScheduling}}</button>
-        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="compliance">{{tabCompliance}}</button>
-        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="integrations">{{tabIntegrations}}</button>
-        <button class="ftab-btn" role="tab" aria-selected="false" data-tab="operations">{{tabOperations}}</button>
+{{featureTabs}}
       </div>
 
-      <p class="flegend" aria-hidden="true"><span class="fbadge available"></span>{{availableNow}} <span class="fbadge soon"></span>{{comingSoon}}</p>
 
-      <!-- Scheduling -->
-      <div class="ftab-panel active" data-panel="scheduling" role="tabpanel">
-        <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s1}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s2}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s3}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s4}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s5}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{s6}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{s7}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{s8}}</li>
-        </ul>
-      </div>
-
-      <!-- Compliance -->
-      <div class="ftab-panel" data-panel="compliance" role="tabpanel" hidden>
-        <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{c1}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{c2}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{c3}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{c4}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{c5}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{c6}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{c7}}</li>
-        </ul>
-      </div>
-
-      <!-- Integrations -->
-      <div class="ftab-panel" data-panel="integrations" role="tabpanel" hidden>
-        <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{i1}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{i2}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{i3}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i4}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i5}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i6}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i7}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{i8}}</li>
-        </ul>
-      </div>
-
-      <!-- Operations -->
-      <div class="ftab-panel" data-panel="operations" role="tabpanel" hidden>
-        <ul class="flist">
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{o1}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{o2}}</li>
-          <li class="flist-item"><span class="fbadge available"><span class="sr-only">{{availableNow}}: </span></span>{{o3}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{o4}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{o5}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{o6}}</li>
-          <li class="flist-item"><span class="fbadge soon"><span class="sr-only">{{comingSoon}}: </span></span>{{o7}}</li>
-        </ul>
-      </div>
+{{featurePanels}}
 
     </div>
 
