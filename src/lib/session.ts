@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "./supabase/server";
+import { getOperatorEmail } from "./operator";
 import type { AppUser, Lab } from "./types";
 
 export type Session = { user: AppUser; lab: Lab };
@@ -28,8 +29,12 @@ export async function requireSession(returnTo?: string): Promise<Session> {
   if (!s) {
     const supabase = await createClient();
     const { data } = await supabase.auth.getClaims();
-    // Signed in but not an active user: deactivated.
-    if (data?.claims?.sub) redirect("/auth/signout?reason=inactive");
+    if (data?.claims?.sub) {
+      // An operator without a lab of their own goes to the operator console.
+      if (await getOperatorEmail()) redirect("/operator");
+      // Signed in but not an active user: deactivated.
+      redirect("/auth/signout?reason=inactive");
+    }
     redirect(returnTo ? `/login?next=${encodeURIComponent(returnTo)}` : "/login");
   }
   return s;

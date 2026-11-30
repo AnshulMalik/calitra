@@ -7,11 +7,16 @@ import { createClient } from "./supabase/server";
  * lab on /operator. Lab data still never leaks between labs: operator views use
  * only lab-level counts and admin contacts.
  */
-export async function getOperatorEmail(): Promise<string | null> {
-  const allowed = (process.env.CALITRA_OPERATORS ?? "")
+/** The operator emails from CALITRA_OPERATORS, lower-cased. */
+export function operatorEmails(): string[] {
+  return (process.env.CALITRA_OPERATORS ?? "")
     .split(",")
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
+}
+
+export async function getOperatorEmail(): Promise<string | null> {
+  const allowed = operatorEmails();
   if (!allowed.length) return null;
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();

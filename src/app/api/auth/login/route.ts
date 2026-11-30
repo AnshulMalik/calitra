@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/content";
 import { readJson } from "@/lib/api";
+import { operatorEmails } from "@/lib/operator";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
  * Sends a magic link. No self-signup (FR-1.1): unknown emails get the same
@@ -16,6 +18,12 @@ export async function POST(request: NextRequest) {
   const origin = process.env.APP_URL ?? request.nextUrl.origin;
   const confirm = new URL("/auth/confirm", origin);
   confirm.searchParams.set("next", safeNext(body?.next));
+
+  // Operators need not belong to a lab: their sign-in account is created on first use.
+  if (operatorEmails().includes(email)) {
+    const { error: createError } = await createAdminClient().auth.admin.createUser({ email, email_confirm: true });
+    if (createError && createError.code !== "email_exists") console.error("operator createUser failed", createError.code, createError.message);
+  }
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({

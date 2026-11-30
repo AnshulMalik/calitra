@@ -419,3 +419,13 @@ additional_redirect_urls = ["https://calitra.app/**"]
 [remotes.production.auth.email]
 enable_signup = true
 max_frequency = "60s"
+
+# Sign-in emails go out through Resend (domain calitra.app verified there).
+[remotes.production.auth.email.smtp]
+enabled = true
+host = "smtp.resend.com"
+port = 465
+user = "resend"
+pass = "env(RESEND_API_KEY)"
+admin_email = "no-reply@calitra.app"
+sender_name = "Calitra"
