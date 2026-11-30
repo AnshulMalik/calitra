@@ -29,18 +29,20 @@
     "upcomingCount": "今後の予約 {n}件",
     "tabUpcoming": "今後 · {n}",
     "calTitle": "予約をカレンダーに表示",
-    "calHint": "非公開のリンクをGoogle・Outlook・Appleのカレンダーに追加すると、ほかの予定と並べて予約が表示されます。",
-    "calGet": "カレンダー用リンクを作成",
-    "calGoogle": "Googleカレンダー",
-    "calOutlook": "Outlook",
-    "calApple": "Appleカレンダー",
+    "calHint": "いつも使っているカレンダーで、ほかの予定と並べて予約を確認できます。",
     "calCopy": "リンクをコピー",
     "calCopied": "リンクをコピーしました",
     "calLinkLabel": "カレンダー用リンク",
-    "calNote": "カレンダーアプリは数時間ごとに変更を取り込みます（Googleは最大1日ほどかかります）。このリンクにはご自身の予約だけが含まれます。ほかの人には共有しないでください。",
+    "calNote": "予約は数時間以内に表示されます（Googleは最大1日ほどかかります）。含まれるのはご自身の予約だけです。",
     "calReset": "リンクを再発行",
     "calResetDone": "新しいリンクを作成しました。カレンダーにもう一度追加してください。以前のリンクは使えなくなりました。",
     "calOff": "オフにする",
-    "calOffDone": "カレンダー用リンクをオフにしました"
+    "calOffDone": "カレンダー用リンクをオフにしました",
+    "calOn": "オン",
+    "calAddGoogle": "Googleカレンダーに追加",
+    "calAddOutlook": "Outlookに追加",
+    "calAddApple": "Appleカレンダーに追加",
+    "calMore": "その他のオプション",
+    "calOtherApps": "ほかのカレンダーアプリをお使いの場合は、非公開のリンクをコピーして、購読カレンダー（「URLで追加」など）として追加してください。"
   }
 }

@@ -29,18 +29,20 @@
     "upcomingCount": "{n} upcoming",
     "tabUpcoming": "Upcoming · {n}",
     "calTitle": "Your bookings in your calendar",
-    "calHint": "Add a private link to Google, Outlook or Apple Calendar, and your bookings appear there next to everything else.",
-    "calGet": "Get calendar link",
-    "calGoogle": "Google Calendar",
-    "calOutlook": "Outlook",
-    "calApple": "Apple Calendar",
+    "calHint": "See your bookings in the calendar you already use, next to everything else.",
     "calCopy": "Copy link",
     "calCopied": "Link copied",
     "calLinkLabel": "Your calendar link",
-    "calNote": "Calendar apps check for changes every few hours; Google can take up to a day. The link shows only your own bookings, so keep it to yourself.",
+    "calNote": "Your bookings show up within a few hours; Google can take up to a day. Only your own bookings are in it.",
     "calReset": "Reset link",
     "calResetDone": "New link ready. Add it to your calendar again; the old one no longer works.",
     "calOff": "Turn off",
-    "calOffDone": "Calendar link turned off"
+    "calOffDone": "Calendar link turned off",
+    "calOn": "Link on",
+    "calAddGoogle": "Add to Google Calendar",
+    "calAddOutlook": "Add to Outlook",
+    "calAddApple": "Add to Apple Calendar",
+    "calMore": "Other options",
+    "calOtherApps": "Using another calendar app? Copy your private link and add it as a subscribed calendar (sometimes called “add from URL”)."
   }
 }

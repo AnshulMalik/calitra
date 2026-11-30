@@ -329,3 +329,8 @@ a.card:hover { color: inherit; box-shadow: 0 8px 24px rgb(60 45 30 / 0.10); }
   .seal-stamp .seal-body, .seal-stamp .seal-c, .seal-stamp .seal-check { animation: none; stroke-dashoffset: 0; opacity: 1; }
   .seal-ink { display: none; }
 }
+
+/* "Other options" disclosure (calendar card) */
+.cal-more summary::-webkit-details-marker { display: none; }
+.cal-more .cal-caret { transition: transform .15s ease; }
+.cal-more[open] .cal-caret { transform: rotate(180deg); }
