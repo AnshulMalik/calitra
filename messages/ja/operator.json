@@ -1,0 +1,25 @@
+{
+  "operator": {
+    "title": "研究室一覧",
+    "lede": "Calitraに登録されているすべての研究室です。代わりに研究室を作成したり、無効にしたりできます。",
+    "name": "研究室",
+    "admins": "管理者",
+    "members": "メンバー",
+    "instruments": "機器",
+    "created": "作成日",
+    "via": "登録経路",
+    "viaSignup": "セルフ登録",
+    "viaOperator": "Calitraが作成",
+    "status": "状態",
+    "active": "有効",
+    "disabled": "無効",
+    "disable": "無効にする",
+    "enable": "有効にする",
+    "createTitle": "研究室を作成",
+    "create": "研究室を作成して招待を送信",
+    "created_ok": "研究室を作成しました。{email} にログインリンクを送信しました。",
+    "disabled_ok": "研究室を無効にしました。メンバーはログインできなくなります。",
+    "enabled_ok": "研究室を再び有効にしました。",
+    "count": "{n, plural, other {#件}}"
+  }
+}

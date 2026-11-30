@@ -1,0 +1,67 @@
+{
+  "brand": "Calitra",
+  "app": "研究室の機器予約",
+  "nav": {
+    "equipment": "機器一覧",
+    "bookings": "マイ予約",
+    "scan": "QR読取",
+    "adminEq": "機器管理",
+    "adminUsers": "ユーザー管理",
+    "admin": "管理"
+  },
+  "status": {
+    "available": "利用可能",
+    "inUseUntil": "{t}まで使用中",
+    "maint": "メンテナンス中",
+    "maintUntil": "{d}までメンテナンス中",
+    "freeUntil": "{t}まで空き",
+    "freeRest": "本日は終日空き",
+    "by": "{n}",
+    "nextFree": "次の空き {t}"
+  },
+  "day": {
+    "today": "今日",
+    "tomorrow": "明日"
+  },
+  "common": {
+    "save": "保存",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "back": "戻る",
+    "retry": "もう一度試す",
+    "signOut": "ログアウト",
+    "settings": "設定",
+    "weekStart": "週の始まり",
+    "mon": "月曜日",
+    "sun": "日曜日",
+    "language": "言語",
+    "saved": "保存しました",
+    "somethingWrong": "エラーが発生しました。もう一度お試しください。",
+    "refresh": "再読み込み",
+    "metaDescription": "研究室の共用機器を予約できます。"
+  },
+  "errors": {
+    "BOOKING_CONFLICT": "この時間はたった今ほかの人が予約しました。スケジュールを更新しました。",
+    "BOOKING_TOO_SHORT": "この機器の最短予約時間より短いです。",
+    "BOOKING_TOO_LONG": "この機器の最長予約時間を超えています。",
+    "BOOKING_IN_PAST": "その時間はすでに過ぎています。",
+    "BOOKING_MISALIGNED": "開始・終了は機器の時間単位に合わせてください。",
+    "BOOKING_TOO_FAR_AHEAD": "この機器はその日付まで予約できません。",
+    "EQUIPMENT_MAINTENANCE": "この機器はメンテナンス中のため予約できません。",
+    "EQUIPMENT_INACTIVE": "この機器は現在予約を受け付けていません。",
+    "BOOKING_STARTED": "この予約はすでに始まっています。早めに終了できますが、時間の変更はできません。",
+    "BOOKING_ENDED": "この予約はすでに終了しています。",
+    "BOOKING_CANCELLED": "この予約は取り消されています。",
+    "BOOKING_INVALID_RANGE": "終了は開始より後にしてください。",
+    "BOOKING_IMMUTABLE": "この変更はできません。",
+    "BOOKING_INVALID_STATUS": "この変更はできません。",
+    "LAST_ADMIN": "管理者があなただけのため変更できません。先に他のユーザーを管理者にしてください。",
+    "FORBIDDEN": "この操作を行う権限がありません。",
+    "UNAUTHORIZED": "もう一度ログインしてください。",
+    "NOT_FOUND": "見つかりません。",
+    "EMAIL_TAKEN": "このメールアドレスのユーザーはすでに登録されています。",
+    "VALIDATION": "入力内容をご確認ください。",
+    "RATE_LIMITED": "試行回数が多すぎます。1分ほど待ってからもう一度お試しください。",
+    "UNKNOWN": "エラーが発生しました。もう一度お試しください。"
+  }
+}

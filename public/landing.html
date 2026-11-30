@@ -51,7 +51,8 @@
       <li><a href="#solution">How it works</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#cta" class="btn btn-primary nav-cta">Join waitlist</a></li>
+      <li><a href="/login">Sign in</a></li>
+      <li><a href="/signup" class="btn btn-primary nav-cta">Create your lab</a></li>
     </ul>
 
   </div>
@@ -70,7 +71,7 @@
             <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5"/>
             <path d="M6 3v3l1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          Coming soon &mdash; join the waitlist
+          Now in early access
         </div>
 
         <h1 id="hero-headline" class="hero-headline reveal reveal-delay-1">
@@ -84,25 +85,14 @@
         </p>
 
         <div class="hero-form-wrap reveal reveal-delay-3">
-          <form id="hero-form" class="capture-form" action="https://formspree.io/f/xzdkrekv" method="POST" aria-label="Waitlist signup" novalidate>
-            <input type="hidden" name="source" value="hero" />
-            <input type="email" id="hero-email" name="email"
-              placeholder="you@university.edu" autocomplete="email"
-              aria-label="Your email address" required />
-            <button type="submit" class="btn btn-primary">
-              Get early access
+          <div class="capture-form" style="gap:12px;flex-wrap:wrap">
+            <a href="/signup" class="btn btn-primary">
+              Create your lab
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
                 <path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </button>
-          </form>
-          <div class="field-error" id="hero-email-error" role="alert">Please enter a valid email address.</div>
-          <div class="form-success" id="hero-success" role="status">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            You're on the list! We'll be in touch soon.
+            </a>
+            <a href="/login" class="btn">Sign in</a>
           </div>
           <p class="trust-line">
             Free to get started
@@ -371,7 +361,7 @@
 
     <span class="eyebrow reveal" style="color:rgba(255,255,255,.45)">Early access</span>
     <h2 id="cta-heading" class="section-title reveal reveal-delay-1">
-      Be the first to know<br/>when we launch.
+      Help shape<br/>what we build next.
     </h2>
     <p class="section-sub reveal reveal-delay-2">
       We're building this for researchers who've lived the pain. Your input directly shapes what ships first.
@@ -383,7 +373,7 @@
         <input type="email" id="cta-email" name="email"
           placeholder="you@yourlab.edu" autocomplete="email"
           aria-label="Your email address" required />
-        <button type="submit" class="btn btn-primary">Join the waitlist</button>
+        <button type="submit" class="btn btn-primary">Keep me posted</button>
       </form>
       <div class="field-error" id="cta-email-error" role="alert">Please enter a valid email address.</div>
       <div class="form-success" id="cta-success" role="status">

@@ -1,0 +1,11 @@
+{{ if eq .Data.lang "en" }}<div style="font-family:Georgia,serif;color:#201e1d;max-width:480px">
+  <h2 style="font-weight:600">Calitra</h2>
+  <p>Tap the button to sign in. The link works once and expires in one hour.</p>
+  <p><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email" style="display:inline-block;background:#006786;color:#f3f2f2;padding:12px 20px;text-decoration:none;font-weight:600">Sign in</a></p>
+  <p style="color:#605d5d;font-size:13px">If you didn’t ask for this, you can ignore this email.</p>
+</div>{{ else }}<div style="font-family:'Hiragino Mincho ProN',serif;color:#201e1d;max-width:480px">
+  <h2 style="font-weight:600">Calitra</h2>
+  <p>下のボタンからログインしてください。リンクは1回のみ・1時間有効です。</p>
+  <p><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email" style="display:inline-block;background:#006786;color:#f3f2f2;padding:12px 20px;text-decoration:none;font-weight:600">ログイン</a></p>
+  <p style="color:#605d5d;font-size:13px">心当たりがない場合は、このメールを無視してください。</p>
+</div>{{ end }}

@@ -1,0 +1,18 @@
+{
+  "login": {
+    "title": "Sign in",
+    "email": "University email",
+    "ph": "name@mse.hokuto-u.ac.jp",
+    "send": "Send sign-in link",
+    "hint": "We’ll email you a one-time link. No password needed.",
+    "help": "Not registered yet? Ask the lab manager to add you.",
+    "sent": "Check your email",
+    "sentHint": "If {email} is registered, a sign-in link is on its way. Open it on this device.",
+    "again": "Use a different email",
+    "expired": "That sign-in link has expired or was already used. Please request a new one.",
+    "inactive": "Your account has been deactivated. Ask the lab manager if this is a mistake.",
+    "sending": "Sending…",
+    "newLab": "Setting up Calitra for your lab?",
+    "createLab": "Create your lab"
+  }
+}
