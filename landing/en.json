@@ -17,7 +17,7 @@
   "trust1": "Free during early access",
   "trust2": "No credit card required",
   "trust3": "Set up in under 5 minutes",
-  "altWeb": "Calitra on the web: an instrument list with search and location filter, a week schedule, and a booking panel",
+  "altWeb": "Calitra reports for lab admins: hours booked per instrument, the busiest times of the week, and the most active members",
   "altPhone": "Calitra on a phone: your next booking and the instruments available right now, each with a Book button",
   "howEyebrow": "How it works",
   "howTitle": "Everything your lab needs to<br/>stop arguing about instrument time.",
@@ -71,8 +71,8 @@
   "ctaTrust2": "Free during early access.",
   "tagline": "Built for researchers, by researchers.",
   "questions": "Questions?",
-  "shotWeb": "shot-web-equipment.webp",
-  "shotPhone": "shot-phone-now.webp",
+  "shotWeb": "shot-reports.webp",
+  "shotPhone": "shot-now.webp",
   "features": [
     {
       "id": "booking",

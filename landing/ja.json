@@ -17,7 +17,7 @@
   "trust1": "アーリーアクセス期間中は無料",
   "trust2": "クレジットカード不要",
   "trust3": "5分以内に導入",
-  "altWeb": "WebでのCalitra：検索と設置場所で絞り込める機器一覧、週間スケジュール、予約パネル",
+  "altWeb": "管理者向けのCalitraレポート：機器ごとの予約時間、週の混み合う時間帯、よく使うメンバー",
   "altPhone": "スマートフォンでのCalitra：次の予約と、いま使える機器の一覧（それぞれに予約ボタン）",
   "howEyebrow": "使い方",
   "howTitle": "機器の使用時間で、<br/>もう揉めない研究室へ。",
@@ -71,8 +71,8 @@
   "ctaTrust2": "アーリーアクセス期間中は無料です。",
   "tagline": "研究者による、研究者のためのサービス。",
   "questions": "お問い合わせ：",
-  "shotWeb": "shot-web-equipment-ja.webp",
-  "shotPhone": "shot-phone-now-ja.webp",
+  "shotWeb": "shot-reports-ja.webp",
+  "shotPhone": "shot-now-ja.webp",
   "features": [
     {
       "id": "booking",
