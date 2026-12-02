@@ -17,7 +17,7 @@
   "trust1": "アーリーアクセス期間中は無料",
   "trust2": "クレジットカード不要",
   "trust3": "5分以内に導入",
-  "altWeb": "管理者向けのCalitraレポート：機器ごとの予約時間、週の混み合う時間帯、よく使うメンバー",
+  "altWeb": "WebでのCalitra：検索と設置場所で絞り込める機器一覧、週間スケジュール、予約パネル",
   "altPhone": "スマートフォンでのCalitra：次の予約と、いま使える機器の一覧（それぞれに予約ボタン）",
   "howEyebrow": "使い方",
   "howTitle": "機器の使用時間で、<br/>もう揉めない研究室へ。",
@@ -71,7 +71,7 @@
   "ctaTrust2": "アーリーアクセス期間中は無料です。",
   "tagline": "研究者による、研究者のためのサービス。",
   "questions": "お問い合わせ：",
-  "shotWeb": "shot-reports-ja.webp",
+  "shotWeb": "shot-book-ja.webp",
   "shotPhone": "shot-now-ja.webp",
   "features": [
     {
@@ -156,5 +156,13 @@
         ]
       ]
     }
-  ]
+  ],
+  "shotReports": "shot-reports-ja.webp",
+  "altReports": "管理者向けのCalitraレポート：機器ごとの予約時間、週の混み合う時間帯、よく使うメンバー",
+  "repEyebrow": "管理者向け",
+  "repTitle": "機器がどう使われているか、<br/>ひと目でわかります。",
+  "repSub": "機器ごとの予約時間、週の混み合う時間帯、誰が何を予約しているか。機器やメンバーを開けば、詳しい内訳も見られます。",
+  "rep1": "週・月・3か月",
+  "rep2": "機器ごと・メンバーごと",
+  "rep3": "CSVで書き出し"
 }

@@ -48,7 +48,7 @@ a { color: inherit; text-decoration: none; }
 /* ── Layout ──────────────────────────────────────────────────── */
 .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
 .section { padding: 104px 0; }
-#solution, #features, #who { text-align: center; }
+#solution, #features, #reports, #who { text-align: center; }
 
 /* ── Type ────────────────────────────────────────────────────── */
 .eyebrow {
@@ -241,6 +241,25 @@ nav {
 .fbadge.soon { background: var(--n-200); }
 .fbadge.soon::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #78716c; }
 .flist-item:has(.soon) { color: var(--muted); }
+
+/* ── Reports showcase ────────────────────────────────────────── */
+.rep-points {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin: 22px auto 0; padding: 0;
+}
+.rep-points li {
+  font-size: 13.5px; font-weight: 600; color: var(--accent-800);
+  background: var(--accent-100); padding: 7px 14px; border-radius: 999px;
+}
+.shot-wide {
+  max-width: 1000px; margin: 44px auto 0; padding: 10px;
+  background: var(--surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);
+}
+.shot-wide img { width: 100%; height: auto; border-radius: 20px; }
+@media (max-width: 760px) {
+  .shot-wide { margin-top: 32px; padding: 6px; border-radius: 18px; }
+  .shot-wide img { border-radius: 13px; }
+}
 
 /* ── Who it's for ────────────────────────────────────────────── */
 .who-grid {

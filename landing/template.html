@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="{{fontsUrl}}" />
-  <link rel="stylesheet" href="/assets/style.css?v=10" />
+  <link rel="stylesheet" href="/assets/style.css?v=11" />
 </head>
 <body>
 
@@ -209,6 +209,26 @@
 {{featurePanels}}
 
     </div>
+
+  </div>
+</section>
+
+
+<!-- ── Reports, for lab admins ────────────────────────────────── -->
+<section id="reports" class="section" aria-labelledby="reports-heading">
+  <div class="container">
+
+    <span class="eyebrow reveal">{{repEyebrow}}</span>
+    <h2 id="reports-heading" class="section-title reveal reveal-delay-1">{{repTitle}}</h2>
+    <p class="section-sub reveal reveal-delay-2">{{repSub}}</p>
+    <ul class="rep-points reveal reveal-delay-2">
+      <li>{{rep1}}</li>
+      <li>{{rep2}}</li>
+      <li>{{rep3}}</li>
+    </ul>
+    <figure class="shot-wide reveal reveal-delay-3">
+      <img src="/assets/{{shotReports}}" width="1920" height="1200" loading="lazy" alt="{{altReports}}" />
+    </figure>
 
   </div>
 </section>

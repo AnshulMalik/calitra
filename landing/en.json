@@ -17,7 +17,7 @@
   "trust1": "Free during early access",
   "trust2": "No credit card required",
   "trust3": "Set up in under 5 minutes",
-  "altWeb": "Calitra reports for lab admins: hours booked per instrument, the busiest times of the week, and the most active members",
+  "altWeb": "Calitra on the web: an instrument list with search and location filter, a week schedule, and a booking panel",
   "altPhone": "Calitra on a phone: your next booking and the instruments available right now, each with a Book button",
   "howEyebrow": "How it works",
   "howTitle": "Everything your lab needs to<br/>stop arguing about instrument time.",
@@ -71,7 +71,7 @@
   "ctaTrust2": "Free during early access.",
   "tagline": "Built for researchers, by researchers.",
   "questions": "Questions?",
-  "shotWeb": "shot-reports.webp",
+  "shotWeb": "shot-book.webp",
   "shotPhone": "shot-now.webp",
   "features": [
     {
@@ -156,5 +156,13 @@
         ]
       ]
     }
-  ]
+  ],
+  "shotReports": "shot-reports.webp",
+  "altReports": "Calitra reports for lab admins: hours booked per instrument, the busiest times of the week, and the most active members",
+  "repEyebrow": "For lab admins",
+  "repTitle": "See how your instruments<br/>are actually used.",
+  "repSub": "Hours per instrument, the busiest times of the week, and who books what. Open any instrument or member for the details.",
+  "rep1": "Week, month or 3 months",
+  "rep2": "Every instrument and member",
+  "rep3": "Export to CSV"
 }
